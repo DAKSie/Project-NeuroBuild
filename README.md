@@ -1,4 +1,4 @@
-# Kiddo Quest (working title)
+# Three D (working title)
 
 A gamified web-mobile learning app for young children, organized by skills (number line,
 sound-letter matching, letter tracing). Supervisors see plain-language progress insights.
