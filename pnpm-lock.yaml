@@ -185,7 +185,9 @@ importers:
 
   .: {}
 
-  apps/api:
+  backend/ai: {}
+
+  backend/api:
     dependencies:
       '@kiddo/shared':
         specifier: workspace:*
@@ -210,7 +212,7 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
-  apps/web:
+  frontend/web:
     dependencies:
       '@fontsource/lexend':
         specifier: ^5.3.0
@@ -262,8 +264,6 @@ importers:
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
-
-  services/ai: {}
 
 packages:
 

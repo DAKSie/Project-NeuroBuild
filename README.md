@@ -8,10 +8,10 @@ It is **not a diagnostic tool**.
 
 | Path | What |
 | --- | --- |
-| `apps/web` | Vite + React + TypeScript + Tailwind PWA |
-| `apps/api` | Express + TypeScript API |
+| `frontend/web` | Vite + React + TypeScript + Tailwind PWA |
+| `backend/api` | Express + TypeScript API |
 | `packages/shared` | zod schemas shared by web and api |
-| `services/ai` | FastAPI service, managed with uv |
+| `backend/ai` | FastAPI service, managed with uv |
 
 Requests flow browser → Express → FastAPI → Ollama. In development the browser calls `/api`
 on the Vite server, which forwards to Express.
@@ -33,6 +33,9 @@ docker compose up -d
 pnpm dev
 ```
 
+On Windows you can instead start Docker Desktop and run `run.bat`, which opens Windows Terminal
+with the frontend and backend in two panes.
+
 Open http://localhost:5173. In a second terminal, `pnpm smoke` checks every health endpoint.
 
 | Service | URL |
@@ -44,7 +47,7 @@ Open http://localhost:5173. In a second terminal, `pnpm smoke` checks every heal
 ## Configuration
 
 Defaults work without any env files. To change a value, copy the matching `.env.example` to
-`.env` in the same folder: root (Postgres), `apps/api`, `apps/web`, `services/ai`
+`.env` in the same folder: root (Postgres), `backend/api`, `frontend/web`, `backend/ai`
 (`OLLAMA_URL`, `OLLAMA_MODEL`).
 
 If Ollama is not reachable, the ai service logs a warning at startup and keeps running.
@@ -58,7 +61,7 @@ pnpm typecheck
 
 ## Decisions
 
-- `pnpm dev` is `pnpm -r --parallel dev`; `services/ai` has a small `package.json` so it joins in.
+- `pnpm dev` is `pnpm -r --parallel dev`; `backend/ai` has a small `package.json` so it joins in.
 - Postgres is started separately with `docker compose up -d`. It listens on port 5433 so it does not clash with a locally installed PostgreSQL on 5432.
 - `packages/shared` is consumed as TypeScript source, with no build step.
 - All dev servers listen on this machine only.
