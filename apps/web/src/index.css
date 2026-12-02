@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  @apply bg-amber-50 text-lg leading-relaxed text-slate-900;
+}
