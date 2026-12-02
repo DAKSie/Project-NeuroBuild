@@ -2,7 +2,7 @@ import express from "express";
 import { healthSchema, type Health } from "@kiddo/shared";
 
 const port = Number(process.env.PORT ?? 3001);
-const aiUrl = process.env.AI_URL ?? "http://127.0.0.1:8000";
+const aiUrl = process.env.AI_URL ?? "http://127.0.0.1:8008";
 
 async function checkAi(): Promise<"up" | "down"> {
   try {

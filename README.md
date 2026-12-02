@@ -39,7 +39,7 @@ Open http://localhost:5173. In a second terminal, `pnpm smoke` checks every heal
 | --- | --- |
 | web | http://localhost:5173 |
 | api | http://127.0.0.1:3001 |
-| ai | http://127.0.0.1:8000 |
+| ai | http://127.0.0.1:8008 |
 
 ## Configuration
 
@@ -62,4 +62,5 @@ pnpm typecheck
 - Postgres is started separately with `docker compose up -d`. It listens on port 5433 so it does not clash with a locally installed PostgreSQL on 5432.
 - `packages/shared` is consumed as TypeScript source, with no build step.
 - All dev servers listen on this machine only.
+- The ai service uses port 8008, because 8000 is commonly taken by other local containers.
 - The Lexend font is bundled, so it also works offline.

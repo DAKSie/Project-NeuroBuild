@@ -2,7 +2,7 @@
 const targets = {
   web: process.env.WEB_URL ?? "http://localhost:5173",
   api: process.env.API_URL ?? "http://127.0.0.1:3001",
-  ai: process.env.AI_URL ?? "http://127.0.0.1:8000",
+  ai: process.env.AI_URL ?? "http://127.0.0.1:8008",
   "web -> api -> ai": `${process.env.WEB_URL ?? "http://localhost:5173"}/api`,
 };
 
