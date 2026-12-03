@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
+import { useSuggestion } from '../app/useBuddy';
 import { useT } from '../app/useT';
 import { ActivityCard } from '../components/ActivityCard';
 import { BuddyAvatar } from '../components/BuddyAvatar';
 import { buttonClass } from '../components/buttonClass';
+import { HintBubble } from '../components/HintBubble';
 import { ProgressBar } from '../components/ProgressBar';
 import { StreakChip } from '../components/StreakChip';
 import { XPChip } from '../components/XPChip';
@@ -14,6 +16,7 @@ import { questThisWeek, useStore } from '../store/useStore';
 export function Home() {
   const t = useT();
   const state = useStore();
+  const idea = useSuggestion();
   const subtitles: Record<Skill, string> = {
     reading: t('Read a tiny story', 'Magbasa ng munting kuwento'),
     number: t('Find the number spot', 'Hanapin ang puwesto ng numero'),
@@ -44,6 +47,7 @@ export function Home() {
       ))}
       <section className="flex flex-col gap-3 rounded-card border-[1.5px] border-line p-4">
         <h2 className="m-0">{t('Your buddy has an idea', 'May ideya ang kaibigan mo')}</h2>
+        <HintBubble text={idea?.message ?? null} thinkingLabel={t('Thinking', 'Nag-iisip')} />
         <Link to="/buddy" className={buttonClass()}>
           {t('See the idea', 'Tingnan ang ideya')}
         </Link>

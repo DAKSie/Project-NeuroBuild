@@ -23,7 +23,7 @@ export function Layout() {
       {TAB_ROUTES.includes(pathname) && (
         <BottomNav
           items={[
-            { to: '/home', icon: '🏠', label: 'Home' },
+            { to: '/home', icon: '🏠', label: t('Home', 'Simula') },
             { to: '/buddy', icon: '🎈', label: t('Play', 'Laro') },
             { to: '/friends', icon: '🤝', label: t('Friends', 'Kaibigan') },
             { to: '/me', icon: '🌟', label: t('Me', 'Ako') },
