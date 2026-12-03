@@ -24,6 +24,10 @@ export function FeedbackCorrect() {
       origin: { y: 0.35 },
       disableForReducedMotion: true,
     });
+    // Confetti belongs to this screen only: it must not drift onto the next one.
+    return () => {
+      confetti.reset();
+    };
   }, []);
 
   if (!state) return <Navigate to="/home" replace />;

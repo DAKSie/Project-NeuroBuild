@@ -58,7 +58,7 @@ function Game({ friend }: { friend: Friend }) {
 
   useEffect(() => {
     if (!said || said.reply !== null) return;
-    const phrase = PHRASES[said.turn % PHRASES.length];
+    const phrase = PHRASES[(said.turn + 1) % PHRASES.length];
     const timer = setTimeout(
       () => setSaid({ ...said, reply: language === 'fil' ? phrase.fil : phrase.en }),
       REPLY_MS,

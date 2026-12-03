@@ -36,7 +36,7 @@ export function Welcome() {
       <button
         type="button"
         aria-label={t('GabAi logo. Hold to reset the demo.', 'Logo ng GabAi. Diinan para umulit.')}
-        className="bob cursor-default rounded-card border-0 bg-transparent p-0 select-none [-webkit-touch-callout:none]"
+        className="cursor-default rounded-card border-0 bg-transparent p-0 select-none [-webkit-touch-callout:none]"
         onPointerDown={() => (hold.current = setTimeout(() => setSheet('reset'), HOLD_MS))}
         onPointerUp={release}
         onPointerLeave={release}
@@ -45,7 +45,10 @@ export function Welcome() {
         // detail 0 means Enter or Space: the keyboard way in.
         onClick={(e) => e.detail === 0 && setSheet('reset')}
       >
-        <Logo />
+        {/* The art bobs; the button holds still so a long press cannot slip off. */}
+        <span className="bob block">
+          <Logo />
+        </span>
       </button>
       <h1 className="m-0 text-4xl">GabAi</h1>
       <p className="m-0 text-xl">{t('Learn, play, grow', 'Matuto, maglaro, lumago')}</p>

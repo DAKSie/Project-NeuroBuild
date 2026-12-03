@@ -5,7 +5,7 @@ import { HINTS } from '../mock/buddy';
 import { useStore } from '../store/useStore';
 import { routes } from './router';
 
-vi.mock('canvas-confetti', () => ({ default: vi.fn() }));
+vi.mock('canvas-confetti', () => ({ default: Object.assign(vi.fn(), { reset: vi.fn() }) }));
 
 const open = (path: string) =>
   render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />);
