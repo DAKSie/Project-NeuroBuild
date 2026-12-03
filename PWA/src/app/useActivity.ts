@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { findActivity, pickActivity, SKILLS, type Activity, type Skill } from '../mock/activities';
+import { findActivity, pickActivity, SKILLS, type Skill } from '../mock/activities';
 import { useStore } from '../store/useStore';
 
 export interface PlayState {
@@ -17,19 +17,16 @@ export interface FeedbackState extends PlayState {
   note?: 'first' | 'smoother' | 'steady';
 }
 
-/** The activity asked for by `?id=`, or the next one for this skill. */
-export function useActivity<S extends Skill>(skill: S) {
+/** The story asked for by `?id=`, or the next one. */
+export function useActivity() {
   const language = useStore((s) => s.language);
   const requested = useSearchParams()[0].get('id');
   return useMemo(() => {
     const asked = requested ? findActivity(requested) : undefined;
-    const fits =
-      asked?.skill === skill && (asked.skill !== 'reading' || asked.language === language);
+    if (asked?.language === language) return asked;
     const s = useStore.getState();
-    const last = s.answerAttempts.at(-1)?.activityId;
-    const activity = fits ? asked : pickActivity(skill, language, s.completedActivities, last);
-    return activity as Extract<Activity, { skill: S }>;
-  }, [skill, language, requested]);
+    return pickActivity(language, s.completedActivities, s.answerAttempts.at(-1)?.activityId);
+  }, [language, requested]);
 }
 
 /** Records a checked answer and moves to the matching feedback screen. */
@@ -49,5 +46,6 @@ export function useFinish() {
       fromBuddy: play?.fromBuddy,
     };
     navigate(correct ? '/feedback/correct' : '/feedback/try-again', { state, replace: true });
+    if (correct) useStore.getState().alternateLanguage();
   };
 }

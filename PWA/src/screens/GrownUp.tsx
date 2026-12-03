@@ -1,3 +1,4 @@
+import type { IconName } from '../lib/icons';
 import { AppIcon } from '../components/AppIcon';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -14,7 +15,7 @@ export function GrownUp() {
   const navigate = useNavigate();
   const giveConsent = useStore((s) => s.giveConsent);
   const [agreed, setAgreed] = useState(DEMO_PREFILL_CONSENT);
-  const lines = [
+  const lines: { icon: IconName; en: string; fil: string }[] = [
     {
       icon: 'privacy' as const,
       en: 'We only keep a made-up nickname, an animal picture and game progress.',
@@ -31,6 +32,18 @@ export function GrownUp() {
       fil: 'Walang malayang chat. Nakatatanda ang nag-aapruba ng bagong kaibigan.',
     },
   ];
+  lines.push(
+    {
+      icon: 'reading' as const,
+      en: 'Age and grade are used only to pick the right difficulty.',
+      fil: 'Edad at baitang ay para lang piliin ang tamang antas.',
+    },
+    {
+      icon: 'microphone' as const,
+      en: 'If you turn on the real mic, the browser may send audio to its maker.',
+      fil: 'Kapag binuksan ang totoong mikropono, maaaring ipadala ng browser ang audio sa gumawa nito.',
+    },
+  );
   return (
     <>
       <TopBar title={t('For grown-ups', 'Para sa nakatatanda')} />

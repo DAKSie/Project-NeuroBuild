@@ -93,7 +93,7 @@ export default function SvgRenderer({ mood, px, paused, onReady }: RendererProps
       startVelocity: 18,
       scalar: 0.8,
       // The app's accents (canvas cannot read CSS variables): calm, no neon.
-      colors: ['#E0A526', '#4A7FA7', '#4F8A5B', '#C7683F'],
+      colors: ['#E0A526', '#2F6F9F', '#16706F', '#A35A00', '#7A4FA0'],
       origin: {
         x: (box.left + box.width / 2) / window.innerWidth || 0.5,
         y: (box.top + box.height / 3) / window.innerHeight || 0.4,

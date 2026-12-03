@@ -4,13 +4,53 @@
   --text: #22201e;
   --text-2: #57534e;
   --border: #d6cec0;
-  --success: #4f8a5b;
-  --retry: #c7683f;
-  --xp: #e0a526;
-  --team: #4a7fa7;
+
+  /* Each is paired with an icon, a shape and a text label. */
+  --success: #16706f;
+  --retry: #a35a00;
+  --xp: #e0a526; /* icon fills only, never text */
+  --team: #2f6f9f;
+
+  --sounds: #2f6f9f;
+  --sounds-tint: #dcebf5;
+  --words: #7a4fa0;
+  --words-tint: #e8ddf0;
+  --speed: #a35a00;
+  --speed-tint: #f9e5c2;
+  --mix: #16706f;
+  --mix-tint: #d5ecea;
 
   /* Comfort settings: overwritten live by the app. */
   --font-scale: 1;
   --letter-spacing: 0.05em;
   --tint: transparent;
+}
+
+[data-track='PHON'] {
+  --track: var(--sounds);
+  --track-tint: var(--sounds-tint);
+}
+[data-track='ORTHO'] {
+  --track: var(--words);
+  --track-tint: var(--words-tint);
+}
+[data-track='RAN'] {
+  --track: var(--speed);
+  --track-tint: var(--speed-tint);
+}
+[data-track='DUAL'] {
+  --track: var(--mix);
+  --track-tint: var(--mix-tint);
+}
+
+/* Calm color mode: tints only, quieter pictures. */
+html[data-color='calm'] {
+  --sounds: var(--text-2);
+  --words: var(--text-2);
+  --speed: var(--text-2);
+  --mix: var(--text-2);
+  --team: var(--text-2);
+}
+html[data-color='calm'] .illustration {
+  filter: saturate(0.35);
 }

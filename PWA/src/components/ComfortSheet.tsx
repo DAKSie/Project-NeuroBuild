@@ -6,16 +6,16 @@ import { Sheet } from './Sheet';
 import { TextBlock } from './TextBlock';
 
 const TINT_NAMES: Record<Tint, [string, string]> = {
-  none: ['None', 'Wala'],
   cream: ['Cream', 'Krema'],
-  mint: ['Mint', 'Mint'],
+  peach: ['Peach', 'Pitsoy'],
+  butter: ['Butter', 'Mantikilya'],
   sky: ['Sky', 'Langit'],
 };
 
 /** Comfort settings apply at once: the preview and the whole app follow the sliders. */
 export function ComfortSheet({ onClose }: { onClose: () => void }) {
   const t = useT();
-  const language = useStore((s) => s.language);
+  const languageMode = useStore((s) => s.languageMode);
   const settings = useStore((s) => s.comfortSettings);
   const level = useStore((s) => s.skills.reading.level);
   const { setComfort, setLanguage } = useStore.getState();
@@ -67,6 +67,21 @@ export function ComfortSheet({ onClose }: { onClose: () => void }) {
           ))}
         </div>
       </fieldset>
+      <fieldset className="m-0 border-0 p-0">
+        <legend className="mb-2 font-bold">{t('Color mode', 'Kulay')}</legend>
+        <div className="grid grid-cols-2 gap-2">
+          {(['colorful', 'calm'] as const).map((mode) => (
+            <Choice
+              key={mode}
+              name="color-mode"
+              checked={settings.colorMode === mode}
+              onChange={() => setComfort({ colorMode: mode })}
+            >
+              {mode === 'calm' ? t('Calm', 'Kalmado') : t('Colorful', 'Makulay')}
+            </Choice>
+          ))}
+        </div>
+      </fieldset>
       <label className="flex min-h-14 cursor-pointer items-center gap-4 font-bold">
         <input
           type="checkbox"
@@ -80,15 +95,26 @@ export function ComfortSheet({ onClose }: { onClose: () => void }) {
       <fieldset className="m-0 border-0 p-0">
         <legend className="mb-2 font-bold">{t('Language', 'Wika')}</legend>
         <div className="grid grid-cols-2 gap-2">
-          <Choice name="ui-language" checked={language === 'en'} onChange={() => setLanguage('en')}>
+          <Choice
+            name="ui-language"
+            checked={languageMode === 'en'}
+            onChange={() => setLanguage('en')}
+          >
             English
           </Choice>
           <Choice
             name="ui-language"
-            checked={language === 'fil'}
+            checked={languageMode === 'fil'}
             onChange={() => setLanguage('fil')}
           >
             Filipino
+          </Choice>
+          <Choice
+            name="ui-language"
+            checked={languageMode === 'both'}
+            onChange={() => setLanguage('both')}
+          >
+            {t('Both', 'Pareho')}
           </Choice>
         </div>
       </fieldset>

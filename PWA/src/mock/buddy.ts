@@ -8,12 +8,20 @@ import type { Lang } from '../lib/tts';
 import type { Data } from '../store/useStore';
 import type { IconName } from '../lib/icons';
 import { nextGame } from '../lib/skillRouter';
-import { findActivity, pickActivity, SKILLS, type Skill } from './activities';
+import { findActivity, pickActivity, SKILLS } from './activities';
 import { findItem, GAMES, pickItem, TRACKS, type Tag } from './skills';
+import { pickSentence } from './underline';
+import { themeOf, trackBand } from '../store/useStore';
 
 export type BuddyState = Pick<
   Data,
-  'answerAttempts' | 'completedActivities' | 'language' | 'skillLog'
+  | 'answerAttempts'
+  | 'completedActivities'
+  | 'language'
+  | 'skillLog'
+  | 'tracks'
+  | 'ageYears'
+  | 'grade'
 >;
 
 export interface Suggestion {
@@ -30,31 +38,14 @@ export interface BuddyClient {
   getHint(activityId: string, attemptCount: number, language: Lang): Promise<string>;
 }
 
-const RECENT = 10;
-const UNTRIED = 0.5;
-
-/** Weakest recent skill first. Ties keep the reading, number, handwriting order. */
-export function rankSkills(attempts: BuddyState['answerAttempts']): Skill[] {
-  const recent = attempts.slice(-RECENT);
-  const score = (skill: Skill) => {
-    const mine = recent.filter((a) => a.skill === skill);
-    return mine.length ? mine.filter((a) => a.correct).length / mine.length : UNTRIED;
-  };
-  return (Object.keys(SKILLS) as Skill[]).sort((a, b) => score(a) - score(b));
-}
-
-const IDEAS: Record<Skill, Record<Lang, string>> = {
-  reading: {
+const IDEAS: Record<'detective' | 'story', Record<Lang, string>> = {
+  detective: {
+    en: 'Shall we solve a word mystery?',
+    fil: 'Lutasin natin ang misteryo ng salita?',
+  },
+  story: {
     en: 'I have a tiny story. Shall we read it together?',
     fil: 'May munting kuwento ako. Basahin natin?',
-  },
-  number: {
-    en: 'Shall we hop along the number line next?',
-    fil: 'Lumundag naman tayo sa linya ng numero?',
-  },
-  handwriting: {
-    en: 'Shall we draw a letter with your finger?',
-    fil: 'Gumuhit tayo ng letra gamit ang daliri?',
   },
 };
 
@@ -65,32 +56,20 @@ const PRACTICE: Record<Tag, Record<Lang, string>> = {
   DUAL: { en: "Let's mix sounds and a warm-up!", fil: 'Paghaluin natin ang tunog at pampainit!' },
 };
 
-/** Number and trace hints never name a number or a spot on the line. Reading hints live on each activity. */
-export const HINTS: Record<'number' | 'handwriting', Record<Lang, string[]>> = {
-  number: {
-    en: [
-      'Where does the line begin? What happens to the numbers as you move right?',
-      'Can you touch the start and count each little step out loud?',
-      'Which labelled number is closest to yours? How many steps away is it?',
-      'Is the number you are looking for bigger or smaller than where you stopped?',
-    ],
-    fil: [
-      'Saan nagsisimula ang linya? Ano ang nangyayari sa numero habang pakanan ka?',
-      'Puwede mo bang hawakan ang simula at bilangin nang malakas ang bawat hakbang?',
-      'Aling nakasulat na numero ang pinakamalapit? Ilang hakbang ang layo nito?',
-      'Mas malaki ba o mas maliit ang hinahanap mo kaysa sa hinintuan mo?',
-    ],
+/** Underline Detective and shared-word hints never spell the word. */
+export const HINTS: Record<'detective' | 'build', Record<Lang, string[]>> = {
+  detective: {
+    en: ['Listen to the whole sentence again.', 'Say the word slowly. How many beats do you hear?'],
+    fil: ['Pakinggan ulit ang buong pangungusap.', 'Bigkasin nang dahan-dahan. Ilang pantig ito?'],
   },
-  handwriting: {
+  build: {
     en: [
-      'Where could you start so the line feels easy to follow?',
-      'Can you follow the dotted path slowly, one line at a time?',
-      'Which part of the path has no ink on it yet?',
+      'Say the word slowly. Which sound comes next?',
+      'Look at the picture and say its name again.',
     ],
     fil: [
-      'Saan ka puwedeng magsimula para madaling sundan ang linya?',
-      'Masusundan mo ba nang dahan-dahan ang tuldok-tuldok na daan, isa-isang guhit?',
-      'Aling bahagi ng daan ang wala pang tinta?',
+      'Bigkasin nang dahan-dahan. Anong tunog ang kasunod?',
+      'Tingnan ang larawan at sabihin ulit ang ngalan.',
     ],
   },
 };
@@ -100,9 +79,12 @@ export function hintFor(activityId: string, attemptCount: number, language: Lang
   if (item) {
     return item.hintLadder[Math.min(Math.max(attemptCount, 1), item.hintLadder.length) - 1];
   }
-  const activity = findActivity(activityId);
-  if (!activity) return IDEAS.reading[language];
-  const hints = activity.skill === 'reading' ? activity.hints : HINTS[activity.skill][language];
+  const hints = activityId.startsWith('under-')
+    ? HINTS.detective[language]
+    : activityId.startsWith('word-')
+      ? HINTS.build[language]
+      : findActivity(activityId)?.hints;
+  if (!hints) return IDEAS.story[language];
   return hints[Math.min(Math.max(attemptCount, 1), hints.length) - 1];
 }
 
@@ -114,31 +96,45 @@ const think = <T>(key: string, value: T) =>
   new Promise<T>((resolve) => setTimeout(() => resolve(value), thinkingMs(key)));
 
 export const mockBuddy: BuddyClient = {
-  suggestNext({ answerAttempts, completedActivities, language, skillLog }, skip = 0) {
-    // First idea: the practice router. "Pick something else" walks the other skills.
-    const ranked = rankSkills(answerAttempts);
-    const turn = skip % (ranked.length + 1);
+  suggestNext(state, skip = 0) {
+    const { answerAttempts, completedActivities, language, skillLog } = state;
+    // The practice router comes first; "Pick something else" walks the other two.
+    const turn = skip % 3;
     if (turn === 0) {
       const kind = nextGame(skillLog);
       const { tag, en, fil } = GAMES[kind];
-      const { id } = pickItem(kind, language, completedActivities);
+      const { id } = pickItem(kind, language, completedActivities, trackBand(state, tag));
       return think(id, {
         activityId: id,
         path: `/play/skill/${kind}?id=${id}`,
-        icon: TRACKS[tag].icon,
+        icon: TRACKS[tag].art,
         title: language === 'fil' ? fil : en,
         message: PRACTICE[tag][language],
       });
     }
-    const skill = ranked[turn - 1];
+    if (turn === 1) {
+      const { id } = pickSentence(
+        language,
+        trackBand(state, 'ORTHO'),
+        themeOf(state),
+        completedActivities,
+      );
+      return think(id, {
+        activityId: id,
+        path: `/play/underline?id=${id}`,
+        icon: 'artDetective',
+        title: language === 'fil' ? 'Detektib ng Guhit' : 'Underline Detective',
+        message: IDEAS.detective[language],
+      });
+    }
     const last = answerAttempts.at(-1)?.activityId;
-    const activityId = pickActivity(skill, language, completedActivities, last).id;
-    return think(activityId, {
-      activityId,
-      path: `${SKILLS[skill].path}?id=${activityId}`,
-      icon: SKILLS[skill].icon,
-      title: SKILLS[skill][language],
-      message: IDEAS[skill][language],
+    const { id } = pickActivity(language, completedActivities, last);
+    return think(id, {
+      activityId: id,
+      path: `${SKILLS.reading.path}?id=${id}`,
+      icon: 'artStory',
+      title: SKILLS.reading[language],
+      message: IDEAS.story[language],
     });
   },
   getHint(activityId, attemptCount, language) {

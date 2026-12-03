@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useBuddyMood } from '../hooks/useBuddyMood';
-import { simulateSpeech, speak } from '../lib/tts';
+import { sayUnprompted } from '../lib/voice';
 import { buddy, type Suggestion } from '../mock/buddy';
 import { useStore } from '../store/useStore';
 
@@ -28,8 +28,7 @@ export function useSuggestion(skip = 0): Suggestion | null {
 /** Says a buddy line aloud, or mouths it silently when sound is off. */
 export function say(text: string) {
   const { language, comfortSettings } = useStore.getState();
-  if (comfortSettings.soundOn) speak(text, language);
-  else simulateSpeech(text);
+  sayUnprompted(text, language, comfortSettings.soundOn);
 }
 
 /** Thinking while the line is on its way, then talking. `after` delays the thinking face. */

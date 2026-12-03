@@ -62,3 +62,18 @@
 - **Rive and Lottie runtimes are precached** even while off, as the patch asks. That adds several
   megabytes to the offline download.
 - **The buddy's button** on Home reads the suggestion aloud; on activity screens it opens a hint.
+
+## Reading and spelling only (supersedes earlier entries about other skills and old colors)
+
+- **Scope:** only reading and spelling activities remain. Co-play builds a word, taking turns.
+- **Copy layer:** the inline `t(english, filipino)` pairs are the small typed dictionary; no i18n
+  library was added. "Both" switches language after each completed activity.
+- **Persisted data** moved to version 2. Progress is kept; removed settings are dropped.
+- **Underline Detective XP:** effort XP on the first unsuccessful try; a solve after peeking or
+  after the sentence returned earns effort XP instead of the full amount.
+- **Today's path** shows the router's track, Underline Detective and one more, which keeps to two
+  track colors. The game hub necessarily shows all four.
+- **Say it** takes two taps: the model voice, then the child's turn.
+- **Grown-up check** is one multiplication question. It is not real verification.
+- **Warm-up** adjusts only sound and word tracks.
+- **Weekly view** is a list of tracks practiced, inside Grown-up settings.

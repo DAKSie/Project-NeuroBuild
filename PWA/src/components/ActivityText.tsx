@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { getActivityFont, type Level } from '../lib/activityFont';
 
 /** About two lines of activity text on a phone. Anything longer reads better left-aligned. */
@@ -7,13 +8,15 @@ interface Props {
   text: string;
   level: Level;
   item?: number;
+  /** The same text with markup, when part of it needs to stand out. */
+  children?: ReactNode;
 }
 
-export function ActivityText({ text, level, item }: Props) {
+export function ActivityText({ text, level, item, children }: Props) {
   const short = text.length <= SHORT;
   return (
     <div
-      className={`flex min-h-32 flex-col justify-center rounded-card border-[1.5px] border-line bg-surface p-6 ${short ? 'items-center' : 'items-start'}`}
+      className={`flex min-h-32 flex-col justify-center rounded-card border-[1.5px] border-line bg-(--track-tint,var(--surface)) p-6 ${short ? 'items-center' : 'items-start'}`}
     >
       <p
         data-activity-text
@@ -25,7 +28,7 @@ export function ActivityText({ text, level, item }: Props) {
           maxWidth: short ? '22ch' : '28ch',
         }}
       >
-        {text}
+        {children ?? text}
       </p>
     </div>
   );

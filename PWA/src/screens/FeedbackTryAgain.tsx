@@ -23,7 +23,7 @@ export function FeedbackTryAgain() {
       <h1 className="m-0">{t('Good try!', 'Magandang subok!')}</h1>
       <p className="m-0">{t('Trying is how we grow.', 'Sa pagsubok tayo lumalago.')}</p>
       <p className="m-0 rounded-full border-2 border-retry bg-surface px-6 py-2 font-bold">
-        <AppIcon name="streak" decorative /> +{state.xp} XP {t('for trying', 'sa pagsubok')}
+        <AppIcon name="retry" decorative /> +{state.xp} XP {t('for trying', 'sa pagsubok')}
       </p>
       <div className="w-full text-left">
         <HintBubble text={hint} thinkingLabel={t('Thinking', 'Nag-iisip')} />

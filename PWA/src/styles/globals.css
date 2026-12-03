@@ -66,41 +66,15 @@
 }
 
 @layer components {
-  .number-line {
-    position: relative;
-    padding-top: 3.5rem;
-  }
-  .number-line .marker {
-    position: absolute;
-    top: 0;
-    transform: translateX(-50%);
-    pointer-events: none;
-  }
-  .number-line input {
-    appearance: none;
-    display: block;
-    width: 100%;
-    height: 56px;
-    margin: 0;
-    background: linear-gradient(var(--text), var(--text)) center / calc(100% - 56px) 4px no-repeat;
-    touch-action: none;
-    cursor: pointer;
-  }
-  .number-line input::-webkit-slider-thumb {
-    appearance: none;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    border: 4px solid var(--text);
-    background: color-mix(in srgb, var(--team) 35%, var(--bg));
-  }
-  .number-line input::-moz-range-thumb {
-    box-sizing: border-box;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    border: 4px solid var(--text);
-    background: color-mix(in srgb, var(--team) 35%, var(--bg));
+  /* The only underline in the app: Underline Detective's marked word. */
+  .detective-word {
+    text-decoration: underline;
+    text-decoration-color: var(--words);
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+    background: color-mix(in srgb, var(--words) 12%, var(--bg));
+    border-radius: 0.35em;
+    padding: 0 0.15em;
   }
 
   .bob {

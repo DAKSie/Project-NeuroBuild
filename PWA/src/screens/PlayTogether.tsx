@@ -1,24 +1,21 @@
-import { LiveBuddy } from '../components/buddy/LiveBuddy';
-import { useBuddyMood, useMoodOnOpen } from '../hooks/useBuddyMood';
-import { AppIcon } from '../components/AppIcon';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { useActivity } from '../app/useActivity';
 import { useHint } from '../app/useBuddy';
 import { useT } from '../app/useT';
+import { AppIcon } from '../components/AppIcon';
 import { AvatarTag } from '../components/AvatarTag';
+import { LiveBuddy } from '../components/buddy/LiveBuddy';
 import { Button } from '../components/Button';
 import { buttonClass } from '../components/buttonClass';
 import { HintBubble } from '../components/HintBubble';
-import { NumberLine } from '../components/NumberLine';
 import { PhraseChip } from '../components/PhraseChip';
 import { Sheet } from '../components/Sheet';
 import { TopBar } from '../components/TopBar';
 import { TTSButton } from '../components/TTSButton';
-import { checkNumber } from '../lib/check';
-import { avatarIcon } from '../mock/avatars';
+import { useBuddyMood, useMoodOnOpen } from '../hooks/useBuddyMood';
 import type { Friend } from '../mock/friends';
 import { PHRASES, STICKERS } from '../mock/phrases';
+import { BUILD_WORDS } from '../mock/underline';
 import { useStore } from '../store/useStore';
 
 const REPLY_MS = 900;
@@ -35,53 +32,76 @@ export function PlayTogether() {
   return friend ? <Game friend={friend} /> : <Navigate to="/friends" replace />;
 }
 
-/** Co-play with a mocked friend. Only preset phrases and stickers: there is no text input. */
+/** Two players build one word, taking turns. Only preset phrases and stickers: no text input. */
 function Game({ friend }: { friend: Friend }) {
   const t = useT();
   const navigate = useNavigate();
-  const language = useStore((s) => s.language);
   const nickname = useStore((s) => s.nickname);
   const avatar = useStore((s) => s.avatar);
-  const soundOn = useStore((s) => s.comfortSettings.soundOn);
   const blockFriend = useStore((s) => s.blockFriend);
-  // Frozen at mount so finishing does not swap the question under the players.
-  const [activity] = useState(useActivity('number'));
-  const [value, setValue] = useState(() => Math.max(0, activity.target - 3));
-  const [result, setResult] = useState<'open' | 'miss' | 'done'>('open');
+  // Frozen at mount so finishing does not swap the word under the players.
+  const [round] = useState(() => {
+    const s = useStore.getState();
+    const pool = BUILD_WORDS[s.language];
+    return {
+      lang: s.language,
+      ...(pool.find((w) => !s.completedActivities.includes(w.id)) ?? pool[0]),
+    };
+  });
+  const letters = [...round.word];
+  const [filled, setFilled] = useState(0);
   const [misses, setMisses] = useState(0);
+  const [missed, setMissed] = useState(false);
   const [said, setSaid] = useState<{ mine: ReactNode; reply: string | null; turn: number } | null>(
     null,
   );
   const [panel, setPanel] = useState<'block' | 'report' | 'reported' | null>(null);
   useMoodOnOpen('idle');
-  const hint = useHint(misses ? activity.id : '', misses);
-  const question = t(
-    `Together: where does ${activity.target} go?`,
-    `Sabay tayo: saan ang ${activity.target}?`,
-  );
+  const hint = useHint(misses ? round.id : '', misses);
+  const done = filled === letters.length;
+  const friendsTurn = !done && filled % 2 === 1;
+  const question = t('Build the word together.', 'Buuin ang salita nang sabay.');
+
+  const place = () => {
+    setMissed(false);
+    setFilled(filled + 1);
+    if (filled + 1 < letters.length) return;
+    const s = useStore.getState();
+    s.submitAnswer({ activityId: round.id, skill: 'reading', correct: true });
+    useBuddyMood.getState().setMood('cheering', { holdMs: 2000 });
+  };
+
+  useEffect(() => {
+    if (!friendsTurn) return;
+    const timer = setTimeout(place, REPLY_MS);
+    return () => clearTimeout(timer);
+    // Only a change of turn starts the friend's move; chatting must not restart it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filled, friendsTurn]);
 
   useEffect(() => {
     if (!said || said.reply !== null) return;
     const phrase = PHRASES[(said.turn + 1) % PHRASES.length];
     const timer = setTimeout(
-      () => setSaid({ ...said, reply: language === 'fil' ? phrase.fil : phrase.en }),
+      () => setSaid({ ...said, reply: round.lang === 'fil' ? phrase.fil : phrase.en }),
       REPLY_MS,
     );
     return () => clearTimeout(timer);
-  }, [said, language]);
+  }, [said, round.lang]);
 
   const say = (mine: ReactNode) => setSaid({ mine, reply: null, turn: (said?.turn ?? -1) + 1 });
 
-  const check = () => {
-    const correct = checkNumber(activity, value);
-    useStore.getState().submitAnswer({ activityId: activity.id, skill: 'number', correct });
-    setResult(correct ? 'done' : 'miss');
-    if (correct) useBuddyMood.getState().setMood('cheering', { holdMs: 2000 });
-    if (!correct) setMisses(misses + 1);
+  const pick = (letter: string) => {
+    if (letter === letters[filled]) return place();
+    if (!misses) {
+      useStore.getState().submitAnswer({ activityId: round.id, skill: 'reading', correct: false });
+    }
+    setMisses(misses + 1);
+    setMissed(true);
   };
 
   return (
-    <>
+    <div className="contents" data-track="ORTHO">
       <TopBar title={t('Play together', 'Maglaro tayo')} />
       <div className="flex flex-wrap justify-between gap-2">
         <AvatarTag avatar={avatar} nickname={nickname} />
@@ -89,31 +109,31 @@ function Game({ friend }: { friend: Friend }) {
           <AvatarTag avatar={friend.avatar} nickname={friend.nickname} />
         </span>
       </div>
-      <div className="flex justify-center">
+      <div className="flex items-center justify-center gap-4">
         <LiveBuddy size="md" />
+        <span className="illustration">
+          <AppIcon name={round.icon} size={72} label={round.word} />
+        </span>
       </div>
-      <h2 className="m-0">{question}</h2>
-      <TTSButton
-        text={question}
-        lang={language}
-        soundOn={soundOn}
-        label={t('Hear it', 'Pakinggan')}
-        fallbackNote={t('No voice right now. Read along:', 'Walang boses ngayon. Sabayan:')}
-      />
-      <NumberLine
-        value={value}
-        label={question}
-        marker={avatarIcon(friend.avatar)}
-        onChange={(v) => {
-          setValue(v);
-          if (result === 'miss') setResult('open');
-        }}
-      />
-      {result === 'miss' && <HintBubble text={hint} thinkingLabel={t('Thinking', 'Nag-iisip')} />}
-      {result === 'done' ? (
+      <h2 className="m-0 text-center">{question}</h2>
+      <TTSButton text={round.word} lang={round.lang} label={t('Hear it', 'Pakinggan')} />
+      <ol
+        aria-label={t('The word', 'Ang salita')}
+        className="m-0 flex list-none justify-center gap-1 rounded-card bg-(--track-tint) p-3"
+      >
+        {letters.map((letter, i) => (
+          <li
+            key={i}
+            className={`grid size-14 place-items-center rounded-lg border-2 bg-bg text-3xl ${i < filled ? 'border-solid border-ink' : 'border-dashed border-ink-2'}`}
+          >
+            {i < filled ? letter : ''}
+          </li>
+        ))}
+      </ol>
+      {done ? (
         <>
           <p role="status" className="rise m-0 rounded-card border-2 border-success p-4 font-bold">
-            <AppIcon name="celebrate" decorative />{' '}
+            <AppIcon name="done" decorative />{' '}
             {t('You did it together!', 'Nagawa ninyo nang sabay!')}
           </p>
           <Link to="/team-quest" className={buttonClass()}>
@@ -121,8 +141,31 @@ function Game({ friend }: { friend: Friend }) {
           </Link>
         </>
       ) : (
-        <Button onClick={check}>{t('Check', 'Tingnan')}</Button>
+        <>
+          <p role="status" className="m-0 text-center font-bold">
+            {friendsTurn
+              ? `${friend.nickname}: ${t('my turn', 'ako naman')}`
+              : t('Your turn: tap a letter', 'Ikaw naman: pumili ng letra')}
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {letters
+              .slice(filled)
+              .sort()
+              .map((letter, i) => (
+                <Button
+                  key={`${filled}-${i}`}
+                  variant="secondary"
+                  className="px-4 text-3xl"
+                  disabled={friendsTurn}
+                  onClick={() => pick(letter)}
+                >
+                  {letter}
+                </Button>
+              ))}
+          </div>
+        </>
       )}
+      {missed && <HintBubble text={hint} thinkingLabel={t('Thinking', 'Nag-iisip')} />}
 
       <section aria-label={t('Say something', 'Magsabi')} className="flex flex-col gap-2">
         <div role="status" className="flex flex-col gap-1 empty:hidden">
@@ -208,6 +251,6 @@ function Game({ friend }: { friend: Friend }) {
           </Button>
         </Sheet>
       )}
-    </>
+    </div>
   );
 }

@@ -15,13 +15,15 @@ const HOLD_MS = 800;
 
 const TIPS = [
   ['Let’s start, Continue, I am ready', 'Simulan na, Magpatuloy, Handa na ako'],
-  ['Reading: pick “Red” (Filipino: “Pula”)', 'Pagbasa: piliin ang “Pula”'],
-  ['Next, then “Yes, let’s go”', 'Susunod, tapos “Sige, tara”'],
-  ['Sound Lab: tap the hat, then Next', 'Laro ng Tunog: piliin ang katugma, tapos Susunod'],
   [
-    'Home bar: Play, Yes, then tap each highlighted box',
-    'Sa ibaba: Laro, Sige, pindutin ang bawat maliwanag na kahon',
+    'Pick age 7, Next, Grade 2, Next, then Skip for now',
+    'Edad 7, Susunod, Baitang 2, Susunod, Laktawan',
   ],
+  [
+    'Underline Detective: type the marked word, Check',
+    'Detektib ng Guhit: i-type ang salita, Tingnan',
+  ],
+  ['Next, then “Yes, let’s go”', 'Susunod, tapos “Sige, tara”'],
   ['Home bar: Friends, Play together, Team quest, Me', 'Sa ibaba: Kaibigan, Maglaro, Misyon, Ako'],
   ['To start over: hold the logo on this screen', 'Para umulit: pindutin nang matagal ang logo'],
 ];
@@ -76,7 +78,7 @@ export function Welcome() {
       )}
       <button
         type="button"
-        className="min-h-14 border-0 bg-transparent px-4 text-sm text-ink-2 underline"
+        className="min-h-14 rounded-full border-[1.5px] border-line bg-transparent px-4 text-sm text-ink-2"
         onClick={() => setSheet('tips')}
       >
         {t('Demo tips', 'Gabay sa demo')}

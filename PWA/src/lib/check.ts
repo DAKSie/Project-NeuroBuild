@@ -1,49 +1,117 @@
 /** Deterministic answer checking. The buddy never grades. */
-import type { NumberActivity, Point, ReadingActivity, TraceActivity } from '../mock/activities';
+import type { ReadingActivity } from '../mock/activities';
 
 export const checkReading = (activity: ReadingActivity, choice: number) =>
   choice === activity.answer;
 
-export const checkNumber = (activity: NumberActivity, value: number) => value === activity.target;
+export const normalizeWord = (text: string) =>
+  text
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]/gu, '');
 
-const distance = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+export type ErrorType = 'swap' | 'omission' | 'addition' | 'reversal' | 'other';
 
-const length = (stroke: Point[]) =>
-  stroke.slice(1).reduce((sum, p, i) => sum + distance(stroke[i], p), 0);
-
-/** Evenly spaced points along a polyline, about `gap` grid units apart. */
-export function resample(stroke: Point[], gap = 2): Point[] {
-  const out: Point[] = stroke.slice(0, 1);
-  stroke.slice(1).forEach((to, i) => {
-    const from = stroke[i];
-    const n = Math.max(1, Math.ceil(distance(from, to) / gap));
-    for (let k = 1; k <= n; k++) {
-      out.push([from[0] + ((to[0] - from[0]) * k) / n, from[1] + ((to[1] - from[1]) * k) / n]);
-    }
-  });
-  return out;
+export interface Mark {
+  /** The typed letter, or an empty string where a letter is missing. */
+  ch: string;
+  same: boolean;
 }
 
-/** How near ink must be to count, and the pass marks. Deliberately generous. */
-const REACH = 10;
-const MIN_COVERAGE = 0.7;
-const MIN_SMOOTHNESS = 0.5;
+export interface Spelling {
+  result: 'correct' | 'near' | 'miss';
+  distance: number;
+  errorType: ErrorType | null;
+  marks: Mark[];
+}
 
-/**
- * Mock handwriting score. Coverage is the share of the guide with ink nearby.
- * Smoothness drops when there is far more ink than the path needs (scribbling).
- */
-export function scoreTrace(activity: TraceActivity, drawn: Point[][]) {
-  const ink = drawn.flatMap((s) => resample(s));
-  const guide = activity.strokes.flatMap((s) => resample(s));
-  const covered = guide.filter((g) => ink.some((p) => distance(g, p) <= REACH)).length;
-  const coverage = covered / guide.length;
-  const needed = activity.strokes.reduce((sum, s) => sum + length(s), 0);
-  const used = drawn.reduce((sum, s) => sum + length(s), 0);
-  const smoothness = used ? Math.min(1, (needed * 1.5) / used) : 0;
+/** Edit distance where swapping two neighbours counts as one edit. */
+function table(a: string[], b: string[]) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) =>
+    Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)),
+  );
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(
+        d[i - 1][j] + 1,
+        d[i][j - 1] + 1,
+        d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return d;
+}
+
+export const editDistance = (a: string, b: string) => table([...a], [...b])[a.length][b.length];
+
+const MIRRORS = ['bd', 'db', 'pq', 'qp'];
+
+export function checkSpelling(typed: string, target: string): Spelling {
+  const a = [...normalizeWord(typed)];
+  const b = [...normalizeWord(target)];
+  const d = table(a, b);
+  const distance = d[a.length][b.length];
+  const marks: Mark[] = [];
+  let swapped = false;
+  let i = a.length;
+  let j = b.length;
+  while (i > 0 || j > 0) {
+    if (i && j && a[i - 1] === b[j - 1] && d[i][j] === d[i - 1][j - 1]) {
+      marks.unshift({ ch: a[--i], same: true });
+      j--;
+    } else if (
+      i > 1 &&
+      j > 1 &&
+      a[i - 1] === b[j - 2] &&
+      a[i - 2] === b[j - 1] &&
+      d[i][j] === d[i - 2][j - 2] + 1
+    ) {
+      swapped = true;
+      marks.unshift({ ch: a[i - 2], same: false }, { ch: a[i - 1], same: false });
+      i -= 2;
+      j -= 2;
+    } else if (i && j && d[i][j] === d[i - 1][j - 1] + 1) {
+      marks.unshift({ ch: a[--i], same: false });
+      j--;
+    } else if (i && d[i][j] === d[i - 1][j] + 1) {
+      marks.unshift({ ch: a[--i], same: false });
+    } else {
+      marks.unshift({ ch: '', same: false });
+      j--;
+    }
+  }
+  const mirrored =
+    a.length === b.length &&
+    distance > 0 &&
+    a.every((c, k) => c === b[k] || MIRRORS.includes(c + b[k]));
+  const errorType: ErrorType | null = !distance
+    ? null
+    : mirrored
+      ? 'reversal'
+      : swapped && distance === 1
+        ? 'swap'
+        : a.length < b.length
+          ? 'omission'
+          : a.length > b.length
+            ? 'addition'
+            : 'other';
   return {
-    coverage,
-    smoothness,
-    pass: coverage >= MIN_COVERAGE && smoothness >= MIN_SMOOTHNESS,
+    result: distance === 0 ? 'correct' : distance === 1 && a.length ? 'near' : 'miss',
+    distance,
+    errorType,
+    marks,
   };
+}
+
+/** Lenient match for "Say it": the target anywhere in what was heard, give or take. */
+export function soundsClose(heard: string, target: string) {
+  const goal = normalizeWord(target);
+  return [heard, ...heard.split(/\s+/)].some((part) => {
+    const said = normalizeWord(part);
+    const longest = Math.max(said.length, goal.length);
+    return longest > 0 && 1 - editDistance(said, goal) / longest >= 0.6;
+  });
 }

@@ -3,7 +3,7 @@ import { GAMES, type Kind, type Tag } from '../mock/skills';
 
 export interface SkillLog {
   tag: Tag;
-  kind: Kind;
+  kind: Kind | 'underline';
   activityId: string;
   correct: boolean;
   responseTimeMs: number;
@@ -51,7 +51,8 @@ export function masteryFrom(log: SkillLog[]): Record<Tag, Mastery> {
   return all;
 }
 
-export const isSpeed = (kind: Kind) => GAMES[kind].tag === 'RAN' || GAMES[kind].tag === 'DUAL';
+export const isSpeed = (kind: SkillLog['kind']) =>
+  kind !== 'underline' && (GAMES[kind].tag === 'RAN' || GAMES[kind].tag === 'DUAL');
 
 /** The tracks to draw from, in the order they take turns. */
 export function plan(mastery: Record<Tag, Mastery>): Tag[] {
@@ -72,7 +73,7 @@ export function nextGame(log: SkillLog[]): Kind {
   const last = history.at(-1);
   const tired = history.length >= 2 && history.slice(-2).every(isSpeed);
   // Continue after the last track played, then take the next turn that is allowed.
-  const from = last ? turns.indexOf(GAMES[last].tag) + 1 : 0;
+  const from = last ? turns.indexOf(log[log.length - 1].tag) + 1 : 0;
   const order = turns.map((_, i) => turns[(from + i) % turns.length]);
   // If every planned track is speed work and two just happened, sound work is the breather.
   for (const tag of [...order, 'PHON' as const]) {

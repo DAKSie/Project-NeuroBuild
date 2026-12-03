@@ -4,25 +4,21 @@ Before presenting: `pnpm build`, `pnpm preview`, open the address in Chrome or E
 (390 x 844). The first load needs internet (icons are fetched once); wait for "Ready to work offline". To start fresh, hold the logo on the first screen
 (or focus it and press Enter), then "Reset demo".
 
-| Step | Screen        | Do this                                    | Say this                                   |
-| ---- | ------------- | ------------------------------------------ | ------------------------------------------ |
-| 1    | Welcome       | "Let's start"                              | Installs and works offline.                |
-| 2    | For grown-ups | "Continue"                                 | A grown-up says yes first.                 |
-| 3    | This is me    | "I am ready"                               | No typing, no real names.                  |
-| 4    | Home          | "Reading"                                  | Skills, never labels.                      |
-| 5    | Reading       | "Hear it", then "Red"                      | See it, hear it, do it.                    |
-| 6    | You did it    | "Next"                                     | XP rewards effort.                         |
-| 7    | Your buddy    | "Yes, let's go"                            | It suggests the next skill.                |
-| 8    | Rhyme Match   | "hat", "Next"                              | Sound practice, with a hint on a miss.     |
-| 9    | Home, Play    | "Yes, let's go", tap each lit box, "Next"  | A warm-up against your own best only.      |
-| 10   | Friends       | "Add friend", then "Play together"         | Codes only, grown-up approval.             |
-| 11   | Play together | Tap a phrase, slide to the target, "Check" | No free chat; block and report.            |
-| 12   | Team quest    | "See the team quest"                       | One shared bar, no ranking.                |
-| 13   | Me            | "Comfort menu"                             | Text size, spacing, tint, sound, language. |
+| Step | Screen              | Do this                                      | Say this                                  |
+| ---- | ------------------- | -------------------------------------------- | ----------------------------------------- |
+| 1    | Welcome             | "Let's start"                                | Installs and works offline.               |
+| 2    | For grown-ups       | "Continue"                                   | A grown-up says yes first.                |
+| 3    | This is me          | "I am ready"                                 | No typing, no real names.                 |
+| 4    | About you           | 7, "Next", "Grade 2", "Next"                 | Only used to pick difficulty.             |
+| 5    | Quick warm-up       | Play one, then "Skip for now"                | Never a test, no scores.                  |
+| 6    | Home                | "Underline Detective"                        | Color always comes with a shape and name. |
+| 7    | Underline Detective | Type a wrong spelling, then the right one    | A near miss gets shapes, not red.         |
+| 8    | You did it, buddy   | "Next", "Yes, let's go"                      | The buddy suggests; code decides.         |
+| 9    | Friends             | "Add friend", "Play together", tap letters   | Two players build one word. No free chat. |
+| 10   | Team quest          | "See the team quest"                         | One shared bar, no ranking.               |
+| 11   | Me                  | "Comfort menu": Calm, tint, Filipino or Both | Comfort stays in the child's hands.       |
 
-Optional: from Home, "Handwriting" and trace the letter from the green dot. After three good
-answers in one skill the activity text moves from "Starter" to "Growing", and "Make it easier"
-appears.
+Recall mode: pick age 11 and Grade 5, tap "Ready", type from memory.
 
-Voice playback depends on the voices installed on the device. Without one (common for Filipino),
-the app highlights the words to read along instead.
+Without recordings (see `VOICE.md`) voice depends on the device. With no Filipino voice, the app
+shows the syllables to read along.

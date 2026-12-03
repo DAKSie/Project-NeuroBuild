@@ -1,7 +1,6 @@
 # GabAi
 
-Learn, play, grow. A calm, mobile-first learning game for children, covering three skills: reading,
-number sense and handwriting. This is a hackathon prototype: front-end only, with no backend,
+Learn, play, grow. A calm, mobile-first reading and spelling game for children. This is a hackathon prototype: front-end only, with no backend,
 database or real AI calls.
 
 ## Run
@@ -52,11 +51,15 @@ path setting are needed, and a subfolder works.
 - Fonts are bundled and precached. Activity text changes font by level (`src/lib/activityFont.ts`);
   the level rules are in `src/lib/level.ts`. Licenses are in `CREDITS.md`.
 
+## Voice
+
+`pnpm audio:generate` records the items when Azure keys are set. See `VOICE.md`.
+
 ## What is mocked
 
 - Buddy ideas and hints (fixed text, 600 to 900 ms pause).
-- "Say it" (no microphone is used).
-- Handwriting score (path coverage and a scribble guard).
+- "Say it" (scripted unless the experimental real mic is switched on).
+- The grown-up check in Grown-up settings (a single question).
 - Friends, friend codes (only `STAR-42`), grown-up approval, co-play partner, block and report.
 - Team quest progress made by others.
 
@@ -65,6 +68,7 @@ path setting are needed, and a subfolder works.
 - Consent is pre-ticked for the demo: set `DEMO_PREFILL_CONSENT` to `false` in
   `src/screens/GrownUp.tsx`.
 - Replace the placeholder `public/icon-source.svg`.
-- Have a fluent Filipino speaker review the copy.
+- Have a fluent Filipino speaker review `FILIPINO_REVIEW.md`.
+- Replace the one-question grown-up check with real parental verification.
 
 See `DEMO.md` for the tap path and `DECISIONS.md` for assumptions.

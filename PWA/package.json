@@ -15,7 +15,8 @@
     "test": "vitest run",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "icons:check": "node scripts/icons-check.mjs"
+    "icons:check": "node scripts/icons-check.mjs",
+    "audio:generate": "node scripts/audio-generate.mjs"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",

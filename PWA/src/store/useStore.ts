@@ -1,7 +1,18 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import {
+  afterTry,
+  getDifficultyBand,
+  getThemeBand,
+  bandFor,
+  STEADY,
+  type Grade,
+  type Outcome,
+  type TrackProgress,
+} from '../lib/difficulty';
+import type { ErrorType } from '../lib/check';
 import type { SkillLog } from '../lib/skillRouter';
-import type { SkillItem } from '../mock/skills';
+import type { SkillItem, Tag } from '../mock/skills';
 import { afterAnswer, START, stepDown, type SkillProgress } from '../lib/level';
 import { addDays, recordPlay, toDay, weekStart, type StreakState } from '../lib/streak';
 import type { Lang } from '../lib/tts';
@@ -10,7 +21,7 @@ import type { Skill } from '../mock/activities';
 import type { AvatarId } from '../mock/avatars';
 import { CODE_FRIEND, DEMO_FRIEND_CODE, FRIENDS, type Friend } from '../mock/friends';
 
-export const TINTS = ['none', 'cream', 'mint', 'sky'] as const;
+export const TINTS = ['cream', 'peach', 'butter', 'sky'] as const;
 export type Tint = (typeof TINTS)[number];
 
 export interface ComfortSettings {
@@ -18,6 +29,9 @@ export interface ComfortSettings {
   letterSpacing: number;
   tint: Tint;
   soundOn: boolean;
+  colorMode: 'colorful' | 'calm';
+  /** Experimental browser speech recognition, switched on by a grown-up. */
+  realMic: boolean;
   /** How long a Word Wall word stays on screen. */
   flashMs?: number;
 }
@@ -28,11 +42,32 @@ export interface Attempt {
   activityId: string;
   skill: Skill;
   correct: boolean;
+  /** Finished with help: earns effort XP only. */
+  effortOnly?: boolean;
+}
+
+export type LanguageMode = Lang | 'both';
+
+export interface UnderlineLog {
+  typed: string;
+  target: string;
+  distance: number;
+  errorType: ErrorType | null;
+  hintsUsed: number;
+  mode: 'copy' | 'recall';
+  difficulty: number;
 }
 
 export interface Data extends StreakState {
   xp: number;
+  /** The language of the current activity. */
   language: Lang;
+  languageMode: LanguageMode;
+  /** Only used to pick difficulty and themes. */
+  ageYears: number | null;
+  grade: Grade | null;
+  tracks: Record<Tag, TrackProgress>;
+  underlineLog: UnderlineLog[];
   avatar: AvatarId;
   nickname: string;
   consent: boolean;
@@ -58,7 +93,14 @@ export interface Data extends StreakState {
 interface Actions {
   giveConsent: () => void;
   setProfile: (profile: Pick<Data, 'avatar' | 'nickname' | 'language'>) => void;
-  setLanguage: (language: Lang) => void;
+  setLanguage: (mode: LanguageMode) => void;
+  /** With "Both", the next activity uses the other language. */
+  alternateLanguage: () => void;
+  setAbout: (ageYears: number, grade: Grade) => void;
+  shiftTracks: (shifts: Partial<Record<Tag, number>>) => void;
+  tryTrack: (tag: Tag, outcome: Outcome) => void;
+  logUnderline: (entry: UnderlineLog) => void;
+  logPractice: (entry: Omit<SkillLog, 'day'>) => void;
   setComfort: (patch: Partial<ComfortSettings>) => void;
   submitAnswer: (attempt: Attempt) => number;
   easeActivity: (skill: Skill, activityId: string) => void;
@@ -80,6 +122,11 @@ export function initialData(today = toDay(new Date())): Data {
     playedDates: [addDays(today, -4), addDays(today, -2), addDays(today, -1)],
     frozenDates: [addDays(today, -3)],
     language: 'en',
+    languageMode: 'en',
+    ageYears: null,
+    grade: null,
+    tracks: { PHON: STEADY, ORTHO: STEADY, RAN: STEADY, DUAL: STEADY },
+    underlineLog: [],
     avatar: 'fox',
     nickname: '',
     consent: false,
@@ -87,13 +134,15 @@ export function initialData(today = toDay(new Date())): Data {
     comfortSettings: {
       fontScale: 1,
       letterSpacing: 0.05,
-      tint: 'none',
+      tint: 'cream',
       soundOn: true,
+      colorMode: 'colorful',
+      realMic: false,
     },
     questProgress: 6,
     questWeek: weekStart(today),
     completedActivities: [],
-    skills: { reading: START, number: START, handwriting: START },
+    skills: { reading: START },
     eased: {},
     skillLog: [],
     bests: {},
@@ -103,6 +152,13 @@ export function initialData(today = toDay(new Date())): Data {
     answerAttempts: [],
   };
 }
+
+type Profile = Pick<Data, 'ageYears' | 'grade'>;
+const baseBand = (s: Profile) => getDifficultyBand(s.grade ?? 'unsure', s.ageYears ?? 7);
+/** The difficulty band for one track right now. */
+export const trackBand = (s: Profile & Pick<Data, 'tracks'>, tag: Tag) =>
+  bandFor(baseBand(s), s.tracks[tag]);
+export const themeOf = (s: Profile) => getThemeBand(s.ageYears ?? 7);
 
 /** The level this activity is shown at: the skill's level, less any "easier" steps. */
 export const levelFor = (s: Pick<Data, 'skills' | 'eased'>, skill: Skill, activityId: string) =>
@@ -117,8 +173,38 @@ export const useStore = create<Data & Actions>()(
     (set, get) => ({
       ...initialData(),
       giveConsent: () => set({ consent: true }),
-      setProfile: (profile) => set({ ...profile, onboarded: true }),
-      setLanguage: (language) => set({ language }),
+      setProfile: (profile) =>
+        set({
+          ...profile,
+          languageMode: get().languageMode === 'both' ? 'both' : profile.language,
+          onboarded: true,
+        }),
+      setLanguage: (mode) =>
+        set({ languageMode: mode, language: mode === 'both' ? get().language : mode }),
+      alternateLanguage: () => {
+        const s = get();
+        if (s.languageMode === 'both') set({ language: s.language === 'en' ? 'fil' : 'en' });
+      },
+      setAbout: (ageYears, grade) => set({ ageYears, grade }),
+      shiftTracks: (shifts) =>
+        set((s) => ({
+          tracks: Object.fromEntries(
+            Object.entries(s.tracks).map(([tag, p]) => [
+              tag,
+              { ...STEADY, shift: p.shift + (shifts[tag as Tag] ?? 0) },
+            ]),
+          ) as Data['tracks'],
+        })),
+      tryTrack: (tag, outcome) =>
+        set((s) => ({
+          tracks: { ...s.tracks, [tag]: afterTry(baseBand(s), s.tracks[tag], outcome) },
+        })),
+      logPractice: (entry) =>
+        set((s) => ({
+          skillLog: [...s.skillLog, { ...entry, day: toDay(new Date()) }].slice(-200),
+        })),
+      logUnderline: (entry) =>
+        set((s) => ({ underlineLog: [...s.underlineLog, entry].slice(-100) })),
       setComfort: (patch) => set((s) => ({ comfortSettings: { ...s.comfortSettings, ...patch } })),
       submitAnswer: (attempt) => {
         const s = get();
@@ -127,7 +213,8 @@ export const useStore = create<Data & Actions>()(
         const progress = s.skills[skill];
         const played = levelFor(s, skill, id);
         const harder = played > progress.tried;
-        const gained = xpForAnswer(attempt.correct) + (harder ? XP.harder : 0);
+        const gained =
+          xpForAnswer(attempt.correct && !attempt.effortOnly) + (harder ? XP.harder : 0);
         const previous = s.answerAttempts.findLast((a) => a.activityId === id);
         const next = afterAnswer(progress, {
           correct: attempt.correct,
@@ -182,6 +269,7 @@ export const useStore = create<Data & Actions>()(
           skillLog: [...s.skillLog, entry].slice(-200),
           bests: speedy ? { ...s.bests, [item.kind]: Math.min(best ?? ms, ms) } : s.bests,
         });
+        get().tryTrack(item.tag, correct ? 'success' : 'hardMiss');
         const xp = get().submitAnswer({ activityId: item.id, skill: 'reading', correct });
         return { xp, note };
       },
@@ -198,6 +286,26 @@ export const useStore = create<Data & Actions>()(
       blockFriend: (id) => set((s) => ({ friends: s.friends.filter((f) => f.id !== id) })),
       reset: () => set(initialData()),
     }),
-    { name: 'gabai', version: 1 },
+    {
+      name: 'gabai',
+      version: 2,
+      // Keeps a child's progress while dropping settings that no longer exist.
+      migrate: (saved) => {
+        const old = saved as Partial<Data>;
+        const fresh = initialData();
+        return {
+          ...fresh,
+          ...old,
+          skills: { reading: old.skills?.reading ?? START },
+          comfortSettings: {
+            ...fresh.comfortSettings,
+            ...old.comfortSettings,
+            tint: 'cream' as const,
+          },
+          languageMode: old.language ?? 'en',
+          answerAttempts: (old.answerAttempts ?? []).filter((a) => a.skill === 'reading'),
+        };
+      },
+    },
   ),
 );

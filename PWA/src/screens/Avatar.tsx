@@ -13,7 +13,7 @@ const PAGE = 4;
 export function Avatar() {
   const t = useT();
   const navigate = useNavigate();
-  const { consent, avatar, nickname, language, setLanguage, setProfile } = useStore();
+  const { consent, avatar, nickname, language, languageMode, setLanguage, setProfile } = useStore();
   const [pickedAvatar, setAvatar] = useState(avatar);
   const [name, setName] = useState(nickname || NICKNAMES[0]);
   const [page, setPage] = useState(0);
@@ -62,19 +62,34 @@ export function Avatar() {
       </fieldset>
       <fieldset className="m-0 border-0 p-0">
         <legend className="mb-2 font-bold">{t('Language', 'Wika')}</legend>
-        <div className="grid grid-cols-2 gap-2">
-          <Choice name="language" checked={language === 'en'} onChange={() => setLanguage('en')}>
+        <div className="grid grid-cols-3 gap-2">
+          <Choice
+            name="language"
+            checked={languageMode === 'en'}
+            onChange={() => setLanguage('en')}
+          >
             English
           </Choice>
-          <Choice name="language" checked={language === 'fil'} onChange={() => setLanguage('fil')}>
+          <Choice
+            name="language"
+            checked={languageMode === 'fil'}
+            onChange={() => setLanguage('fil')}
+          >
             Filipino
+          </Choice>
+          <Choice
+            name="language"
+            checked={languageMode === 'both'}
+            onChange={() => setLanguage('both')}
+          >
+            {t('Both', 'Pareho')}
           </Choice>
         </div>
       </fieldset>
       <Button
         onClick={() => {
           setProfile({ avatar: pickedAvatar, nickname: name, language });
-          navigate('/home');
+          navigate('/about-you');
         }}
       >
         {t('I am ready', 'Handa na ako')}

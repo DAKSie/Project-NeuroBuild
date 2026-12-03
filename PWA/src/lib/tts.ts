@@ -30,7 +30,7 @@ export function onSpeaking(listener: Listener) {
   return () => void listeners.delete(listener);
 }
 
-function announce(next: boolean) {
+export function announce(next: boolean) {
   clearTimeout(pretend);
   if (speaking === next) return;
   speaking = next;

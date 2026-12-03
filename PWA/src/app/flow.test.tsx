@@ -1,7 +1,6 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { HINTS } from '../mock/buddy';
 import { GAMES } from '../mock/skills';
 import { useStore } from '../store/useStore';
 import { routes } from './router';
@@ -19,6 +18,11 @@ test('welcome to home without typing', async () => {
   fireEvent.click(screen.getByRole('link', { name: "Let's start" }));
   fireEvent.click(await screen.findByRole('button', { name: 'Continue' }));
   fireEvent.click(await screen.findByRole('button', { name: 'I am ready' }));
+  fireEvent.click(await screen.findByRole('radio', { name: '7' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+  fireEvent.click(screen.getByRole('radio', { name: 'Grade 2' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Skip for now' }));
   expect(await screen.findByRole('heading', { name: /Hi, Sunny Otter/ })).toBeTruthy();
 });
 
@@ -36,6 +40,7 @@ test('home is closed without consent', async () => {
 const signIn = () => {
   useStore.getState().giveConsent();
   useStore.getState().setProfile({ avatar: 'fox', nickname: 'Sunny Otter', language: 'en' });
+  useStore.getState().setAbout(7, 'g2');
 };
 
 test('a miss earns effort XP and retries the same story; a hit celebrates', async () => {
@@ -46,24 +51,6 @@ test('a miss earns effort XP and retries the same story; a hit celebrates', asyn
   fireEvent.click(await screen.findByRole('button', { name: 'Red' }));
   expect(await screen.findByRole('heading', { name: 'You did it!' })).toBeTruthy();
   expect(useStore.getState()).toMatchObject({ xp: 60, completedActivities: ['read-en-1'] });
-});
-
-test('the buddy leads from a miss on the number line, with a hint, back home', async () => {
-  signIn();
-  useStore.getState().submitAnswer({ activityId: 'read-en-1', skill: 'reading', correct: true });
-  open('/buddy');
-  const wait = { timeout: 2000 };
-  expect(await screen.findByText(/play with sounds/, {}, wait)).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Pick something else' }));
-  expect(await screen.findByText(/number line/, {}, wait)).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: "Yes, let's go" }));
-  fireEvent.click(await screen.findByRole('button', { name: 'Check' }));
-  expect(await screen.findByText(HINTS.number.en[0], {}, wait)).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-  fireEvent.change(await screen.findByRole('slider'), { target: { value: '7' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Check' }));
-  fireEvent.click(await screen.findByRole('button', { name: 'Next' }));
-  expect(await screen.findByRole('heading', { name: /Hi, Sunny Otter/ })).toBeTruthy();
 });
 
 test('every practice game opens, and a rhyme can be won', async () => {
@@ -79,27 +66,49 @@ test('every practice game opens, and a rhyme can be won', async () => {
   expect(useStore.getState().skillLog[0]).toMatchObject({ tag: 'PHON', correct: true });
 });
 
-test('a letter can be traced with the keyboard', async () => {
+test('underline detective, copy mode: a near miss is gentle, then it is solved', async () => {
   signIn();
-  open('/play/handwriting?id=trace-l');
-  for (let i = 0; i < 4; i++) fireEvent.keyDown(screen.getByRole('application'), { key: ' ' });
-  fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+  open('/play/underline?id=under-en-1-1');
+  const box = screen.getByRole('textbox', { name: 'Type the word' });
+  expect(box.getAttribute('spellcheck')).toBe('false');
+  fireEvent.change(box, { target: { value: 'cta' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+  expect(screen.getByText('Almost! Check the letters')).toBeTruthy();
+  fireEvent.change(box, { target: { value: ' Cat. ' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Check' }));
   expect(await screen.findByRole('heading', { name: 'You did it!' })).toBeTruthy();
+  expect(useStore.getState().underlineLog[0]).toMatchObject({ errorType: 'swap', mode: 'copy' });
+  expect(useStore.getState().xp).toBe(60);
 });
 
-test('friend code, co-play with preset phrases, and block', async () => {
+test('underline detective, recall mode in Filipino: peeking earns effort XP only', async () => {
+  signIn();
+  useStore.getState().setLanguage('fil');
+  open('/play/underline?id=under-fil-4-1');
+  expect(screen.queryByRole('textbox')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Handa na' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Silipin ulit' }));
+  // Peeking shows the sentence again; "Ready" puts it away.
+  fireEvent.click(screen.getByRole('button', { name: 'Handa na' }));
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'paruparo' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Tingnan' }));
+  await screen.findByRole('heading', { name: 'Nagawa mo!' });
+  expect(useStore.getState().xp).toBe(45);
+});
+
+test('friend code, building a word together, and block', async () => {
   signIn();
   open('/friends');
   fireEvent.click(screen.getByRole('button', { name: 'Add friend' }));
   expect(screen.getByText('Waiting for a grown-up')).toBeTruthy();
   fireEvent.click(screen.getByRole('link', { name: 'Play together' }));
-  expect(await screen.findByRole('slider')).toBeTruthy();
+  fireEvent.click(await screen.findByRole('button', { name: 'f' }));
   expect(screen.queryByRole('textbox')).toBeNull();
-  fireEvent.click(screen.getByRole('button', { name: 'Nice try!' }));
-  fireEvent.change(screen.getByRole('slider'), { target: { value: '7' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Check' }));
-  expect(screen.getByText('You did it together!')).toBeTruthy();
-  expect(screen.getByRole('slider').getAttribute('aria-label')).toContain('7');
+  const turn = () =>
+    expect(screen.getByRole('button', { name: 's' })).toHaveProperty('disabled', false);
+  await waitFor(turn, { timeout: 2000 });
+  fireEvent.click(screen.getByRole('button', { name: 's' }));
+  expect(await screen.findByText('You did it together!', {}, { timeout: 2000 })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Block' }));
   fireEvent.click(screen.getByRole('button', { name: 'Yes, block' }));
   expect(await screen.findByRole('heading', { name: 'Friends' })).toBeTruthy();
@@ -121,10 +130,10 @@ test('the comfort menu changes the live CSS variables and the language', () => {
   open('/me');
   fireEvent.click(screen.getByRole('button', { name: 'Comfort menu' }));
   fireEvent.change(screen.getByRole('slider', { name: 'Text size' }), { target: { value: '1.2' } });
-  fireEvent.click(screen.getByRole('radio', { name: 'Mint' }));
+  fireEvent.click(screen.getByRole('radio', { name: 'Peach' }));
   const { style } = document.documentElement;
   expect(style.getPropertyValue('--font-scale')).toBe('1.2');
-  expect(style.getPropertyValue('--tint')).toBe('#dcf5e3');
+  expect(style.getPropertyValue('--tint')).toBe('#ffeadb');
   fireEvent.click(screen.getByRole('radio', { name: 'Filipino' }));
   expect(screen.getByRole('heading', { name: 'Menu ng ginhawa' })).toBeTruthy();
 });

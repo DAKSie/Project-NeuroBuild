@@ -6,24 +6,19 @@ import { Buddy } from '../components/buddy/Buddy';
 import { ComfortSheet } from '../components/ComfortSheet';
 import { Button } from '../components/Button';
 import { HintBubble } from '../components/HintBubble';
-import { NumberLine } from '../components/NumberLine';
 import { PhraseChip } from '../components/PhraseChip';
 import { ProgressBar } from '../components/ProgressBar';
 import { Sheet } from '../components/Sheet';
 import { StreakChip } from '../components/StreakChip';
 import { TextBlock } from '../components/TextBlock';
 import { TopBar } from '../components/TopBar';
-import { TraceCanvas } from '../components/TraceCanvas';
 import { TTSButton } from '../components/TTSButton';
 import { XPChip } from '../components/XPChip';
-import { TRACES, type Point } from '../mock/activities';
 
 /** Development only: /#/dev/components */
 export default function Gallery() {
   const [sheet, setSheet] = useState(false);
-  const [spot, setSpot] = useState(3);
   const [comfort, setComfort] = useState(false);
-  const [ink, setInk] = useState<Point[][]>([]);
   return (
     <main className="mx-auto flex max-w-[480px] flex-col gap-4 bg-bg p-4">
       <TopBar title="Components" />
@@ -41,8 +36,6 @@ export default function Gallery() {
       </div>
       <ActivityCard to="." icon="reading" title="Reading" subtitle="A short story" />
       <Buddy mood="idle" />
-      <NumberLine value={spot} onChange={setSpot} label="Number line" />
-      <TraceCanvas guide={TRACES[0].strokes} drawn={ink} onChange={setInk} label="Trace pad" />
       <HintBubble text={null} thinkingLabel="Thinking" />
       <HintBubble text="What do you see first?" thinkingLabel="Thinking" />
       {([1, 2, 3] as const).map((level) => (
@@ -50,7 +43,7 @@ export default function Gallery() {
           The cat sat on the mat. ({level})
         </TextBlock>
       ))}
-      <TTSButton text="The cat sat." lang="en" label="Hear it" fallbackNote="Read along:" />
+      <TTSButton text="The cat sat." lang="en" label="Hear it" />
       <ProgressBar value={6} max={10} label="Team quest" />
       <AvatarTag avatar="fox" nickname="Sunny Otter" />
       <PhraseChip onClick={() => undefined}>Nice try!</PhraseChip>

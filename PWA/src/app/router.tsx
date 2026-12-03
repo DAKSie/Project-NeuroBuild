@@ -11,8 +11,10 @@ import { PlayTogether } from '../screens/PlayTogether';
 import { SkillPlay } from '../screens/SkillPlay';
 import { Track, Tracks } from '../screens/Tracks';
 import { TeamQuest } from '../screens/TeamQuest';
-import { Handwriting } from '../screens/Handwriting';
-import { NumberLinePlay } from '../screens/NumberLinePlay';
+import { AboutYou } from '../screens/AboutYou';
+import { GrownUpSettings } from '../screens/GrownUpSettings';
+import { Underline } from '../screens/Underline';
+import { WarmUp } from '../screens/WarmUp';
 import { Home } from '../screens/Home';
 import { Welcome } from '../screens/Welcome';
 import { Layout, RequireProfile } from './Layout';
@@ -38,14 +40,16 @@ export const routes: RouteObject[] = [
       { path: '/welcome', element: <Welcome /> },
       { path: '/grown-up', element: <GrownUp /> },
       { path: '/avatar', element: <Avatar /> },
+      { path: '/about-you', element: <AboutYou /> },
       {
         element: <RequireProfile />,
         children: [
           { path: '/home', element: <Home /> },
           { path: '/buddy', element: <BuddyScreen /> },
           { path: '/play/reading', element: <Reading /> },
-          { path: '/play/number-line', element: <NumberLinePlay /> },
-          { path: '/play/handwriting', element: <Handwriting /> },
+          { path: '/play/underline', element: <Underline /> },
+          { path: '/warm-up', element: <WarmUp /> },
+          { path: '/grown-up-settings', element: <GrownUpSettings /> },
           { path: '/friends', element: <Friends /> },
           { path: '/play/together', element: <PlayTogether /> },
           { path: '/team-quest', element: <TeamQuest /> },

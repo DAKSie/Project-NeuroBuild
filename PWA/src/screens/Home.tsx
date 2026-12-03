@@ -1,30 +1,31 @@
-import { useMoodOnOpen } from '../hooks/useBuddyMood';
-import { AppIcon } from '../components/AppIcon';
 import { Link } from 'react-router-dom';
 import { say, useSuggestion } from '../app/useBuddy';
 import { useT } from '../app/useT';
-import { ActivityCard } from '../components/ActivityCard';
+import { useTrackCards } from '../app/useTrackCards';
+import { AppIcon } from '../components/AppIcon';
 import { BuddyButton } from '../components/buddy/LiveBuddy';
 import { buttonClass } from '../components/buttonClass';
 import { HintBubble } from '../components/HintBubble';
 import { ProgressBar } from '../components/ProgressBar';
 import { StreakChip } from '../components/StreakChip';
+import { TrackCard } from '../components/TrackCard';
 import { XPChip } from '../components/XPChip';
+import { useMoodOnOpen } from '../hooks/useBuddyMood';
+import { nextGame } from '../lib/skillRouter';
 import { QUEST_MAX } from '../lib/xp';
-import { SKILLS, type Skill } from '../mock/activities';
 import { avatarIcon } from '../mock/avatars';
+import { GAMES } from '../mock/skills';
 import { questThisWeek, useStore } from '../store/useStore';
 
 export function Home() {
   const t = useT();
   const state = useStore();
   const idea = useSuggestion();
+  const cards = useTrackCards();
   useMoodOnOpen('idle');
-  const subtitles: Record<Skill, string> = {
-    reading: t('Read a tiny story', 'Magbasa ng munting kuwento'),
-    number: t('Find the number spot', 'Hanapin ang puwesto ng numero'),
-    handwriting: t('Trace a letter', 'Bakatin ang letra'),
-  };
+  // The router's track, then word practice: at most two track colors at once.
+  const first = GAMES[nextGame(state.skillLog)].tag;
+  const path = [cards[first], cards.detective, first === 'ORTHO' ? cards.DUAL : cards.ORTHO];
   return (
     <>
       <header className="flex items-center gap-3">
@@ -45,21 +46,12 @@ export function Home() {
         />
         <h2 className="m-0">{t("Today's path", 'Landas ngayon')}</h2>
       </div>
-      {(Object.keys(SKILLS) as Skill[]).map((skill) => (
-        <ActivityCard
-          key={skill}
-          to={SKILLS[skill].path}
-          icon={SKILLS[skill].icon}
-          title={t(SKILLS[skill].en, SKILLS[skill].fil)}
-          subtitle={subtitles[skill]}
-        />
+      {path.map((card) => (
+        <TrackCard key={card.to} {...card} />
       ))}
-      <ActivityCard
-        to="/tracks"
-        icon="puzzle"
-        title={t('Practice tracks', 'Mga landas ng ensayo')}
-        subtitle={t('Sounds, words and warm-ups', 'Tunog, salita at pampainit')}
-      />
+      <Link to="/tracks" className={buttonClass('secondary')}>
+        {t('All games', 'Lahat ng laro')}
+      </Link>
       <section className="flex flex-col gap-3 rounded-card border-[1.5px] border-line p-4">
         <h2 className="m-0">{t('Your buddy has an idea', 'May ideya ang kaibigan mo')}</h2>
         <HintBubble text={idea?.message ?? null} thinkingLabel={t('Thinking', 'Nag-iisip')} />

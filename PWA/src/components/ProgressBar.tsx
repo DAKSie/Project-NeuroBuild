@@ -5,7 +5,7 @@ interface Props {
   accent?: string;
 }
 
-export function ProgressBar({ value, max, label, accent = 'var(--team)' }: Props) {
+export function ProgressBar({ value, max, label, accent = 'var(--track, var(--team))' }: Props) {
   return (
     <div>
       <div className="flex justify-between gap-2 text-sm">

@@ -17,7 +17,7 @@ export function BottomNav({ items }: { items: NavItem[] }) {
           to={item.to}
           className={({ isActive }) =>
             `flex min-h-16 flex-1 flex-col items-center justify-center text-sm no-underline ${
-              isActive ? 'bg-surface font-bold text-ink underline underline-offset-4' : 'text-ink-2'
+              isActive ? 'border-t-4 border-ink bg-surface font-bold text-ink' : 'text-ink-2'
             }`
           }
         >

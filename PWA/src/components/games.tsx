@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react';
 import { useT } from '../app/useT';
 import { getActivityFont, type Level } from '../lib/activityFont';
-import { speak } from '../lib/tts';
+import { play } from '../lib/voice';
+import type { Lang } from '../lib/tts';
 import type { Option, PatternWord, SkillItem } from '../mock/skills';
 import { useStore } from '../store/useStore';
 import { ActivityText } from './ActivityText';
@@ -19,7 +20,7 @@ export interface GameProps {
 
 const useSay = (item: SkillItem) => {
   const soundOn = useStore((s) => s.comfortSettings.soundOn);
-  return (text: string) => void (soundOn && speak(text, item.language));
+  return (text: string) => void (soundOn && play(text, item.language));
 };
 
 /** Three equal, centered answer buttons. */
@@ -269,8 +270,10 @@ function Pattern({ item, level, onDone }: GameProps) {
 function Row({
   row,
   level,
+  lang,
   onDone,
 }: {
+  lang: Lang;
   row: Option[];
   level: Level;
   onDone: (correct: boolean) => void;
@@ -293,7 +296,7 @@ function Row({
             <button
               key={i}
               type="button"
-              className={`${box} border-ink bg-surface p-0 underline`}
+              className={`${box} border-ink bg-surface p-0 border-4`}
               onClick={() => {
                 setAt(at + 1);
                 if (at + 1 === all.length) onDone(true);
@@ -309,7 +312,7 @@ function Row({
         })}
       </div>
       <ProgressBar value={at} max={all.length} label={t('Your warm-up', 'Pampainit mo')} />
-      <MicButton />
+      <MicButton text={row.map((o) => o.text).join(', ')} lang={lang} />
     </>
   );
 }
@@ -318,7 +321,7 @@ function Naming({ item, level, onDone }: GameProps) {
   return (
     <>
       <ActivityText text={item.prompt} level={level} />
-      <Row row={item.row ?? []} level={level} onDone={onDone} />
+      <Row row={item.row ?? []} level={level} lang={item.language} onDone={onDone} />
     </>
   );
 }
@@ -337,7 +340,7 @@ function Trail({ item, level, onDone }: GameProps) {
           <li
             key={i}
             aria-current={i === step % path.length ? 'step' : undefined}
-            className={`rounded-lg border-2 px-2 py-1 ${i === step % path.length ? 'border-ink bg-surface underline' : 'border-line'}`}
+            className={`rounded-lg border-2 px-2 py-1 ${i === step % path.length ? 'border-ink bg-surface border-4' : 'border-line'}`}
             style={getActivityFont(level)}
           >
             {p.text}
@@ -388,7 +391,9 @@ function BlendRace(props: GameProps) {
           />
         </>
       )}
-      {step === 'race' && <Row row={item.row ?? []} level={level} onDone={onDone} />}
+      {step === 'race' && (
+        <Row row={item.row ?? []} level={level} lang={item.language} onDone={onDone} />
+      )}
     </>
   );
 }
@@ -420,7 +425,7 @@ function Chunk({ item, level, onDone }: GameProps) {
       ) : (
         <ActivityText text={parts[read].text} level={level} />
       )}
-      <MicButton />
+      <MicButton text={item.ttsText} lang={item.language} />
       <Button
         onClick={() => {
           if (whole) return onDone(true);

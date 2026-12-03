@@ -1,0 +1,430 @@
+# Filipino text for review
+
+Written for the prototype and **not yet checked by a native speaker**. Please review before the
+demo: naturalness, spelling, child-friendliness, syllable splits, rhymes and letter patterns.
+
+## Track and game names
+
+- Sound Lab: Laro ng Tunog
+- Word Wall: Dingding ng Salita
+- Speedy Names: Mabilis na Ngalan
+- Sound and Speed: Tunog at Bilis
+- Rhyme Match: Magkatugma
+- Sound Blender: Pagsamahin ang Tunog
+- Sound Chop: Hati ng Tunog
+- Flash and Find: Silip at Hanap
+- Which Looks Right: Alin ang Tama
+- Pattern Hunt: Hanap Padron
+- Name the Row: Pangalanan ang Hanay
+- Switch Row: Salit-salit na Hanay
+- Syllable Trail: Daan ng Pantig
+- Blend then Race: Buuin at Bigkasin
+- Chunk Reader: Basa nang Pahati
+
+## Underline Detective sentences (marked word in bold)
+
+- Band 1, young: Ang **aso** ay mabait.
+- Band 1, middle: May **bola** ako.
+- Band 1, older: Bago ang **bag** ko.
+- Band 1, young: Pula ang **lobo**.
+- Band 1, middle: May **isda** sa ilog.
+- Band 1, older: Luma ang **mapa**.
+- Band 1, young: Natulog ang **pusa**.
+- Band 1, middle: Puno ang **baso**.
+- Band 2, young: Mataas ang **puno**.
+- Band 2, middle: Mabilis ang **bisikleta** ko.
+- Band 2, older: Maganda ang **awit** na ito.
+- Band 2, young: Lumipad ang **ibon**.
+- Band 2, middle: Masaya ang **laro** namin.
+- Band 2, older: Nanalo ang **koponan** namin.
+- Band 2, young: Mainit ang **sopas**.
+- Band 2, middle: Nagtanim kami ng **gulay**.
+- Band 3, young: Kumain ng damo ang **kambing**.
+- Band 3, middle: May **bulaklak** sa hardin.
+- Band 3, older: Nawala ang **lapis** ko.
+- Band 3, young: Inaantok ang **tuta**.
+- Band 3, middle: Pumunta kami sa **palengke**.
+- Band 3, older: Mahusay siya sa **gitara**.
+- Band 3, young: Dilaw ang **payong** niya.
+- Band 3, middle: Mabait ang **doktor**.
+- Band 4, young: Dumapo ang **paruparo** sa dahon.
+- Band 4, middle: Gumawa kami ng **bulkan** sa klase.
+- Band 4, older: Tahimik sa loob ng **aklatan**.
+- Band 4, young: Malambot ang aking **kumot**.
+- Band 4, middle: Nakita namin ang **bahaghari** kanina.
+- Band 4, older: Nag-ensayo ako sa **palaruan** kahapon.
+- Band 4, young: Nagbuga ng tubig ang **elepante**.
+- Band 4, middle: Tinuturo ng **kompas** ang hilaga.
+- Band 5, young: Napakalaki ng **kalansay** sa museo.
+- Band 5, middle: Tumingin kami sa **teleskopyo** kagabi.
+- Band 5, older: Nagbago ang **iskedyul** ngayong umaga.
+- Band 5, young: Nagtago ang **uod** sa ilalim ng dahon.
+- Band 5, middle: Matarik ang daan sa **kabundukan**.
+- Band 5, older: Kailangan ng **pananaliksik** ang proyekto.
+- Band 5, young: Binuksan ng **prinsesa** ang bintana.
+- Band 5, middle: Nagulat kami sa **eksperimento** niya.
+- Band 6, young: Nagsimula ang **pakikipagsapalaran** sa umaga.
+- Band 6, middle: Maingat naming sinukat ang **temperatura**.
+- Band 6, older: Mahalaga sa tropa ang **komunikasyon**.
+- Band 6, young: Marahang lumutang ang **astronota**.
+- Band 6, middle: Nagtanim ng puno ang aming **pamayanan**.
+- Band 6, older: Tinanggap niya ang **pananagutan** sa plano.
+- Band 6, young: Napakahusay ng palabas ng **salamangkero**.
+- Band 6, middle: Kailangan ng **kalikasan** ang ating alaga.
+
+## Practice game items
+
+- `rhyme-fil-1` Alin ang katugma ng bola? (choices: pola, isda, araw; answer: pola)
+- `rhyme-fil-2` Alin ang katugma ng bahay? (choices: kulay, aso, saging; answer: saging)
+- `rhyme-fil-3` Alin ang katugma ng mata? (choices: susi, bata, ahas; answer: bata)
+- `rhyme-fil-4` Alin ang katugma ng buto? (choices: puto, daga, puno; answer: puto)
+- `blend-fil-1` Pagdikitin ang mga tunog. (choices: bata, bola, isda; answer: bata; parts: ba-ta)
+- `blend-fil-2` Pagdikitin ang mga tunog. (choices: buto, susi, buko; answer: buko; parts: bu-ko)
+- `blend-fil-3` Pagdikitin ang mga tunog. (choices: araw, aso, ahas; answer: aso; parts: a-so)
+- `blend-fil-4` Pagdikitin ang mga tunog. (choices: saging, susi, bahay; answer: saging; parts: sa-ging)
+- `chop-fil-1` Isang barya bawat pantig ng bata. (answer: 2; parts: ba-ta)
+- `chop-fil-2` Isang barya bawat pantig ng saging. (answer: 2; parts: sa-ging)
+- `chop-fil-3` Isang barya bawat pantig ng bahay. (answer: 2; parts: ba-hay)
+- `chop-fil-4` Isang barya bawat pantig ng kamatis. (answer: 3; parts: ka-ma-tis)
+- `flash-fil-1` Hanapin ang nakita mong salita. (choices: bata, baha, data; answer: bata)
+- `flash-fil-2` Hanapin ang nakita mong salita. (choices: saka, soka, sako; answer: sako)
+- `flash-fil-3` Hanapin ang nakita mong salita. (choices: loob, lobo, bolo; answer: lobo)
+- `flash-fil-4` Hanapin ang nakita mong salita. (choices: mata, tama, mapa; answer: mata)
+- `looks-fil-1` Alin ang tamang baybay? (choices: ngiti, niti, ngti; answer: ngiti)
+- `looks-fil-2` Alin ang tamang baybay? (choices: bundoc, bumdok, bundok; answer: bundok)
+- `looks-fil-3` Alin ang tamang baybay? (choices: dyipp, dyip, diyp; answer: dyip)
+- `looks-fil-4` Alin ang tamang baybay? (choices: tsinelas, chinelas, tsenilas; answer: tsinelas)
+- `pattern-fil-1` Hanapin ang "ng" sa bawat salita. (answer: ng; words: ng-iti, bu-ng-a, ila-ng)
+- `pattern-fil-2` Hanapin ang "ba" sa bawat salita. (answer: ba; words: ba-ta, ba-hay, ba-so)
+- `pattern-fil-3` Hanapin ang "an" sa bawat salita. (answer: an; words: ul-an, an-ak, dah-an)
+- `pattern-fil-4` Hanapin ang "ay" sa bawat salita. (answer: ay; words: bah-ay, kul-ay, tul-ay)
+- `pattern-fil-5` Hanapin ang "um" sa bawat salita. (answer: um; words: k-um-ain, t-um-akbo, s-um-ayaw)
+- `pattern-fil-6` Hanapin ang "mag" sa bawat salita. (answer: mag; words: mag-laro, mag-basa, mag-luto)
+- `namerow-fil-1` Pampainit: pangalanan ang bawat isa. (row: pula asul berde dilaw lila)
+- `namerow-fil-2` Pampainit: pangalanan ang bawat isa. (row: pusa araw bus isda susi)
+- `namerow-fil-3` Pampainit: pangalanan ang bawat isa. (row: a s d m t)
+- `namerow-fil-4` Pampainit: pangalanan ang bawat isa. (row: o p b k n)
+- `switchrow-fil-1` Pampainit: pangalanan ang bawat isa. (row: a pula s asul d)
+- `switchrow-fil-2` Pampainit: pangalanan ang bawat isa. (row: o pula p asul b)
+- `switchrow-fil-3` Pampainit: pangalanan ang bawat isa. (row: e pula r asul u)
+- `switchrow-fil-4` Pampainit: pangalanan ang bawat isa. (row: i pula h asul f)
+- `trail-fil-1` Pampainit: sundan ang daan. (choices: ba, ta, ko; row: ba ta ko ta ba ko)
+- `trail-fil-2` Pampainit: sundan ang daan. (choices: sa, li, mo; row: sa li mo li sa mo)
+- `trail-fil-3` Pampainit: sundan ang daan. (choices: bu, ko, na; row: bu ko na ko bu na)
+- `trail-fil-4` Pampainit: sundan ang daan. (choices: ma, ta, pa; row: ma ta pa ta ma pa)
+- `blendrace-fil-1` Buuin, hanapin, saka magpainit. (choices: bata, bola, isda; answer: bata; parts: ba-ta; words: ng-iti, bu-ng-a, ila-ng; row: bata buko aso saging)
+- `blendrace-fil-2` Buuin, hanapin, saka magpainit. (choices: buto, susi, buko; answer: buko; parts: bu-ko; words: ba-ta, ba-hay, ba-so; row: buko aso saging bata)
+- `blendrace-fil-3` Buuin, hanapin, saka magpainit. (choices: araw, aso, ahas; answer: aso; parts: a-so; words: ul-an, an-ak, dah-an; row: aso saging bata buko)
+- `blendrace-fil-4` Buuin, hanapin, saka magpainit. (choices: saging, susi, bahay; answer: saging; parts: sa-ging; words: bah-ay, kul-ay, tul-ay; row: saging bata buko aso)
+- `chunk-fil-1` Basahin nang pahati. (row: Ang bata ay may bola.)
+- `chunk-fil-2` Basahin nang pahati. (row: Ang aso ay tumakbo.)
+- `chunk-fil-3` Basahin nang pahati. (row: Pula ang saging ko?)
+- `chunk-fil-4` Basahin nang pahati. (row: Nasa bahay ang susi.)
+
+## Stories
+
+- May pulang lobo si Ana. Lumipad ito sa langit. Ano ang kulay ng lobo? (Pula, Berde, Asul). Hints: Aling bahagi ng kuwento ang tungkol sa lobo? / Puwede mo bang basahin ulit ang unang pangungusap? / Anong salita ang nasa unahan ng “lobo”?
+- Si Ben ay may aso. Naglalaro sila sa bakuran. Saan sila naglalaro? (Sa kusina, Sa bakuran, Sa dagat). Hints: Ano ang ginagawa ni Ben at ng aso? / Hanapin ang salitang “Naglalaro”. Ano ang kasunod? / Anong lugar ang nasa dulo ng kuwento?
+- Nagluto si Nanay ng mainit na sopas. Masarap ito. Ano ang niluto ni Nanay? (Tinapay, Isda, Sopas). Hints: Sino ang nagluto sa kuwento? / Basahin ulit ang pangungusap na may “Nagluto”. / Anong pagkain ang kasunod ng “mainit na”?
+
+## Shared words
+
+- bahay, isda, saging, puno
+
+## Interface, hints and buddy lines
+
+- Home: Simula
+- Play: Laro
+- Friends: Kaibigan
+- Me: Ako
+- Next: Susunod
+- Play with sounds: Maglaro ng tunog
+- Collect words: Mangolekta ng salita
+- Naming warm-ups: Pampainit sa pagpapangalan
+- Sounds and a warm-up: Tunog at pampainit
+- Underline Detective: Detektib ng Guhit
+- Find the marked word: Hanapin ang salitang may guhit
+- Not sure: Hindi sigurado
+- Grade: Baitang
+- How old are you?: Ilang taon ka na?
+- What grade are you in?: Anong baitang ka na?
+- Thinking: Nag-iisip
+- Ask the buddy for a hint: Humingi ng pahiwatig sa kaibigan
+- Hint: Pahiwatig
+- Close: Isara
+- Comfort menu: Menu ng ginhawa
+- The little boat sails home.: Pauwi na ang munting bangka.
+- Text size: Laki ng letra
+- Letter spacing: Pagitan ng letra
+- Word showing time: Tagal ng pagpapakita ng salita
+- Screen tint: Kulay ng screen
+- Color mode: Kulay
+- Calm: Kalmado
+- Colorful: Makulay
+- Sound: Tunog
+- Language: Wika
+- Both: Pareho
+- Done: Tapos na
+- Push the sounds together: Pagdikitin ang mga tunog
+- coins: barya
+- Tap a coin: Maglagay ng barya
+- Take away the first one: Alisin ang una
+- Show the word: Ipakita
+- Word Wall: Dingding ng Salita
+- Your warm-up: Pampainit mo
+- Tap the part that repeats.: Pindutin ang bahaging umuulit.
+- I read it: Nabasa ko
+- New challenge: +${XP.harder} XP: Bagong hamon: +${XP.harder} XP
+- Make it easier: Gawing mas madali
+- Your turn: tap to talk: Ikaw naman: pindutin
+- Say it: Sabihin
+- Your browser may ask to use the microphone. It is only for hearing you try.: Maaaring humingi ang browser na gamitin ang mikropono. Para lang marinig ka.
+- I am listening…: Nakikinig ako…
+- I heard you try. Great job!: Narinig kitang sumubok. Magaling!
+- Nice try! I love hearing you.: Magandang subok! Gusto kitang marinig.
+- Ready to work offline: Gagana na kahit walang internet
+- Go back: Bumalik
+- Sound is off. Read along:: Nakapatay ang tunog. Sabayan:
+- This device has no Filipino voice, try the sound button on another device: Walang boses na Filipino ang device na ito, subukan sa ibang device
+- This device has no English voice, try the sound button on another device: Walang boses na Ingles ang device na ito, subukan sa ibang device
+- Practice the order of letters: Ensayuhin ang ayos ng mga letra
+- Say each sound while writing: Bigkasin ang bawat tunog habang nagsusulat
+- First sprouts: Unang usbong
+- Rainbow team: Bahagharing tropa
+- Rocket week: Linggong rocket
+- Story time: Kuwentuhan
+- Fox: Soro
+- Panda: Panda
+- Frog: Palaka
+- Owl: Kuwago
+- Turtle: Pagong
+- Lion: Leon
+- Shall we solve a word mystery?: Lutasin natin ang misteryo ng salita?
+- I have a tiny story. Shall we read it together?: May munting kuwento ako. Basahin natin?
+- Let's play with sounds today!: Maglaro tayo ng mga tunog!
+- Let's collect some words today!: Mangolekta tayo ng mga salita!
+- Let's do a naming warm-up!: Magpainit tayo sa pagpapangalan!
+- Let's mix sounds and a warm-up!: Paghaluin natin ang tunog at pampainit!
+- (hint) Pakinggan ulit ang buong pangungusap.
+- (hint) Bigkasin nang dahan-dahan. Ilang pantig ito?
+- (hint) Bigkasin nang dahan-dahan. Anong tunog ang kasunod?
+- (hint) Tingnan ang larawan at sabihin ulit ang ngalan.
+- space: kalawakan
+- animals: hayop
+- drawing: pagguhit
+- music: musika
+- Nice try!: Ang galing mo!
+- Your turn!: Ikaw naman!
+- Let's do it!: Kaya natin!
+- Thank you!: Salamat!
+- Star sticker: Sticker na bituin
+- Balloon sticker: Sticker na lobo
+- Rainbow sticker: Sticker na bahaghari
+- Turtle sticker: Sticker na pagong
+- Heart sticker: Sticker na puso
+- Rocket sticker: Sticker na rocket
+- What rhymes with ${word[0]}?: Alin ang katugma ng ${word[0]}?
+- Slide the sounds together.: Pagdikitin ang mga tunog.
+- One coin for each sound in ${word}.: Isang barya bawat pantig ng ${word}.
+- Find the word you saw.: Hanapin ang nakita mong salita.
+- Which one looks right?: Alin ang tamang baybay?
+- Find "${sound}" in each word.: Hanapin ang "${sound}" sa bawat salita.
+- Warm-up: name each one.: Pampainit: pangalanan ang bawat isa.
+- Warm-up: follow the trail.: Pampainit: sundan ang daan.
+- Blend, spot, then warm up.: Buuin, hanapin, saka magpainit.
+- Read it in parts.: Basahin nang pahati.
+- Sound Lab: Laro ng Tunog
+- Speedy Names: Mabilis na Ngalan
+- Sound and Speed: Tunog at Bilis
+- Rhyme Match: Magkatugma
+- Sound Blender: Pagsamahin ang Tunog
+- Sound Chop: Hati ng Tunog
+- Flash and Find: Silip at Hanap
+- Which Looks Right: Alin ang Tama
+- Pattern Hunt: Hanap Padron
+- Name the Row: Pangalanan ang Hanay
+- Switch Row: Salit-salit na Hanay
+- Syllable Trail: Daan ng Pantig
+- Blend then Race: Buuin at Bigkasin
+- Chunk Reader: Basa nang Pahati
+- (hint) Pakinggan ang dulo ng bawat salita.
+- (hint) Bigkasin nang dahan-dahan. Magkapareho ba ang dulo?
+- (hint) Bigkasin ang bawat tunog, saka pagdikitin.
+- (hint) Aling larawan ang kasimula ng unang tunog?
+- (hint) Bigkasin nang napakabagal ang salita.
+- (hint) Pumalakpak sa bawat pantig na maririnig.
+- (hint) Alalahanin ang unang letra.
+- (hint) Tingnan ang gitna ng bawat salita.
+- (hint) Hatiin ang salita sa pantig.
+- (hint) Suriin ang bawat letra mula kaliwa.
+- (hint) Bigkasin ang padron, saka hanapin ang parehong letra.
+- (hint) Tingnan din ang dulo ng salita.
+- (hint) Dahan-dahan lang, tuloy lang.
+- (hint) Bigkasin ang maliwanag na pantig, saka hanapin.
+- (hint) Tingnan ang unang letra.
+- (hint) Bigkasin ang bawat tunog, saka pagsamahin.
+- (hint) Isa-isang hakbang.
+- (hint) Basahin nang paisa-isang bahagi.
+- (hint) bola
+- (hint) ball
+- (hint) ba ta
+- (hint) bata
+- (hint) bear
+- (hint) ta
+- (hint) bata baha data
+- (hint) sako saka soka
+- (hint) lobo bolo loob
+- (hint) mata tama mapa
+- (hint) ngiti niti ngti
+- (hint) bundok bundoc bumdok
+- (hint) dyip diyp dyipp
+- (hint) tsinelas chinelas tsenilas
+- (hint) ng
+- (hint) |ng|iti bu|ng|a ila|ng|
+- (hint) pula
+- (hint) red
+- (hint) asul
+- (hint) blue
+- (hint) berde
+- (hint) green
+- (hint) dilaw
+- (hint) yellow
+- (hint) lila
+- (hint) purple
+- (hint) pusa
+- (hint) cat
+- (hint) araw
+- (hint) sun
+- (hint) bus
+- (hint) isda
+- (hint) fish
+- (hint) susi
+- (hint) key
+- (hint) ba ta ko
+- (hint) sa li mo
+- (hint) bu ko na
+- (hint) ma ta pa
+- (hint) Ang bata|ay may|bola.
+- (hint) Ang aso|ay tumakbo.
+- (hint) Pula ang|saging ko?
+- (hint) Nasa bahay|ang susi.
+- About you: Tungkol sa iyo
+- Hear it: Pakinggan
+- Ask a grown-up to help: Magpatulong sa nakatatanda
+- You can pick your grade together, or keep going without it.: Puwede ninyong piliin ang baitang nang sabay, o magpatuloy nang wala ito.
+- Keep going: Magpatuloy
+- Pick a grade: Pumili ng baitang
+- This is me: Ako ito
+- Pick a picture: Pumili ng larawan
+- Pick a nickname: Pumili ng palayaw
+- More names: Iba pang pangalan
+- I am ready: Handa na ako
+- Yes, let's go: Sige, tara
+- Pick something else: Iba naman
+- You did it!: Nagawa mo!
+- Your careful work paid off.: Nagbunga ang tiyaga mo.
+- Smoother than last time!: Mas madulas kaysa dati!
+- Nice steady warm-up!: Maayos na pampainit!
+- You set your first warm-up pace!: Nagawa mo ang unang bilis mo!
+- Team quest: Misyon ng tropa
+- Good try!: Magandang subok!
+- Trying is how we grow.: Sa pagsubok tayo lumalago.
+- for trying: sa pagsubok
+- Try again: Subukan ulit
+- Back home: Bumalik sa simula
+- No friends here yet.: Wala pang kaibigan dito.
+- Pick a play buddy: Pumili ng kalaro
+- Likes: Hilig
+- Play together: Maglaro tayo
+- Waiting for a grown-up: Naghihintay ng nakatatanda
+- Friend code: Code ng kaibigan
+- A grown-up must approve new friends.: Kailangang aprubahan ng nakatatanda ang bagong kaibigan.
+- Add friend: Idagdag
+- Sent to a grown-up!: Naipadala sa nakatatanda!
+- Let us check that code again.: Tingnan natin ulit ang code na iyan.
+- For grown-ups: Para sa nakatatanda
+- GabAi needs a grown-up to say yes: Kailangan ng GabAi ang oo ng nakatatanda
+- I am the grown-up, and I say yes.: Ako ang nakatatanda, at pumapayag ako.
+- Continue: Magpatuloy
+- We only keep a made-up nickname, an animal picture and game progress.: Gawa-gawang palayaw, larawan ng hayop at takbo ng laro lang ang itinatago.
+- Names and progress stay on this device. They are never sent away.: Nananatili sa device na ito ang palayaw at laro. Hindi ito ipinapadala.
+- No open chat. A grown-up approves every new friend.: Walang malayang chat. Nakatatanda ang nag-aapruba ng bagong kaibigan.
+- Age and grade are used only to pick the right difficulty.: Edad at baitang ay para lang piliin ang tamang antas.
+- If you turn on the real mic, the browser may send audio to its maker.: Kapag binuksan ang totoong mikropono, maaaring ipadala ng browser ang audio sa gumawa nito.
+- Grown-up settings: Para sa nakatatanda
+- Grown-ups: what is seven times eight?: Para sa nakatatanda: pito beses walo?
+- Open: Buksan
+- Practiced this week: Inensayo ngayong linggo
+- Nothing yet.: Wala pa.
+- Ideas for practice: Mga puwedeng ensayuhin
+- No tips yet.: Wala pang mungkahi.
+- Real mic (experimental): Totoong mikropono (eksperimento)
+- Browser speech recognition may send audio to the browser maker. We never record or keep it.: Maaaring ipadala ng pagkilala ng boses ng browser ang audio sa gumawa nito. Hindi namin ito nire-record o itinatago.
+- Hi: Kumusta
+- day streak: araw na sunod
+- Hear the buddy idea: Pakinggan ang ideya
+- Today's path: Landas ngayon
+- All games: Lahat ng laro
+- Your buddy has an idea: May ideya ang kaibigan mo
+- See the idea: Tingnan ang ideya
+- Together: Sama-sama
+- Sounds: Mga tunog
+- Words: Mga salita
+- Speed: Bilis
+- Star map: Mapa ng bituin
+- stars: bituin
+- My days: Mga araw ko
+- played: naglaro
+- freeze day: araw ng pahinga
+- freeze day: your streak rests safely: araw ng pahinga: ligtas ang sunod-sunod mo
+- Build the word together.: Buuin ang salita nang sabay.
+- The word: Ang salita
+- You did it together!: Nagawa ninyo nang sabay!
+- See the team quest: Tingnan ang misyon
+- my turn: ako naman
+- Your turn: tap a letter: Ikaw naman: pumili ng letra
+- Say something: Magsabi
+- You: Ikaw
+- Block: I-block
+- Report: Isumbong
+- Block: I-block si
+- Yes, block: Oo, i-block
+- What happened?: Ano ang nangyari?
+- Thank you for telling. A grown-up will look at it.: Salamat sa pagsabi. Titingnan ito ng nakatatanda.
+- Something felt unkind: May hindi mabait
+- I felt uncomfortable: Hindi ako komportable
+- Something else: Iba pa
+- Reading: Pagbasa
+- A fresh quest starts every Monday.: May bagong misyon tuwing Lunes.
+- Unlocked together: Nabuksan nang sabay
+- Opens at ${a.at}: Bubukas sa ${a.at}
+- Our team: Ang tropa natin
+- Games: Mga laro
+- Read a tiny story: Magbasa ng munting kuwento
+- Play: Laruin
+- My word shelf: Istante ng salita ko
+- Which word has the line under it?: Aling salita ang may guhit sa ilalim?
+- Word slowly: Dahan-dahan
+- Ready: Handa na
+- Type the word: I-type ang salita
+- Erase a letter: Burahin ang letra
+- Almost! Check the letters: Malapit na! Suriin ang mga letra
+- Good try! Listen once more: Magandang subok! Pakinggan ulit
+- It starts with: Nagsisimula sa
+- Here is the sentence. Copy the word.: Heto ang pangungusap. Kopyahin ang salita.
+- Check: Tingnan
+- Use keyboard: Gamitin ang keyboard
+- Use letter tiles: Mga letrang tile
+- Peek again: Silipin ulit
+- Quick warm-up: Mabilis na pampainit
+- Warm-up: Pampainit
+- Skip for now: Laktawan muna
+- GabAi logo. Hold to reset the demo.: Logo ng GabAi. Diinan para umulit.
+- Learn, play, grow: Matuto, maglaro, lumago
+- Let's start: Simulan na
+- Add GabAi to this device: Ilagay ang GabAi sa device
+- Tip: use your browser menu to add GabAi to the home screen.: Tip: gamitin ang menu ng browser para ilagay ang GabAi sa home screen.
+- Demo tips: Gabay sa demo
+- Reset demo: I-reset ang demo
+- Start the demo over?: Ulitin ang demo mula simula?
+- Cancel: Huwag muna

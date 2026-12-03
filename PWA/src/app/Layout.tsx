@@ -6,9 +6,9 @@ import { useT } from './useT';
 
 /** Soft colors multiplied over the screen. Light enough to keep text contrast at AA. */
 const TINT_COLORS: Record<Tint, string> = {
-  none: 'transparent',
-  cream: '#fff1cc',
-  mint: '#dcf5e3',
+  cream: '#fffbef',
+  peach: '#ffeadb',
+  butter: '#fff4c2',
   sky: '#dcecfb',
 };
 
@@ -30,6 +30,7 @@ export function Layout() {
     style.setProperty('--font-scale', String(comfort.fontScale));
     style.setProperty('--letter-spacing', `${comfort.letterSpacing}em`);
     style.setProperty('--tint', TINT_COLORS[comfort.tint]);
+    document.documentElement.dataset.color = comfort.colorMode;
   }, [comfort]);
 
   return (
@@ -55,8 +56,10 @@ export function Layout() {
   );
 }
 
-/** Play screens need grown-up consent and a chosen avatar. */
+/** Play screens need consent, a chosen avatar, and an age to pick difficulty from. */
 export function RequireProfile() {
   const ready = useStore((s) => s.consent && s.onboarded);
-  return ready ? <Outlet /> : <Navigate to="/welcome" replace />;
+  const known = useStore((s) => s.ageYears !== null);
+  if (!ready) return <Navigate to="/welcome" replace />;
+  return known ? <Outlet /> : <Navigate to="/about-you" replace />;
 }

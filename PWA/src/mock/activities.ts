@@ -1,8 +1,9 @@
 import type { IconName } from '../lib/icons';
 import type { Lang } from '../lib/tts';
 
-export type Skill = 'reading' | 'number' | 'handwriting';
-export type Point = [number, number];
+import type { Band, ThemeBand } from '../lib/difficulty';
+
+export type Skill = 'reading';
 
 export interface ReadingActivity {
   id: string;
@@ -12,25 +13,11 @@ export interface ReadingActivity {
   question: string;
   options: [string, string, string];
   answer: number;
+  difficulty: Band;
+  themeBand: ThemeBand;
   /** Socratic questions, from broad to specific. They never contain the answer. */
   hints: [string, string, string];
 }
-
-export interface NumberActivity {
-  id: string;
-  skill: 'number';
-  target: number;
-}
-
-export interface TraceActivity {
-  id: string;
-  skill: 'handwriting';
-  letter: string;
-  /** Guide path on a 100 x 100 grid. */
-  strokes: Point[][];
-}
-
-export type Activity = ReadingActivity | NumberActivity | TraceActivity;
 
 const reading = (
   id: string,
@@ -40,7 +27,18 @@ const reading = (
   options: ReadingActivity['options'],
   answer: number,
   hints: ReadingActivity['hints'],
-): ReadingActivity => ({ id, skill: 'reading', language, story, question, options, answer, hints });
+): ReadingActivity => ({
+  id,
+  skill: 'reading',
+  language,
+  story,
+  question,
+  options,
+  answer,
+  hints,
+  difficulty: 2,
+  themeBand: 'young',
+});
 
 export const READING: ReadingActivity[] = [
   reading(
@@ -136,85 +134,19 @@ export const READING: ReadingActivity[] = [
   ),
 ];
 
-export const NUMBERS: NumberActivity[] = [7, 3, 9, 5, 2].map((target, i) => ({
-  id: `num-${i + 1}`,
-  skill: 'number',
-  target,
-}));
+export const findActivity = (id: string) => READING.find((a) => a.id === id);
 
-const trace = (letter: string, strokes: Point[][]): TraceActivity => ({
-  id: `trace-${letter.toLowerCase()}`,
-  skill: 'handwriting',
-  letter,
-  strokes,
-});
-
-export const TRACES: TraceActivity[] = [
-  trace('L', [
-    [
-      [35, 15],
-      [35, 82],
-      [70, 82],
-    ],
-  ]),
-  trace('T', [
-    [
-      [25, 18],
-      [75, 18],
-    ],
-    [
-      [50, 18],
-      [50, 84],
-    ],
-  ]),
-  trace('V', [
-    [
-      [25, 18],
-      [50, 82],
-      [75, 18],
-    ],
-  ]),
-  trace('C', [
-    [
-      [72, 26],
-      [60, 17],
-      [44, 17],
-      [30, 28],
-      [25, 45],
-      [27, 62],
-      [37, 76],
-      [52, 83],
-      [66, 80],
-      [74, 72],
-    ],
-  ]),
-];
-
-export const ACTIVITIES: Activity[] = [...READING, ...NUMBERS, ...TRACES];
-
-export const findActivity = (id: string) => ACTIVITIES.find((a) => a.id === id);
-
-/** First unfinished activity of a skill, never the one just played. */
+/** First unfinished story, never the one just played. */
 export function pickActivity(
-  skill: Skill,
   language: Lang,
   completed: string[],
   lastId?: string,
-): Activity {
-  const pool = ACTIVITIES.filter(
-    (a) => a.skill === skill && (a.skill !== 'reading' || a.language === language),
-  );
+): ReadingActivity {
+  const pool = READING.filter((a) => a.language === language);
   const others = pool.filter((a) => a.id !== lastId);
   return others.find((a) => !completed.includes(a.id)) ?? others[0] ?? pool[0];
 }
 
 export const SKILLS: Record<Skill, { icon: IconName; path: string; en: string; fil: string }> = {
-  reading: { icon: 'reading', path: '/play/reading', en: 'Reading', fil: 'Pagbasa' },
-  number: { icon: 'numbers', path: '/play/number-line', en: 'Number sense', fil: 'Mga numero' },
-  handwriting: {
-    icon: 'handwriting',
-    path: '/play/handwriting',
-    en: 'Handwriting',
-    fil: 'Pagsulat',
-  },
+  reading: { icon: 'reading', path: '/play/reading', en: 'Story time', fil: 'Kuwentuhan' },
 };

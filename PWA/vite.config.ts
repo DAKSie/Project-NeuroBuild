@@ -35,7 +35,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm,riv,lottie}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm,riv,lottie,mp3}'],
         // The animation runtimes are a few megabytes each.
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         runtimeCaching: [

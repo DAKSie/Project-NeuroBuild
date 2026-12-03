@@ -2,6 +2,7 @@
  * Practice tracks and their items. The tags are internal: they never appear in the interface.
  * Hints are written per game and never name the answer.
  */
+import type { Band, ThemeBand } from '../lib/difficulty';
 import type { IconName } from '../lib/icons';
 import type { Lang } from '../lib/tts';
 
@@ -35,7 +36,9 @@ export interface SkillItem {
   tag: Tag;
   kind: Kind;
   language: Lang;
-  level: 1 | 2 | 3;
+  difficulty: Band;
+  /** "all": plain word games that suit any age. */
+  themeBand: ThemeBand | 'all';
   prompt: string;
   options: Option[];
   answer: string;
@@ -51,11 +54,11 @@ export interface SkillItem {
   row?: Option[];
 }
 
-export const TRACKS: Record<Tag, { icon: IconName; en: string; fil: string }> = {
-  PHON: { icon: 'speaker', en: 'Sound Lab', fil: 'Laro ng Tunog' },
-  ORTHO: { icon: 'wall', en: 'Word Wall', fil: 'Dingding ng Salita' },
-  RAN: { icon: 'speedy', en: 'Speedy Names', fil: 'Mabilis na Ngalan' },
-  DUAL: { icon: 'puzzle', en: 'Sound and Speed', fil: 'Tunog at Bilis' },
+export const TRACKS: Record<Tag, { icon: IconName; art: IconName; en: string; fil: string }> = {
+  PHON: { icon: 'speaker', art: 'artSounds', en: 'Sound Lab', fil: 'Laro ng Tunog' },
+  ORTHO: { icon: 'wall', art: 'artWords', en: 'Word Wall', fil: 'Dingding ng Salita' },
+  RAN: { icon: 'speedy', art: 'artSpeed', en: 'Speedy Names', fil: 'Mabilis na Ngalan' },
+  DUAL: { icon: 'puzzle', art: 'artMix', en: 'Sound and Speed', fil: 'Tunog at Bilis' },
 };
 
 export const GAMES: Record<Kind, { tag: Tag; en: string; fil: string }> = {
@@ -136,7 +139,9 @@ function build(
     kind,
     tag: GAMES[kind].tag,
     language,
-    level: ((index % 3) + 1) as 1 | 2 | 3,
+    // shortcut: lists run easier to harder; a reading specialist should set real difficulty.
+    difficulty: 1,
+    themeBand: 'all',
     options: [],
     answer: '',
     hintLadder: HINTS[kind][language],
@@ -287,6 +292,8 @@ const PATTERNS: Record<Lang, [string, string][]> = {
     ['ba', '|ba|ta |ba|hay |ba|so'],
     ['an', 'ul|an| |an|ak dah|an|'],
     ['ay', 'bah|ay| kul|ay| tul|ay|'],
+    ['um', 'k|um|ain t|um|akbo s|um|ayaw'],
+    ['mag', '|mag|laro |mag|basa |mag|luto'],
   ],
 };
 
@@ -324,18 +331,17 @@ const THINGS: Record<Lang, Option[]> = {
 };
 const words = (s: string) => s.split(' ').map((w) => opt(w));
 
+const LETTERS = ['a s d m t', 'o p b k n', 'e r u l g', 'i h f w y'];
 const ROWS: Record<Lang, Option[][]> = {
-  en: [
-    COLORS.en,
-    THINGS.en,
-    words('2 7 4 9 5'),
-    words('a s d m t'),
-    words('6 1 8 3 2'),
-    words('o p b k n'),
-  ],
-  fil: [COLORS.fil, THINGS.fil, words('2 7 4 9 5'), words('a s d m t')],
+  en: [COLORS.en, THINGS.en, ...LETTERS.map(words)],
+  fil: [COLORS.fil, THINGS.fil, ...LETTERS.slice(0, 2).map(words)],
 };
-const SWITCHES = ['a 2 s 7 d', 'm 4 t 9 o', 'k 1 b 6 p', 'e 3 r 8 n', 's 5 a 2 l', 't 7 i 4 g'];
+/** Letters and colors take turns. */
+const switchRow = (language: Lang, letters: string) =>
+  letters
+    .split(' ')
+    .flatMap((l, i) => [opt(l), COLORS[language][i % 5]])
+    .slice(0, 5);
 
 const TRAILS: Record<Lang, string[]> = {
   en: ['ba ti mo', 'su pa ne', 'lo ki da', 'fe mu ta', 'ri so be', 'na po li'],
@@ -459,7 +465,7 @@ function itemsFor(language: Lang): SkillItem[] {
     }),
   );
 
-  return [
+  return spread([
     ...rhyme,
     ...blend,
     ...chop,
@@ -467,19 +473,39 @@ function itemsFor(language: Lang): SkillItem[] {
     ...choose('looks', SPELLINGS[language]),
     ...pattern,
     ...warmUp('namerow', ROWS[language]),
-    ...warmUp('switchrow', SWITCHES.slice(0, language === 'en' ? 6 : 4).map(words)),
+    ...warmUp(
+      'switchrow',
+      [...LETTERS, 'm t a s d', 'k n o p b']
+        .slice(0, language === 'en' ? 6 : 4)
+        .map((l) => switchRow(language, l)),
+    ),
     ...trail,
     ...blendrace,
     ...chunk,
-  ];
+  ]);
+}
+
+/** Spreads each game's items over difficulty 1 to 6 in list order. */
+function spread(items: SkillItem[]): SkillItem[] {
+  return items.map((item) => {
+    const same = items.filter((i) => i.kind === item.kind);
+    const at = same.indexOf(item) / Math.max(1, same.length - 1);
+    return { ...item, difficulty: (1 + Math.round(at * 5)) as Band };
+  });
 }
 
 export const SKILL_ITEMS: SkillItem[] = LANGS.flatMap(itemsFor);
 
+/** What "Hear it" says for an item, and so what its recording holds. A flashed word is not given away. */
+export const spokenText = (i: SkillItem) =>
+  i.kind === 'chunk' ? i.ttsText : i.kind === 'flash' ? i.prompt : `${i.prompt} ${i.ttsText}`;
+
 export const findItem = (id: string) => SKILL_ITEMS.find((i) => i.id === id);
 
-/** First item not yet done in this game, else the one after the last played. */
-export function pickItem(kind: Kind, language: Lang, done: string[]): SkillItem {
-  const pool = SKILL_ITEMS.filter((i) => i.kind === kind && i.language === language);
+/** The unfinished item closest to the child's band, else the closest one. */
+export function pickItem(kind: Kind, language: Lang, done: string[], band: Band): SkillItem {
+  const pool = SKILL_ITEMS.filter((i) => i.kind === kind && i.language === language).sort(
+    (a, b) => Math.abs(a.difficulty - band) - Math.abs(b.difficulty - band),
+  );
   return pool.find((i) => !done.includes(i.id)) ?? pool[done.length % pool.length];
 }

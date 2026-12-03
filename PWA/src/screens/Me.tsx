@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { buttonClass } from '../components/buttonClass';
 import { AppIcon } from '../components/AppIcon';
 import { useState } from 'react';
 import { useT } from '../app/useT';
@@ -8,7 +10,8 @@ import { StreakChip } from '../components/StreakChip';
 import { TopBar } from '../components/TopBar';
 import { XPChip } from '../components/XPChip';
 import { addDays, toDay, weekStart } from '../lib/streak';
-import { findActivity, SKILLS, type Skill } from '../mock/activities';
+import { TrackBadge } from '../components/TrackCard';
+import { findItem, type Tag } from '../mock/skills';
 import { useStore } from '../store/useStore';
 
 export function Me() {
@@ -18,8 +21,12 @@ export function Me() {
   const today = toDay(new Date());
   const first = addDays(weekStart(today), -7);
   const days = Array.from({ length: 14 }, (_, i) => addDays(first, i));
-  const stars = (skill: Skill) =>
-    state.completedActivities.filter((id) => findActivity(id)?.skill === skill).length;
+  const tagOf = (id: string): Tag => findItem(id)?.tag ?? 'ORTHO';
+  const groups: { tags: Tag[]; name: string }[] = [
+    { tags: ['PHON'], name: t('Sounds', 'Mga tunog') },
+    { tags: ['ORTHO'], name: t('Words', 'Mga salita') },
+    { tags: ['RAN', 'DUAL'], name: t('Speed', 'Bilis') },
+  ];
 
   return (
     <>
@@ -32,17 +39,17 @@ export function Me() {
 
       <h2 className="m-0">{t('Star map', 'Mapa ng bituin')}</h2>
       <ul className="m-0 flex list-none flex-col gap-2 p-0">
-        {(Object.keys(SKILLS) as Skill[]).map((skill) => {
-          const n = stars(skill);
-          const name = t(SKILLS[skill].en, SKILLS[skill].fil);
+        {groups.map(({ tags, name }) => {
+          const n = state.completedActivities.filter((id) => tags.includes(tagOf(id))).length;
           return (
-            <li key={skill} className="rounded-card bg-surface p-3">
-              <span className="block font-bold">
-                <AppIcon name={SKILLS[skill].icon} size={24} decorative /> {name}
+            <li key={name} data-track={tags[0]} className="rounded-card bg-(--track-tint) p-3">
+              <span className="flex items-center gap-2 font-bold">
+                <TrackBadge tag={tags[0]} />
+                {name}
               </span>
               <span role="img" aria-label={`${n} ${t('stars', 'bituin')}`} className="text-2xl">
                 {n === 0 ? (
-                  <AppIcon name="starEmpty" className="bob text-ink-2" decorative />
+                  <AppIcon name="starEmpty" className="bob" decorative />
                 ) : (
                   Array.from({ length: n }, (_, i) => (
                     <AppIcon key={i} name="star" className="pop" decorative />
@@ -85,6 +92,10 @@ export function Me() {
         <AppIcon name="settings" decorative />
         {t('Comfort menu', 'Menu ng ginhawa')}
       </Button>
+      <Link to="/grown-up-settings" className={buttonClass('secondary')}>
+        <AppIcon name="gear" decorative />
+        {t('Grown-up settings', 'Para sa nakatatanda')}
+      </Link>
       {comfort && <ComfortSheet onClose={() => setComfort(false)} />}
     </>
   );

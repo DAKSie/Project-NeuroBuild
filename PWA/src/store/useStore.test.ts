@@ -5,15 +5,15 @@ beforeEach(() => useStore.getState().reset());
 
 test('correct answers give 15 XP and quest progress, tries give 5 XP', () => {
   const { submitAnswer } = useStore.getState();
-  expect(submitAnswer({ activityId: 'num-1', skill: 'number', correct: false })).toBe(5);
+  expect(submitAnswer({ activityId: 'read-en-1', skill: 'reading', correct: false })).toBe(5);
   expect(useStore.getState()).toMatchObject({ xp: 45, questProgress: 6, streak: 4 });
-  expect(submitAnswer({ activityId: 'num-1', skill: 'number', correct: true })).toBe(15);
+  expect(submitAnswer({ activityId: 'read-en-1', skill: 'reading', correct: true })).toBe(15);
   expect(useStore.getState()).toMatchObject({ xp: 60, questProgress: 7, streak: 4 });
 });
 
 test('quest progress never passes 10', () => {
   for (let i = 0; i < 8; i++) {
-    useStore.getState().submitAnswer({ activityId: `x${i}`, skill: 'number', correct: true });
+    useStore.getState().submitAnswer({ activityId: `x${i}`, skill: 'reading', correct: true });
   }
   expect(useStore.getState().questProgress).toBe(10);
 });

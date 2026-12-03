@@ -15,10 +15,9 @@ import { levelFor, useStore } from '../store/useStore';
 
 export function Reading() {
   const t = useT();
-  const activity = useActivity('reading');
+  const activity = useActivity();
   const finish = useFinish();
   useMoodOnOpen('idle');
-  const soundOn = useStore((s) => s.comfortSettings.soundOn);
   const level = useStore((s) => levelFor(s, 'reading', activity.id));
   const item = READING.indexOf(activity);
   const font = getActivityFont(level, item);
@@ -34,11 +33,10 @@ export function Reading() {
         <TTSButton
           text={`${activity.story} ${activity.question}`}
           lang={activity.language}
-          soundOn={soundOn}
+          audioId={activity.id}
           label={t('Hear it', 'Pakinggan')}
-          fallbackNote={t('No voice right now. Read along:', 'Walang boses ngayon. Sabayan:')}
         />
-        <MicButton />
+        <MicButton text={activity.story} lang={activity.language} />
       </div>
       <h2 className="m-0 text-center text-balance" style={font}>
         {activity.question}
