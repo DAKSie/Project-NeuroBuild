@@ -15,9 +15,10 @@ const TIPS = [
   ['Let’s start, Continue, I am ready', 'Simulan na, Magpatuloy, Handa na ako'],
   ['Reading: pick “Red” (Filipino: “Pula”)', 'Pagbasa: piliin ang “Pula”'],
   ['Next, then “Yes, let’s go”', 'Susunod, tapos “Sige, tara”'],
+  ['Sound Lab: tap the hat, then Next', 'Laro ng Tunog: piliin ang katugma, tapos Susunod'],
   [
-    'Number line: slide to 7 (two steps past 5), Check, Next',
-    'Linya ng numero: ilipat sa 7 (dalawang hakbang lampas 5), Tingnan, Susunod',
+    'Home bar: Play, Yes, then tap each highlighted box',
+    'Sa ibaba: Laro, Sige, pindutin ang bawat maliwanag na kahon',
   ],
   ['Home bar: Friends, Play together, Team quest, Me', 'Sa ibaba: Kaibigan, Maglaro, Misyon, Ako'],
   ['To start over: hold the logo on this screen', 'Para umulit: pindutin nang matagal ang logo'],

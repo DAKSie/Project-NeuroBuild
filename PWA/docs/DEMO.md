@@ -13,8 +13,8 @@ Before presenting: `pnpm build`, `pnpm preview`, open the address in Chrome or E
 | 5    | Reading       | "Hear it", then "Red"                      | See it, hear it, do it.                    |
 | 6    | You did it    | "Next"                                     | XP rewards effort.                         |
 | 7    | Your buddy    | "Yes, let's go"                            | It suggests the next skill.                |
-| 8    | Number line   | Slide to 7 (two steps past 5), "Check"     | A miss gives a question, not the answer.   |
-| 9    | You did it    | "Next"                                     | Back home.                                 |
+| 8    | Rhyme Match   | "hat", "Next"                              | Sound practice, with a hint on a miss.     |
+| 9    | Home, Play    | "Yes, let's go", tap each lit box, "Next"  | A warm-up against your own best only.      |
 | 10   | Friends       | "Add friend", then "Play together"         | Codes only, grown-up approval.             |
 | 11   | Play together | Tap a phrase, slide to the target, "Check" | No free chat; block and report.            |
 | 12   | Team quest    | "See the team quest"                       | One shared bar, no ranking.                |
