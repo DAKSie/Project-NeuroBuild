@@ -105,13 +105,3 @@ export function checkSpelling(typed: string, target: string): Spelling {
     marks,
   };
 }
-
-/** Lenient match for "Say it": the target anywhere in what was heard, give or take. */
-export function soundsClose(heard: string, target: string) {
-  const goal = normalizeWord(target);
-  return [heard, ...heard.split(/\s+/)].some((part) => {
-    const said = normalizeWord(part);
-    const longest = Math.max(said.length, goal.length);
-    return longest > 0 && 1 - editDistance(said, goal) / longest >= 0.6;
-  });
-}

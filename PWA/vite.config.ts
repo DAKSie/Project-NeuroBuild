@@ -1,9 +1,25 @@
+import { existsSync, readdirSync, statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
+const AUDIO = fileURLToPath(new URL('./public/audio', import.meta.url));
+const audioFiles = existsSync(AUDIO)
+  ? (readdirSync(AUDIO, { recursive: true }) as string[])
+      .map((f) => f.replaceAll('\\', '/'))
+      .filter((f) => /\.(mp3|wav)$/.test(f))
+  : [];
+const audioMB = audioFiles.reduce((sum, f) => sum + statSync(`${AUDIO}/${f}`).size, 0) / 1e6;
+if (audioMB > 25) {
+  console.warn(
+    `WARNING: public/audio is ${audioMB.toFixed(1)} MB, over 25 MB. All of it is precached.`,
+  );
+}
+
 export default defineConfig({
+  define: { __AUDIO_FILES__: JSON.stringify(audioFiles) },
   // Relative base so the build works from any folder on any static host.
   base: './',
   plugins: [
@@ -35,7 +51,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm,riv,lottie,mp3}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm,riv,lottie,mp3,wav}'],
         // The animation runtimes are a few megabytes each.
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         runtimeCaching: [

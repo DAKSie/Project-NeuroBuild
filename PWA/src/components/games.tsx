@@ -312,7 +312,7 @@ function Row({
         })}
       </div>
       <ProgressBar value={at} max={all.length} label={t('Your warm-up', 'Pampainit mo')} />
-      <MicButton text={row.map((o) => o.text).join(', ')} lang={lang} />
+      <MicButton text={row.map((o) => o.text).join(', ')} lang={lang} withBuddy />
     </>
   );
 }
@@ -425,7 +425,12 @@ function Chunk({ item, level, onDone }: GameProps) {
       ) : (
         <ActivityText text={parts[read].text} level={level} />
       )}
-      <MicButton text={item.ttsText} lang={item.language} />
+      <MicButton
+        text={item.ttsText}
+        lang={item.language}
+        accepted={item.acceptedAlternates}
+        withBuddy
+      />
       <Button
         onClick={() => {
           if (whole) return onDone(true);

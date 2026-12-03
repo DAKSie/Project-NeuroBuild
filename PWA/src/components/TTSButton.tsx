@@ -11,14 +11,12 @@ interface Props {
   text: string;
   lang: Lang;
   label: string;
-  /** Item id, to use its recording when there is one. */
-  audioId?: string;
   slow?: boolean;
 }
 
 const STEP_MS = 450;
 
-export function TTSButton({ text, lang, label, audioId, slow }: Props) {
+export function TTSButton({ text, lang, label, slow }: Props) {
   const t = useT();
   const soundOn = useStore((s) => s.comfortSettings.soundOn);
   // Which syllable is lit in the visual fallback; -1 hides it.
@@ -41,7 +39,7 @@ export function TTSButton({ text, lang, label, audioId, slow }: Props) {
       return;
     }
     // With no voice the buddy still mouths the words while the syllables light up.
-    const played = play(text, lang, { id: audioId, slow, onFail: () => setLit(0) });
+    const played = play(text, lang, { slow, onFail: () => setLit(0) });
     setLit(played === 'none' ? 0 : -1);
   };
 

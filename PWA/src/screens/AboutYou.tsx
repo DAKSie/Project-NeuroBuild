@@ -9,6 +9,7 @@ import { TopBar } from '../components/TopBar';
 import { TTSButton } from '../components/TTSButton';
 import { useMoodOnOpen } from '../hooks/useBuddyMood';
 import type { Grade } from '../lib/difficulty';
+import { QUESTIONS } from '../mock/lines';
 import { useStore } from '../store/useStore';
 
 /** Only age and grade are kept, and only to pick difficulty. */
@@ -40,7 +41,7 @@ export function AboutYou() {
         <>
           <AgePicker value={age} onPick={setAge} />
           <TTSButton
-            text={t('How old are you?', 'Ilang taon ka na?')}
+            text={QUESTIONS.age[language]}
             lang={language}
             label={t('Hear it', 'Pakinggan')}
           />
@@ -58,7 +59,7 @@ export function AboutYou() {
             }}
           />
           <TTSButton
-            text={t('What grade are you in?', 'Anong baitang ka na?')}
+            text={QUESTIONS.grade[language]}
             lang={language}
             label={t('Hear it', 'Pakinggan')}
           />

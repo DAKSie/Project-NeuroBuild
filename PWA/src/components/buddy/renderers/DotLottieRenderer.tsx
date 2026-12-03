@@ -8,7 +8,7 @@ import { useMascotFile } from './useMascotFile';
 setWasmUrl(wasm);
 
 export default function DotLottieRenderer({ mood, px, paused, onReady, onFail }: RendererProps) {
-  const data = useMascotFile(`${mood}.lottie`, onFail);
+  const data = useMascotFile(`${mood === 'listening' ? 'idle' : mood}.lottie`, onFail);
   const [player, setPlayer] = useState<DotLottie | null>(null);
 
   useEffect(() => {

@@ -5,7 +5,7 @@ import hooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dev-dist'] },
+  { ignores: ['dist', 'dev-dist', 'tools'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   a11y.flatConfigs.recommended,

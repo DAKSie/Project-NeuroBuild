@@ -6,7 +6,7 @@ The default buddy is an original character, drawn and animated in
 
 ## Moods
 
-`idle`, `talking`, `thinking`, `cheering`, `encouraging`, `waving`. Screens set them through
+`idle`, `talking`, `thinking`, `cheering`, `encouraging`, `waving`, `listening`. Screens set them through
 `useBuddyMood().setMood(mood, { holdMs })`. Anything spoken through `src/lib/tts.ts` switches the
 buddy to `talking` and back; with no voice (or sound off) the talking is timed from the text length.
 
@@ -43,6 +43,8 @@ Add `idle.lottie`, `talking.lottie`, `thinking.lottie`, `cheering.lottie`, `enco
 
 **Reminder:** all six files must come from one consistent character set. Check each animation's
 license and credit its author in `CREDITS.md`.
+
+`listening` has no Rive input or Lottie file of its own: Lottie plays `idle.lottie`.
 
 ## Fallback
 

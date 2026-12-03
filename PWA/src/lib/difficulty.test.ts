@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { SENTENCES } from '../mock/underline';
-import { checkSpelling, soundsClose } from './check';
+import { checkSpelling } from './check';
 import { afterTry, bandFor, getDifficultyBand, getThemeBand, GRADES, STEADY } from './difficulty';
 import { syllables } from './syllables';
 
@@ -37,12 +37,6 @@ test('spelling: exact, case, punctuation, swap, omission, addition and mirrored 
   expect(checkSpelling('fog', 'frog').marks.filter((m) => !m.same)).toEqual([
     { ch: '', same: false },
   ]);
-});
-
-test('say it is lenient', () => {
-  expect(soundsClose('Paru paro', 'paruparo')).toBe(true);
-  expect(soundsClose('the frogs', 'frog')).toBe(true);
-  expect(soundsClose('banana', 'frog')).toBe(false);
 });
 
 test('syllables split plain Filipino words', () => {

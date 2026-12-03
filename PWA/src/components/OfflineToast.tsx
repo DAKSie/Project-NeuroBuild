@@ -16,7 +16,7 @@ export function OfflineToast() {
   return (
     <div
       role="status"
-      className="rise fixed inset-x-4 bottom-20 z-20 mx-auto flex max-w-[448px] items-center gap-3 rounded-card border-2 border-success bg-bg p-3"
+      className="rise fixed inset-x-4 top-2 z-20 mx-auto flex max-w-[448px] items-center gap-3 rounded-card border-2 border-success bg-bg p-3"
     >
       <span className="flex-1">
         <AppIcon name="done" decorative />{' '}

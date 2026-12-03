@@ -122,16 +122,10 @@ function Detective({ item }: { item: Sentence }) {
         </ActivityText>
       </div>
       <div className="flex flex-col gap-2">
-        <TTSButton
-          text={item.sentence}
-          lang={item.language}
-          audioId={item.id}
-          label={t('Hear it', 'Pakinggan')}
-        />
+        <TTSButton text={item.sentence} lang={item.language} label={t('Hear it', 'Pakinggan')} />
         <TTSButton
           text={slowly}
           lang={item.language}
-          audioId={item.id}
           slow
           label={t('Word slowly', 'Dahan-dahan')}
         />

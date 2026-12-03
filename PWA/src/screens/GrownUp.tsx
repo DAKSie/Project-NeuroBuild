@@ -40,8 +40,8 @@ export function GrownUp() {
     },
     {
       icon: 'microphone' as const,
-      en: 'If you turn on the real mic, the browser may send audio to its maker.',
-      fil: 'Kapag binuksan ang totoong mikropono, maaaring ipadala ng browser ang audio sa gumawa nito.',
+      en: 'Some browsers send microphone audio to the browser maker to recognize words. GabAi does not store or upload audio itself.',
+      fil: 'May ilang browser na nagpapadala ng audio sa gumawa nito. Hindi nag-iimbak o nag-a-upload ng audio ang GabAi.',
     },
   );
   return (

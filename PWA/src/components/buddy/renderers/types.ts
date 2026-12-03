@@ -1,6 +1,14 @@
 import type { ComponentType } from 'react';
 
-export const MOODS = ['idle', 'talking', 'thinking', 'cheering', 'encouraging', 'waving'] as const;
+export const MOODS = [
+  'idle',
+  'talking',
+  'thinking',
+  'cheering',
+  'encouraging',
+  'waving',
+  'listening',
+] as const;
 export type Mood = (typeof MOODS)[number];
 
 export interface RendererProps {

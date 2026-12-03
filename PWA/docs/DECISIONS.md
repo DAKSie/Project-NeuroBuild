@@ -77,3 +77,22 @@
 - **Grown-up check** is one multiplication question. It is not real verification.
 - **Warm-up** adjusts only sound and word tracks.
 - **Weekly view** is a list of tracks practiced, inside Grown-up settings.
+
+## Audio and microphone
+
+- **Recordings are found by their text** (`src/mock/spoken.ts`), so every spoken line can use one.
+  Slow variants end in `-slow` rather than `.slow`.
+- **No fake listening.** Pretend success exists only in Demo mode, labelled, off by default.
+- **Android:** the level meter is off while recognition runs, because both cannot use the mic.
+- **Consent wording** says GabAi does not store or upload audio. It does not say "never records",
+  since record-and-compare holds a recording in memory until it is thrown away.
+- **Self-reported practice** ("I said it") earns effort XP each time and claims no accuracy.
+- **The Azure script** (`pnpm audio:generate`) stays as a later route to licensed voices.
+
+## Browser results (fill in after testing with MIC_TEST.md)
+
+| Device and browser | Level meter | fil-PH | tl-PH | en-PH | en-US | Record and compare |
+| ------------------ | ----------- | ------ | ----- | ----- | ----- | ------------------ |
+| Android, Chrome    |             |        |       |       |       |                    |
+| iPhone, Safari     |             |        |       |       |       |                    |
+| Windows, Chrome    |             |        |       |       |       |                    |

@@ -53,12 +53,7 @@ function Play({ item }: { item: SkillItem }) {
       <TopBar title={t(GAMES[item.kind].en, GAMES[item.kind].fil)} />
       <LevelRow skill="reading" activityId={item.id} />
       <Game item={item} level={level} onDone={done} />
-      <TTSButton
-        text={spokenText(item)}
-        lang={item.language}
-        audioId={item.id}
-        label={t('Hear it', 'Pakinggan')}
-      />
+      <TTSButton text={spokenText(item)} lang={item.language} label={t('Hear it', 'Pakinggan')} />
     </div>
   );
 }

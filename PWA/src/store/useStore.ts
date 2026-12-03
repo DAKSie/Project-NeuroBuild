@@ -30,8 +30,10 @@ export interface ComfortSettings {
   tint: Tint;
   soundOn: boolean;
   colorMode: 'colorful' | 'calm';
-  /** Experimental browser speech recognition, switched on by a grown-up. */
-  realMic: boolean;
+  /** "Use the microphone", a grown-up's switch. */
+  micOn: boolean;
+  /** Pretend listening, for presentations. Off unless a grown-up turns it on. */
+  demoMode: boolean;
   /** How long a Word Wall word stays on screen. */
   flashMs?: number;
 }
@@ -106,6 +108,8 @@ interface Actions {
   easeActivity: (skill: Skill, activityId: string) => void;
   submitSkill: (item: SkillItem, correct: boolean, ms: number) => { xp: number; note?: Note };
   keepWord: (word: string) => void;
+  /** Effort XP for practicing aloud. No accuracy is claimed. */
+  addEffort: () => void;
   setCheered: (count: number) => void;
   addFriend: (code: string) => boolean;
   blockFriend: (id: string) => void;
@@ -137,7 +141,8 @@ export function initialData(today = toDay(new Date())): Data {
       tint: 'cream',
       soundOn: true,
       colorMode: 'colorful',
-      realMic: false,
+      micOn: true,
+      demoMode: false,
     },
     questProgress: 6,
     questWeek: weekStart(today),
@@ -273,6 +278,10 @@ export const useStore = create<Data & Actions>()(
         const xp = get().submitAnswer({ activityId: item.id, skill: 'reading', correct });
         return { xp, note };
       },
+      addEffort: () => {
+        const s = get();
+        set({ ...recordPlay(s, toDay(new Date())), xp: s.xp + XP.effort });
+      },
       setCheered: (cheered) => set({ cheered }),
       keepWord: (word) => set((s) => ({ wall: [...new Set([...s.wall, word])].slice(-30) })),
       addFriend: (code) => {
@@ -288,7 +297,7 @@ export const useStore = create<Data & Actions>()(
     }),
     {
       name: 'gabai',
-      version: 2,
+      version: 3,
       // Keeps a child's progress while dropping settings that no longer exist.
       migrate: (saved) => {
         const old = saved as Partial<Data>;
@@ -302,7 +311,7 @@ export const useStore = create<Data & Actions>()(
             ...old.comfortSettings,
             tint: 'cream' as const,
           },
-          languageMode: old.language ?? 'en',
+          languageMode: old.languageMode ?? old.language ?? 'en',
           answerAttempts: (old.answerAttempts ?? []).filter((a) => a.skill === 'reading'),
         };
       },

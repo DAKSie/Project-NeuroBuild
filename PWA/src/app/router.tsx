@@ -37,6 +37,11 @@ export const routes: RouteObject[] = [
   {
     element: <Layout />,
     children: [
+      {
+        // Also in production: grown-ups open it to test a real device.
+        path: '/dev/mic',
+        lazy: async () => ({ Component: (await import('../screens/MicLab')).default }),
+      },
       { path: '/welcome', element: <Welcome /> },
       { path: '/grown-up', element: <GrownUp /> },
       { path: '/avatar', element: <Avatar /> },

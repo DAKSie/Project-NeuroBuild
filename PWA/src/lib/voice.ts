@@ -1,19 +1,34 @@
 /**
  * Everything the app says goes through here:
- * 1. a bundled recording, 2. a voice on the device, 3. nothing (the caller shows syllables).
+ * 1. a human recording (audio/override), 2. a generated clip, 3. a voice on the device,
+ * 4. nothing (the caller shows syllables).
  */
-import { AUDIO_FILES } from '../mock/audioManifest';
+import { CLIPS, clipKey } from '../mock/spoken';
 import { announce, simulateSpeech, speak, stopSpeaking, type Lang } from './tts';
 
 export interface PlayOptions {
-  /** The item id, to find its recording. */
-  id?: string;
   slow?: boolean;
   /** Called if a later layer also fails. */
   onFail?: () => void;
 }
 
 export type Played = 'audio' | 'voice' | 'none';
+
+const ids = new Map(CLIPS.map((c) => [clipKey(c.text, c.lang, c.slow), c.id]));
+
+/** Recordings for a line, best first. `files` are the paths found under public/audio. */
+export function recordingsFor(
+  text: string,
+  lang: Lang,
+  slow?: boolean,
+  files: string[] = __AUDIO_FILES__,
+) {
+  const id = ids.get(clipKey(text, lang, slow));
+  if (!id) return [];
+  return [`override/${lang}/${id}`, `${lang}/${id}`].flatMap((stem) =>
+    files.filter((f) => f === `${stem}.mp3` || f === `${stem}.wav`),
+  );
+}
 
 let audio: HTMLAudioElement | undefined;
 const VOICE_WAIT_MS = 1000;
@@ -42,21 +57,28 @@ function browserVoice(text: string, lang: Lang, onFail?: () => void): Played {
   return speak(text, lang, onFail) ? 'voice' : 'none';
 }
 
-export function play(text: string, lang: Lang, { id, slow, onFail }: PlayOptions = {}): Played {
+export function play(text: string, lang: Lang, { slow, onFail }: PlayOptions = {}): Played {
   stop();
-  const key = id && `${lang}/${id}${slow ? '.slow' : ''}`;
-  if (!key || !AUDIO_FILES.includes(key)) return browserVoice(text, lang, onFail);
-  const clip = new Audio(`${import.meta.env.BASE_URL}audio/${key}.mp3`);
-  audio = clip;
-  clip.onended = () => audio === clip && announce(false);
-  const fallBack = () => {
-    if (audio !== clip) return;
-    announce(false);
-    if (browserVoice(text, lang, onFail) === 'none') onFail?.();
+  const files = recordingsFor(text, lang, slow);
+  if (!files.length) return browserVoice(text, lang, onFail);
+
+  const attempt = (index: number) => {
+    const clip = new Audio(`${import.meta.env.BASE_URL}audio/${files[index]}`);
+    audio = clip;
+    let failed = false;
+    const next = () => {
+      if (failed || audio !== clip) return;
+      failed = true;
+      if (index + 1 < files.length) return attempt(index + 1);
+      announce(false);
+      if (browserVoice(text, lang, onFail) === 'none') onFail?.();
+    };
+    clip.onended = () => audio === clip && announce(false);
+    clip.onerror = next;
+    announce(true);
+    void clip.play()?.catch(next);
   };
-  clip.onerror = fallBack;
-  announce(true);
-  void clip.play()?.catch(fallBack);
+  attempt(0);
   return 'audio';
 }
 

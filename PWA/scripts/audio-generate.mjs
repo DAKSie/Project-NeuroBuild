@@ -1,7 +1,6 @@
 // Records every item with Azure Speech, at build time only. See docs/VOICE.md.
 import { existsSync } from 'node:fs';
-import { mkdir, readdir, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { syllables } from '../src/lib/syllables.ts';
 import { READING } from '../src/mock/activities.ts';
 import { SKILL_ITEMS, spokenText } from '../src/mock/skills.ts';
@@ -31,7 +30,7 @@ const jobs = [
   ...SKILL_ITEMS.map((i) => ({ id: i.id, lang: i.language, ssml: escape(spokenText(i)) })),
   ...SENTENCES.flatMap((s) => [
     { id: s.id, lang: s.language, ssml: escape(s.sentence) },
-    { id: `${s.id}.slow`, lang: s.language, ssml: bySyllable(s.target) },
+    { id: `${s.id}-slow`, lang: s.language, ssml: bySyllable(s.target) },
   ]),
 ];
 
@@ -42,7 +41,7 @@ for (const { id, lang, ssml } of jobs) {
   if (existsSync(file)) continue;
   await mkdir(dir, { recursive: true });
   const [locale, voice] = VOICES[lang];
-  const rate = id.endsWith('.slow') ? '-35%' : '-10%';
+  const rate = id.endsWith('-slow') ? '-35%' : '-10%';
   const res = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
     method: 'POST',
     headers: {
@@ -57,15 +56,4 @@ for (const { id, lang, ssml } of jobs) {
   await writeFile(file, Buffer.from(await res.arrayBuffer()));
 }
 
-const made = [];
-for (const lang of Object.keys(VOICES)) {
-  const names = await readdir(new URL(`${lang}/`, root)).catch(() => []);
-  made.push(...names.filter((n) => n.endsWith('.mp3')).map((n) => `${lang}/${n.slice(0, -4)}`));
-}
-await writeFile(
-  fileURLToPath(new URL('../src/mock/audioManifest.ts', import.meta.url)),
-  `/** Written by \`pnpm audio:generate\`. Entries look like "fil/rhyme-fil-1". */
-export const AUDIO_FILES: string[] = ${JSON.stringify(made.sort(), null, 2)};
-`,
-);
-console.log(`Audio ready: ${made.length} files. Run pnpm format, then pnpm build.`);
+console.log('Audio ready. Run pnpm build to include it.');

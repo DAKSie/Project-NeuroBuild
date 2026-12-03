@@ -1,101 +1,208 @@
+/** "Say it": the model voice, then the child's turn. It only claims what it really heard. */
 import { useEffect, useRef, useState } from 'react';
 import { useT } from '../app/useT';
-import { soundsClose } from '../lib/check';
+import { useBuddyMood } from '../hooks/useBuddyMood';
+import { useSpeechRecognition } from '../hooks/useSpeechRecognition';
+import { afterQuiet, cannotListen, explain } from '../lib/listen';
+import { matchSpeech, NEAR } from '../lib/speechMatch';
+import { syllables } from '../lib/syllables';
 import type { Lang } from '../lib/tts';
 import { play } from '../lib/voice';
+import { XP } from '../lib/xp';
 import { useStore } from '../store/useStore';
 import { AppIcon } from './AppIcon';
 import { Button } from './Button';
+import { LiveBuddy } from './buddy/LiveBuddy';
+import { DemoListen } from './DemoListen';
+import { RecordCompare } from './RecordCompare';
 
-const LISTEN_MS = 1800;
-
-interface Recognizer {
-  lang: string;
-  onresult: ((e: { results: { 0: { transcript: string } }[] }) => void) | null;
-  onerror: (() => void) | null;
-  onend: (() => void) | null;
-  start: () => void;
-  abort: () => void;
+interface Props {
+  text: string;
+  lang: Lang;
+  /** Other spellings of the answer a recognizer may return. */
+  accepted?: string[];
+  /** Show a buddy here, on screens that have none. */
+  withBuddy?: boolean;
 }
-type RecognizerClass = new () => Recognizer;
 
-const recognition = () => {
-  const w = window as {
-    SpeechRecognition?: RecognizerClass;
-    webkitSpeechRecognition?: RecognizerClass;
-  };
-  return w.SpeechRecognition ?? w.webkitSpeechRecognition;
-};
+export function MicButton(props: Props) {
+  // A new line to say starts the whole turn over.
+  return <SayIt key={props.text} {...props} />;
+}
 
-type State = 'idle' | 'ready' | 'listening' | 'heard' | 'tried';
-
-/**
- * The model voice first, then the child's turn. Listening is scripted unless a grown-up turned
- * on the experimental real mic. We never record or store audio, and the answer is always kind.
- */
-export function MicButton({ text, lang }: { text: string; lang: Lang }) {
+function SayIt({ text, lang, accepted, withBuddy }: Props) {
   const t = useT();
-  const realMic = useStore((s) => s.comfortSettings.realMic);
-  const [state, setState] = useState<State>('idle');
-  const active = useRef<Recognizer>(undefined);
-  useEffect(() => () => active.current?.abort(), []);
-  useEffect(() => setState('idle'), [text]);
-  useEffect(() => {
-    // The scripted listener, also the safety net if real listening never answers.
-    if (state !== 'listening') return;
-    const done = setTimeout(() => setState('heard'), active.current ? 8000 : LISTEN_MS);
-    return () => clearTimeout(done);
-  }, [state]);
+  const micOn = useStore((s) => s.comfortSettings.micOn);
+  const demo = useStore((s) => s.comfortSettings.demoMode);
+  const [turn, setTurn] = useState<'idle' | 'model' | 'mine'>('idle');
+  const cancel = useRef<() => void>(undefined);
+  useEffect(() => () => cancel.current?.(), []);
 
-  const listen = () => {
-    active.current = undefined;
-    const Real = realMic ? recognition() : undefined;
-    if (Real) {
-      try {
-        const r = new Real();
-        r.lang = lang === 'fil' ? 'fil-PH' : 'en-PH';
-        r.onresult = (e) =>
-          setState(soundsClose(e.results[0][0].transcript, text) ? 'heard' : 'tried');
-        // Unsupported, denied or silent: carry on with a success.
-        r.onerror = () => setState('heard');
-        r.onend = () => setState((s) => (s === 'listening' ? 'heard' : s));
-        r.start();
-        active.current = r;
-      } catch {
-        active.current = undefined;
-      }
-    }
-    setState('listening');
+  const begin = () => {
+    setTurn('model');
+    play(text, lang);
+    cancel.current = afterQuiet(() => setTurn('mine'));
   };
 
   return (
     <div className="flex flex-col gap-2">
-      <Button
-        variant="secondary"
-        disabled={state === 'listening'}
-        onClick={() => {
-          if (state === 'ready') return listen();
-          play(text, lang);
-          setState('ready');
-        }}
-      >
-        <AppIcon name="microphone" decorative />
-        {state === 'ready'
-          ? t('Your turn: tap to talk', 'Ikaw naman: pindutin')
-          : t('Say it', 'Sabihin')}
-      </Button>
-      <p role="status" className="m-0 text-center empty:hidden">
-        {state === 'ready' &&
-          realMic &&
-          t(
-            'Your browser may ask to use the microphone. It is only for hearing you try.',
-            'Maaaring humingi ang browser na gamitin ang mikropono. Para lang marinig ka.',
+      {turn !== 'mine' ? (
+        <Button variant="secondary" disabled={turn === 'model'} onClick={begin}>
+          <AppIcon name="microphone" decorative />
+          {turn === 'model' ? t('Listen first…', 'Makinig muna…') : t('Say it', 'Sabihin')}
+        </Button>
+      ) : (
+        <>
+          {withBuddy && (
+            <div className="flex justify-center">
+              <LiveBuddy size="md" />
+            </div>
           )}
-        {state === 'listening' && t('I am listening…', 'Nakikinig ako…')}
-        {state === 'heard' && t('I heard you try. Great job!', 'Narinig kitang sumubok. Magaling!')}
-        {state === 'tried' &&
-          t('Nice try! I love hearing you.', 'Magandang subok! Gusto kitang marinig.')}
+          {demo ? (
+            <DemoListen />
+          ) : micOn ? (
+            <Listening text={text} lang={lang} accepted={accepted} />
+          ) : (
+            <>
+              <p className="m-0 text-center">
+                {t('The microphone is switched off.', 'Nakapatay ang mikropono.')}
+              </p>
+              <SaidItOnly />
+            </>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+/** No mic at all: the child says it and tells us. Effort XP, no accuracy claim. */
+function SaidItOnly() {
+  const t = useT();
+  const [said, setSaid] = useState(false);
+  if (said) {
+    return (
+      <p role="status" className="m-0 text-center font-bold">
+        {t(`Thanks for practicing! +${XP.effort} XP`, `Salamat sa pag-ensayo! +${XP.effort} XP`)}
       </p>
+    );
+  }
+  return (
+    <Button
+      variant="secondary"
+      onClick={() => {
+        useStore.getState().addEffort();
+        setSaid(true);
+      }}
+    >
+      {t('I said it', 'Nasabi ko')}
+    </Button>
+  );
+}
+
+function Listening({ text, lang, accepted }: Omit<Props, 'withBuddy'>) {
+  const t = useT();
+  const mic = useSpeechRecognition();
+  const [recordInstead, setRecordInstead] = useState(false);
+  const busy = ['starting', 'listening', 'hearing', 'processing'].includes(mic.state);
+  const result =
+    mic.state === 'done'
+      ? matchSpeech(
+          mic.alternatives.map((a) => a.transcript),
+          text,
+          { lang, accepted },
+        )
+      : null;
+  const outcome = !result ? null : result.matched ? 'match' : result.score >= NEAR ? 'near' : 'no';
+
+  useEffect(() => {
+    const { setMood } = useBuddyMood.getState();
+    if (mic.state === 'listening' || mic.state === 'hearing') setMood('listening');
+    else if (outcome) setMood(outcome === 'match' ? 'cheering' : 'encouraging', { holdMs: 2500 });
+    else if (mic.state === 'error') setMood('idle');
+  }, [mic.state, outcome]);
+
+  if (!mic.isSupported || recordInstead) {
+    return (
+      <>
+        {!mic.isSupported && <p className="m-0 text-center">{t(...explain('unsupported').kid)}</p>}
+        <RecordCompare text={text} lang={lang} />
+      </>
+    );
+  }
+
+  const failed = mic.state === 'error' && mic.errorCode ? mic.errorCode : null;
+  return (
+    <div className="flex flex-col items-center gap-2 text-center">
+      <span className="relative grid size-28 place-items-center">
+        <span
+          aria-hidden="true"
+          className="absolute inset-2 rounded-full border-4 border-team transition-transform duration-100"
+          style={{ transform: `scale(${1 + (busy ? mic.level * 0.35 : 0)})` }}
+        />
+        <button
+          type="button"
+          aria-label={
+            busy
+              ? t('Stop listening', 'Itigil ang pakikinig')
+              : t('Tap and talk', 'Pindutin at magsalita')
+          }
+          onClick={() => (busy ? mic.stop() : mic.start(lang === 'fil' ? 'fil-PH' : 'en-PH'))}
+          className="grid size-20 place-items-center rounded-full border-0 bg-ink text-bg active:scale-[0.97]"
+        >
+          <AppIcon name="microphone" size={40} decorative />
+        </button>
+      </span>
+      <p role="status" className="m-0">
+        {mic.state === 'idle' &&
+          t(
+            'Tap, then talk. Your browser may ask to use the microphone.',
+            'Pindutin, saka magsalita. Maaaring humingi ng pahintulot ang browser.',
+          )}
+        {mic.state === 'starting' && t('Getting ready…', 'Naghahanda…')}
+        {mic.state === 'listening' && t('I am listening…', 'Nakikinig ako…')}
+        {mic.state === 'hearing' && t('I can hear you!', 'Naririnig kita!')}
+        {mic.state === 'processing' && t('Thinking about it…', 'Iniisip ko…')}
+      </p>
+      {(mic.interimTranscript || mic.finalTranscript) && (
+        <p className="m-0 text-2xl text-ink-2">{mic.interimTranscript || mic.finalTranscript}</p>
+      )}
+      {result && (
+        <div role="status" className="rise flex flex-col gap-1">
+          <p className="m-0 font-bold">
+            {outcome === 'match' && t('I heard you! Wonderful!', 'Narinig kita! Napakahusay!')}
+            {outcome === 'near' &&
+              t("Almost! Let's try that sound again", 'Malapit na! Ulitin natin ang tunog')}
+            {outcome === 'no' &&
+              t('Good try! Here is a hint.', 'Magandang subok! Heto ang pahiwatig.')}
+          </p>
+          <p className="m-0 text-sm">
+            {t('I heard', 'Ang narinig ko')}: {result.heard}
+          </p>
+          {outcome !== 'match' && (
+            <p className="m-0">
+              {text
+                .split(/\s+/)
+                .map((w) => syllables(w).join('·'))
+                .join(' ')}
+            </p>
+          )}
+        </div>
+      )}
+      {failed && (
+        <p role="status" className="m-0 flex items-center gap-2">
+          <AppIcon name="retry" decorative />
+          {t(...explain(failed).kid)}
+        </p>
+      )}
+      {failed &&
+        (cannotListen(failed) ? (
+          <RecordCompare text={text} lang={lang} />
+        ) : (
+          <Button variant="secondary" onClick={() => setRecordInstead(true)}>
+            {t('Record and compare instead', 'Mag-record na lang at ihambing')}
+          </Button>
+        ))}
     </div>
   );
 }

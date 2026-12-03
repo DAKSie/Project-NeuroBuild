@@ -2,3 +2,5 @@ dist
 dev-dist
 pnpm-lock.yaml
 public
+tools/audio
+public/audio

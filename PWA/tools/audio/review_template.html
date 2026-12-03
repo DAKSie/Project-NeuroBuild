@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Audio review</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+      table { border-collapse: collapse; width: 100%; }
+      td, th { border-bottom: 1px solid #ccc; padding: 0.5rem; text-align: left; vertical-align: middle; }
+      button { font: inherit; padding: 0.5rem 0.8rem; margin-right: 0.3rem; }
+      button[aria-pressed='true'] { background: #222; color: #fff; }
+    </style>
+  </head>
+  <body>
+    <h1>Audio review</h1>
+    <h2>Needs fix (<span id="count">0</span>)</h2>
+    <ul id="fix"></ul>
+    <p><button id="download">Download review results</button></p>
+    <table>
+      <thead><tr><th>Id</th><th>Text</th><th>Listen</th><th>Verdict</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <script>
+      const clips = /*CLIPS*/[];
+      const STORE = 'audio-review';
+      let verdicts = {};
+      try { verdicts = JSON.parse(localStorage.getItem(STORE)) || {}; } catch {}
+      const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text ?? '' });
+
+      function listFixes() {
+        const bad = clips.filter((c) => verdicts[c.key] === 'needs-fix');
+        document.getElementById('count').textContent = bad.length;
+        document.getElementById('fix').replaceChildren(...bad.map((c) => el('li', `${c.key}: ${c.text}`)));
+      }
+
+      for (const clip of clips) {
+        const row = document.createElement('tr');
+        const audio = Object.assign(el('audio'), { controls: true, preload: 'none', src: clip.src });
+        const verdict = el('td');
+        for (const [value, label] of [['approved', 'Approve'], ['needs-fix', 'Needs fix']]) {
+          const button = el('button', label);
+          button.setAttribute('aria-pressed', verdicts[clip.key] === value);
+          button.onclick = () => {
+            verdicts[clip.key] = value;
+            for (const other of verdict.children) other.setAttribute('aria-pressed', other === button);
+            try { localStorage.setItem(STORE, JSON.stringify(verdicts)); } catch {}
+            listFixes();
+          };
+          verdict.append(button);
+        }
+        const listen = el('td');
+        listen.append(audio);
+        row.append(el('td', clip.key), el('td', clip.text), listen, verdict);
+        document.getElementById('rows').append(row);
+      }
+
+      document.getElementById('download').onclick = () => {
+        const results = clips.map((c) => ({ clip: c.key, text: c.text, verdict: verdicts[c.key] || 'not reviewed' }));
+        const link = el('a');
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(results, null, 2)], { type: 'application/json' }));
+        link.download = 'audio-review.json';
+        link.click();
+        URL.revokeObjectURL(link.href);
+      };
+      listFixes();
+    </script>
+  </body>
+</html>

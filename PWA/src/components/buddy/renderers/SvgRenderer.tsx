@@ -114,6 +114,8 @@ export default function SvgRenderer({ mood, px, paused, onReady }: RendererProps
         cheering: { animate: { y: [0, -8, 0], rotate: 0 }, transition: loop(0.8, 2) },
         encouraging: { animate: { y: [0, 4, 0], rotate: 0 }, transition: loop(1.2, 1) },
         waving: { animate: { y: 0, rotate: 2 }, transition: EASE },
+        // Leaning in.
+        listening: { animate: { y: 3, rotate: 7 }, transition: EASE },
       }[mood];
 
   const leftArm = mood === 'cheering' ? 115 : 0;
@@ -136,6 +138,21 @@ export default function SvgRenderer({ mood, px, paused, onReady }: RendererProps
           transition={move ? loop(3.5) : EASE}
           style={{ originX: 0.5, originY: 1 }}
         >
+          {mood === 'listening' && (
+            <motion.g
+              data-part="ears"
+              fill="var(--surface)"
+              stroke={LINE}
+              strokeWidth="3"
+              initial={{ scale: move ? 0.4 : 1 }}
+              animate={{ scale: 1 }}
+              transition={EASE}
+              style={{ originY: 1 }}
+            >
+              <ellipse cx="34" cy="24" rx="9" ry="15" transform="rotate(-28 34 24)" />
+              <ellipse cx="86" cy="24" rx="9" ry="15" transform="rotate(28 86 24)" />
+            </motion.g>
+          )}
           <path
             data-part="body"
             d="M60 18C88 18 100 42 100 70C100 98 84 110 60 110C36 110 20 98 20 70C20 42 32 18 60 18Z"

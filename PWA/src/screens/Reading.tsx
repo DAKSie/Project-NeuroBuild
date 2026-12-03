@@ -33,7 +33,6 @@ export function Reading() {
         <TTSButton
           text={`${activity.story} ${activity.question}`}
           lang={activity.language}
-          audioId={activity.id}
           label={t('Hear it', 'Pakinggan')}
         />
         <MicButton text={activity.story} lang={activity.language} />

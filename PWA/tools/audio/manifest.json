@@ -1,0 +1,3483 @@
+[
+  {
+    "id": "read-en-1",
+    "lang": "en",
+    "text": "Mina has a red kite. The wind lifts it up high. What color is the kite?"
+  },
+  {
+    "id": "read-en-1-story",
+    "lang": "en",
+    "text": "Mina has a red kite. The wind lifts it up high."
+  },
+  {
+    "id": "read-en-1-hint-1",
+    "lang": "en",
+    "text": "Which part of the story talks about the kite?"
+  },
+  {
+    "id": "read-en-1-hint-2",
+    "lang": "en",
+    "text": "Can you read the first sentence again?"
+  },
+  {
+    "id": "read-en-1-hint-3",
+    "lang": "en",
+    "text": "What word comes just before “kite”?"
+  },
+  {
+    "id": "read-en-2",
+    "lang": "en",
+    "text": "Ben sees a frog by the pond. The frog can jump far. Where is the frog?"
+  },
+  {
+    "id": "read-en-2-story",
+    "lang": "en",
+    "text": "Ben sees a frog by the pond. The frog can jump far."
+  },
+  {
+    "id": "read-en-2-hint-1",
+    "lang": "en",
+    "text": "What did Ben see?"
+  },
+  {
+    "id": "read-en-2-hint-2",
+    "lang": "en",
+    "text": "Can you find the word “by” in the story?"
+  },
+  {
+    "id": "read-en-2-hint-3",
+    "lang": "en",
+    "text": "Which words come after “a frog by”?"
+  },
+  {
+    "id": "read-en-3",
+    "lang": "en",
+    "text": "Lola bakes a sweet cake. She shares it with her friends. What does Lola bake?"
+  },
+  {
+    "id": "read-en-3-story",
+    "lang": "en",
+    "text": "Lola bakes a sweet cake. She shares it with her friends."
+  },
+  {
+    "id": "read-en-3-hint-1",
+    "lang": "en",
+    "text": "What is Lola doing in the story?"
+  },
+  {
+    "id": "read-en-3-hint-2",
+    "lang": "en",
+    "text": "Can you read the sentence that has “bakes”?"
+  },
+  {
+    "id": "read-en-3-hint-3",
+    "lang": "en",
+    "text": "Which food word comes after “sweet”?"
+  },
+  {
+    "id": "read-en-4",
+    "lang": "en",
+    "text": "Sam has a small dog. The dog likes to nap in the sun. What does the dog like to do?"
+  },
+  {
+    "id": "read-en-4-story",
+    "lang": "en",
+    "text": "Sam has a small dog. The dog likes to nap in the sun."
+  },
+  {
+    "id": "read-en-4-hint-1",
+    "lang": "en",
+    "text": "Who in the story is resting?"
+  },
+  {
+    "id": "read-en-4-hint-2",
+    "lang": "en",
+    "text": "Can you find the words “likes to”?"
+  },
+  {
+    "id": "read-en-4-hint-3",
+    "lang": "en",
+    "text": "What action comes right after “likes to”?"
+  },
+  {
+    "id": "read-fil-1",
+    "lang": "fil",
+    "text": "May pulang lobo si Ana. Lumipad ito sa langit. Ano ang kulay ng lobo?"
+  },
+  {
+    "id": "read-fil-1-story",
+    "lang": "fil",
+    "text": "May pulang lobo si Ana. Lumipad ito sa langit."
+  },
+  {
+    "id": "read-fil-1-hint-1",
+    "lang": "fil",
+    "text": "Aling bahagi ng kuwento ang tungkol sa lobo?"
+  },
+  {
+    "id": "read-fil-1-hint-2",
+    "lang": "fil",
+    "text": "Puwede mo bang basahin ulit ang unang pangungusap?"
+  },
+  {
+    "id": "read-fil-1-hint-3",
+    "lang": "fil",
+    "text": "Anong salita ang nasa unahan ng “lobo”?"
+  },
+  {
+    "id": "read-fil-2",
+    "lang": "fil",
+    "text": "Si Ben ay may aso. Naglalaro sila sa bakuran. Saan sila naglalaro?"
+  },
+  {
+    "id": "read-fil-2-story",
+    "lang": "fil",
+    "text": "Si Ben ay may aso. Naglalaro sila sa bakuran."
+  },
+  {
+    "id": "read-fil-2-hint-1",
+    "lang": "fil",
+    "text": "Ano ang ginagawa ni Ben at ng aso?"
+  },
+  {
+    "id": "read-fil-2-hint-2",
+    "lang": "fil",
+    "text": "Hanapin ang salitang “Naglalaro”. Ano ang kasunod?"
+  },
+  {
+    "id": "read-fil-2-hint-3",
+    "lang": "fil",
+    "text": "Anong lugar ang nasa dulo ng kuwento?"
+  },
+  {
+    "id": "read-fil-3",
+    "lang": "fil",
+    "text": "Nagluto si Nanay ng mainit na sopas. Masarap ito. Ano ang niluto ni Nanay?"
+  },
+  {
+    "id": "read-fil-3-story",
+    "lang": "fil",
+    "text": "Nagluto si Nanay ng mainit na sopas. Masarap ito."
+  },
+  {
+    "id": "read-fil-3-hint-1",
+    "lang": "fil",
+    "text": "Sino ang nagluto sa kuwento?"
+  },
+  {
+    "id": "read-fil-3-hint-2",
+    "lang": "fil",
+    "text": "Basahin ulit ang pangungusap na may “Nagluto”."
+  },
+  {
+    "id": "read-fil-3-hint-3",
+    "lang": "fil",
+    "text": "Anong pagkain ang kasunod ng “mainit na”?"
+  },
+  {
+    "id": "under-en-1-1",
+    "lang": "en",
+    "text": "My cat can nap."
+  },
+  {
+    "id": "under-en-1-1-slow",
+    "lang": "en",
+    "text": "cat",
+    "syllables": [
+      "cat"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-1-1-word",
+    "lang": "en",
+    "text": "cat"
+  },
+  {
+    "id": "under-en-1-2",
+    "lang": "en",
+    "text": "We ride the bus."
+  },
+  {
+    "id": "under-en-1-2-slow",
+    "lang": "en",
+    "text": "bus",
+    "syllables": [
+      "bus"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-1-2-word",
+    "lang": "en",
+    "text": "bus"
+  },
+  {
+    "id": "under-en-1-3",
+    "lang": "en",
+    "text": "My bag is black."
+  },
+  {
+    "id": "under-en-1-3-slow",
+    "lang": "en",
+    "text": "bag",
+    "syllables": [
+      "bag"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-1-3-word",
+    "lang": "en",
+    "text": "bag"
+  },
+  {
+    "id": "under-en-1-4",
+    "lang": "en",
+    "text": "The sun is hot."
+  },
+  {
+    "id": "under-en-1-4-slow",
+    "lang": "en",
+    "text": "sun",
+    "syllables": [
+      "sun"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-1-4-word",
+    "lang": "en",
+    "text": "sun"
+  },
+  {
+    "id": "under-en-1-5",
+    "lang": "en",
+    "text": "I can run fast."
+  },
+  {
+    "id": "under-en-1-5-slow",
+    "lang": "en",
+    "text": "run",
+    "syllables": [
+      "run"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-1-5-word",
+    "lang": "en",
+    "text": "run"
+  },
+  {
+    "id": "under-en-1-6",
+    "lang": "en",
+    "text": "The map is old."
+  },
+  {
+    "id": "under-en-1-6-slow",
+    "lang": "en",
+    "text": "map",
+    "syllables": [
+      "map"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-1-6-word",
+    "lang": "en",
+    "text": "map"
+  },
+  {
+    "id": "under-en-1-7",
+    "lang": "en",
+    "text": "A pig sat down."
+  },
+  {
+    "id": "under-en-1-7-slow",
+    "lang": "en",
+    "text": "pig",
+    "syllables": [
+      "pig"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-1-7-word",
+    "lang": "en",
+    "text": "pig"
+  },
+  {
+    "id": "under-en-1-8",
+    "lang": "en",
+    "text": "Pass me the cup."
+  },
+  {
+    "id": "under-en-1-8-slow",
+    "lang": "en",
+    "text": "cup",
+    "syllables": [
+      "cup"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-1-8-word",
+    "lang": "en",
+    "text": "cup"
+  },
+  {
+    "id": "under-en-2-1",
+    "lang": "en",
+    "text": "The frog can jump."
+  },
+  {
+    "id": "under-en-2-1-slow",
+    "lang": "en",
+    "text": "frog",
+    "syllables": [
+      "frog"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-2-1-word",
+    "lang": "en",
+    "text": "frog"
+  },
+  {
+    "id": "under-en-2-2",
+    "lang": "en",
+    "text": "I got a new bike."
+  },
+  {
+    "id": "under-en-2-2-slow",
+    "lang": "en",
+    "text": "bi. ke",
+    "syllables": [
+      "bi",
+      "ke"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-2-2-word",
+    "lang": "en",
+    "text": "bike"
+  },
+  {
+    "id": "under-en-2-3",
+    "lang": "en",
+    "text": "This song is great."
+  },
+  {
+    "id": "under-en-2-3-slow",
+    "lang": "en",
+    "text": "song",
+    "syllables": [
+      "song"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-2-3-word",
+    "lang": "en",
+    "text": "song"
+  },
+  {
+    "id": "under-en-2-4",
+    "lang": "en",
+    "text": "My kite flies high."
+  },
+  {
+    "id": "under-en-2-4-slow",
+    "lang": "en",
+    "text": "ki. te",
+    "syllables": [
+      "ki",
+      "te"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-2-4-word",
+    "lang": "en",
+    "text": "kite"
+  },
+  {
+    "id": "under-en-2-5",
+    "lang": "en",
+    "text": "We play a fun game."
+  },
+  {
+    "id": "under-en-2-5-slow",
+    "lang": "en",
+    "text": "ga. me",
+    "syllables": [
+      "ga",
+      "me"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-2-5-word",
+    "lang": "en",
+    "text": "game"
+  },
+  {
+    "id": "under-en-2-6",
+    "lang": "en",
+    "text": "The team won today."
+  },
+  {
+    "id": "under-en-2-6-slow",
+    "lang": "en",
+    "text": "te. am",
+    "syllables": [
+      "te",
+      "am"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-2-6-word",
+    "lang": "en",
+    "text": "team"
+  },
+  {
+    "id": "under-en-2-7",
+    "lang": "en",
+    "text": "The duck likes rain."
+  },
+  {
+    "id": "under-en-2-7-slow",
+    "lang": "en",
+    "text": "duck",
+    "syllables": [
+      "duck"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-2-7-word",
+    "lang": "en",
+    "text": "duck"
+  },
+  {
+    "id": "under-en-2-8",
+    "lang": "en",
+    "text": "We plant a tree."
+  },
+  {
+    "id": "under-en-2-8-slow",
+    "lang": "en",
+    "text": "tre. e",
+    "syllables": [
+      "tre",
+      "e"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-2-8-word",
+    "lang": "en",
+    "text": "tree"
+  },
+  {
+    "id": "under-en-3-1",
+    "lang": "en",
+    "text": "The rabbit eats grass."
+  },
+  {
+    "id": "under-en-3-1-slow",
+    "lang": "en",
+    "text": "rab. bit",
+    "syllables": [
+      "rab",
+      "bit"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-3-1-word",
+    "lang": "en",
+    "text": "rabbit"
+  },
+  {
+    "id": "under-en-3-2",
+    "lang": "en",
+    "text": "Our garden has flowers."
+  },
+  {
+    "id": "under-en-3-2-slow",
+    "lang": "en",
+    "text": "gar. den",
+    "syllables": [
+      "gar",
+      "den"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-3-2-word",
+    "lang": "en",
+    "text": "garden"
+  },
+  {
+    "id": "under-en-3-3",
+    "lang": "en",
+    "text": "I fixed the pencil case."
+  },
+  {
+    "id": "under-en-3-3-slow",
+    "lang": "en",
+    "text": "pen. cil",
+    "syllables": [
+      "pen",
+      "cil"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-3-3-word",
+    "lang": "en",
+    "text": "pencil"
+  },
+  {
+    "id": "under-en-3-4",
+    "lang": "en",
+    "text": "The puppy is sleepy."
+  },
+  {
+    "id": "under-en-3-4-slow",
+    "lang": "en",
+    "text": "puppy",
+    "syllables": [
+      "puppy"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-3-4-word",
+    "lang": "en",
+    "text": "puppy"
+  },
+  {
+    "id": "under-en-3-5",
+    "lang": "en",
+    "text": "We visit the market."
+  },
+  {
+    "id": "under-en-3-5-slow",
+    "lang": "en",
+    "text": "mar. ket",
+    "syllables": [
+      "mar",
+      "ket"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-3-5-word",
+    "lang": "en",
+    "text": "market"
+  },
+  {
+    "id": "under-en-3-6",
+    "lang": "en",
+    "text": "She plays the guitar well."
+  },
+  {
+    "id": "under-en-3-6-slow",
+    "lang": "en",
+    "text": "gu. i. tar",
+    "syllables": [
+      "gu",
+      "i",
+      "tar"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-3-6-word",
+    "lang": "en",
+    "text": "guitar"
+  },
+  {
+    "id": "under-en-3-7",
+    "lang": "en",
+    "text": "A yellow balloon floats."
+  },
+  {
+    "id": "under-en-3-7-slow",
+    "lang": "en",
+    "text": "yel. low",
+    "syllables": [
+      "yel",
+      "low"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-3-7-word",
+    "lang": "en",
+    "text": "yellow"
+  },
+  {
+    "id": "under-en-3-8",
+    "lang": "en",
+    "text": "The doctor was kind."
+  },
+  {
+    "id": "under-en-3-8-slow",
+    "lang": "en",
+    "text": "doc. tor",
+    "syllables": [
+      "doc",
+      "tor"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-3-8-word",
+    "lang": "en",
+    "text": "doctor"
+  },
+  {
+    "id": "under-en-4-1",
+    "lang": "en",
+    "text": "The butterfly landed softly."
+  },
+  {
+    "id": "under-en-4-1-slow",
+    "lang": "en",
+    "text": "but. terfly",
+    "syllables": [
+      "but",
+      "terfly"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-4-1-word",
+    "lang": "en",
+    "text": "butterfly"
+  },
+  {
+    "id": "under-en-4-2",
+    "lang": "en",
+    "text": "Our class made a volcano."
+  },
+  {
+    "id": "under-en-4-2-slow",
+    "lang": "en",
+    "text": "vol. ca. no",
+    "syllables": [
+      "vol",
+      "ca",
+      "no"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-4-2-word",
+    "lang": "en",
+    "text": "volcano"
+  },
+  {
+    "id": "under-en-4-3",
+    "lang": "en",
+    "text": "The library closes late."
+  },
+  {
+    "id": "under-en-4-3-slow",
+    "lang": "en",
+    "text": "lib. rary",
+    "syllables": [
+      "lib",
+      "rary"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-4-3-word",
+    "lang": "en",
+    "text": "library"
+  },
+  {
+    "id": "under-en-4-4",
+    "lang": "en",
+    "text": "My blanket feels warm."
+  },
+  {
+    "id": "under-en-4-4-slow",
+    "lang": "en",
+    "text": "blan. ket",
+    "syllables": [
+      "blan",
+      "ket"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-4-4-word",
+    "lang": "en",
+    "text": "blanket"
+  },
+  {
+    "id": "under-en-4-5",
+    "lang": "en",
+    "text": "We watched the rainbow fade."
+  },
+  {
+    "id": "under-en-4-5-slow",
+    "lang": "en",
+    "text": "ra. in. bow",
+    "syllables": [
+      "ra",
+      "in",
+      "bow"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-4-5-word",
+    "lang": "en",
+    "text": "rainbow"
+  },
+  {
+    "id": "under-en-4-6",
+    "lang": "en",
+    "text": "I practiced basketball after school."
+  },
+  {
+    "id": "under-en-4-6-slow",
+    "lang": "en",
+    "text": "bas. ket. ball",
+    "syllables": [
+      "bas",
+      "ket",
+      "ball"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-4-6-word",
+    "lang": "en",
+    "text": "basketball"
+  },
+  {
+    "id": "under-en-4-7",
+    "lang": "en",
+    "text": "The elephant sprayed water."
+  },
+  {
+    "id": "under-en-4-7-slow",
+    "lang": "en",
+    "text": "e. lep. hant",
+    "syllables": [
+      "e",
+      "lep",
+      "hant"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-4-7-word",
+    "lang": "en",
+    "text": "elephant"
+  },
+  {
+    "id": "under-en-4-8",
+    "lang": "en",
+    "text": "The compass points north."
+  },
+  {
+    "id": "under-en-4-8-slow",
+    "lang": "en",
+    "text": "com. pass",
+    "syllables": [
+      "com",
+      "pass"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-4-8-word",
+    "lang": "en",
+    "text": "compass"
+  },
+  {
+    "id": "under-en-5-1",
+    "lang": "en",
+    "text": "The dinosaur bones were enormous."
+  },
+  {
+    "id": "under-en-5-1-slow",
+    "lang": "en",
+    "text": "di. no. sa. ur",
+    "syllables": [
+      "di",
+      "no",
+      "sa",
+      "ur"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-5-1-word",
+    "lang": "en",
+    "text": "dinosaur"
+  },
+  {
+    "id": "under-en-5-2",
+    "lang": "en",
+    "text": "We built a telescope together."
+  },
+  {
+    "id": "under-en-5-2-slow",
+    "lang": "en",
+    "text": "te. les. co. pe",
+    "syllables": [
+      "te",
+      "les",
+      "co",
+      "pe"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-5-2-word",
+    "lang": "en",
+    "text": "telescope"
+  },
+  {
+    "id": "under-en-5-3",
+    "lang": "en",
+    "text": "The schedule changed this morning."
+  },
+  {
+    "id": "under-en-5-3-slow",
+    "lang": "en",
+    "text": "sche. du. le",
+    "syllables": [
+      "sche",
+      "du",
+      "le"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-5-3-word",
+    "lang": "en",
+    "text": "schedule"
+  },
+  {
+    "id": "under-en-5-4",
+    "lang": "en",
+    "text": "A caterpillar hid under leaves."
+  },
+  {
+    "id": "under-en-5-4-slow",
+    "lang": "en",
+    "text": "ca. ter. pil. lar",
+    "syllables": [
+      "ca",
+      "ter",
+      "pil",
+      "lar"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-5-4-word",
+    "lang": "en",
+    "text": "caterpillar"
+  },
+  {
+    "id": "under-en-5-5",
+    "lang": "en",
+    "text": "The mountain trail was steep."
+  },
+  {
+    "id": "under-en-5-5-slow",
+    "lang": "en",
+    "text": "mo. un. ta. in",
+    "syllables": [
+      "mo",
+      "un",
+      "ta",
+      "in"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-5-5-word",
+    "lang": "en",
+    "text": "mountain"
+  },
+  {
+    "id": "under-en-5-6",
+    "lang": "en",
+    "text": "My project needs more research."
+  },
+  {
+    "id": "under-en-5-6-slow",
+    "lang": "en",
+    "text": "pro. ject",
+    "syllables": [
+      "pro",
+      "ject"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-5-6-word",
+    "lang": "en",
+    "text": "project"
+  },
+  {
+    "id": "under-en-5-7",
+    "lang": "en",
+    "text": "The princess opened the window."
+  },
+  {
+    "id": "under-en-5-7-slow",
+    "lang": "en",
+    "text": "prin. cess",
+    "syllables": [
+      "prin",
+      "cess"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-5-7-word",
+    "lang": "en",
+    "text": "princess"
+  },
+  {
+    "id": "under-en-5-8",
+    "lang": "en",
+    "text": "That experiment surprised everyone."
+  },
+  {
+    "id": "under-en-5-8-slow",
+    "lang": "en",
+    "text": "ex. pe. ri. ment",
+    "syllables": [
+      "ex",
+      "pe",
+      "ri",
+      "ment"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-5-8-word",
+    "lang": "en",
+    "text": "experiment"
+  },
+  {
+    "id": "under-en-6-1",
+    "lang": "en",
+    "text": "The adventure began at sunrise."
+  },
+  {
+    "id": "under-en-6-1-slow",
+    "lang": "en",
+    "text": "ad. ven. tu. re",
+    "syllables": [
+      "ad",
+      "ven",
+      "tu",
+      "re"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-6-1-word",
+    "lang": "en",
+    "text": "adventure"
+  },
+  {
+    "id": "under-en-6-2",
+    "lang": "en",
+    "text": "We measured the temperature carefully."
+  },
+  {
+    "id": "under-en-6-2-slow",
+    "lang": "en",
+    "text": "tem. pe. ra. tu. re",
+    "syllables": [
+      "tem",
+      "pe",
+      "ra",
+      "tu",
+      "re"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-6-2-word",
+    "lang": "en",
+    "text": "temperature"
+  },
+  {
+    "id": "under-en-6-3",
+    "lang": "en",
+    "text": "Good communication helps a team."
+  },
+  {
+    "id": "under-en-6-3-slow",
+    "lang": "en",
+    "text": "com. mu. ni. ca. ti. on",
+    "syllables": [
+      "com",
+      "mu",
+      "ni",
+      "ca",
+      "ti",
+      "on"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-6-3-word",
+    "lang": "en",
+    "text": "communication"
+  },
+  {
+    "id": "under-en-6-4",
+    "lang": "en",
+    "text": "The astronaut floated gently."
+  },
+  {
+    "id": "under-en-6-4-slow",
+    "lang": "en",
+    "text": "as. tro. na. ut",
+    "syllables": [
+      "as",
+      "tro",
+      "na",
+      "ut"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-6-4-word",
+    "lang": "en",
+    "text": "astronaut"
+  },
+  {
+    "id": "under-en-6-5",
+    "lang": "en",
+    "text": "Our neighborhood planted new trees."
+  },
+  {
+    "id": "under-en-6-5-slow",
+    "lang": "en",
+    "text": "ne. ig. hbor. ho. od",
+    "syllables": [
+      "ne",
+      "ig",
+      "hbor",
+      "ho",
+      "od"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-6-5-word",
+    "lang": "en",
+    "text": "neighborhood"
+  },
+  {
+    "id": "under-en-6-6",
+    "lang": "en",
+    "text": "She took responsibility for the plan."
+  },
+  {
+    "id": "under-en-6-6-slow",
+    "lang": "en",
+    "text": "res. pon. si. bi. lity",
+    "syllables": [
+      "res",
+      "pon",
+      "si",
+      "bi",
+      "lity"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-6-6-word",
+    "lang": "en",
+    "text": "responsibility"
+  },
+  {
+    "id": "under-en-6-7",
+    "lang": "en",
+    "text": "The magician performed beautifully."
+  },
+  {
+    "id": "under-en-6-7-slow",
+    "lang": "en",
+    "text": "ma. gi. ci. an",
+    "syllables": [
+      "ma",
+      "gi",
+      "ci",
+      "an"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-6-7-word",
+    "lang": "en",
+    "text": "magician"
+  },
+  {
+    "id": "under-en-6-8",
+    "lang": "en",
+    "text": "The environment needs our care."
+  },
+  {
+    "id": "under-en-6-8-slow",
+    "lang": "en",
+    "text": "en. vi. ron. ment",
+    "syllables": [
+      "en",
+      "vi",
+      "ron",
+      "ment"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-en-6-8-word",
+    "lang": "en",
+    "text": "environment"
+  },
+  {
+    "id": "under-fil-1-1",
+    "lang": "fil",
+    "text": "Ang aso ay mabait."
+  },
+  {
+    "id": "under-fil-1-1-slow",
+    "lang": "fil",
+    "text": "a. so",
+    "syllables": [
+      "a",
+      "so"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-1-1-word",
+    "lang": "fil",
+    "text": "aso"
+  },
+  {
+    "id": "under-fil-1-2",
+    "lang": "fil",
+    "text": "May bola ako."
+  },
+  {
+    "id": "under-fil-1-2-slow",
+    "lang": "fil",
+    "text": "bo. la",
+    "syllables": [
+      "bo",
+      "la"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-1-2-word",
+    "lang": "fil",
+    "text": "bola"
+  },
+  {
+    "id": "under-fil-1-3",
+    "lang": "fil",
+    "text": "Bago ang bag ko."
+  },
+  {
+    "id": "under-fil-1-3-slow",
+    "lang": "fil",
+    "text": "bag",
+    "syllables": [
+      "bag"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-1-3-word",
+    "lang": "fil",
+    "text": "bag"
+  },
+  {
+    "id": "under-fil-1-4",
+    "lang": "fil",
+    "text": "Pula ang lobo."
+  },
+  {
+    "id": "under-fil-1-4-slow",
+    "lang": "fil",
+    "text": "lo. bo",
+    "syllables": [
+      "lo",
+      "bo"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-1-4-word",
+    "lang": "fil",
+    "text": "lobo"
+  },
+  {
+    "id": "under-fil-1-5",
+    "lang": "fil",
+    "text": "May isda sa ilog."
+  },
+  {
+    "id": "under-fil-1-5-slow",
+    "lang": "fil",
+    "text": "is. da",
+    "syllables": [
+      "is",
+      "da"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-1-5-word",
+    "lang": "fil",
+    "text": "isda"
+  },
+  {
+    "id": "under-fil-1-6",
+    "lang": "fil",
+    "text": "Luma ang mapa."
+  },
+  {
+    "id": "under-fil-1-6-slow",
+    "lang": "fil",
+    "text": "ma. pa",
+    "syllables": [
+      "ma",
+      "pa"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-1-6-word",
+    "lang": "fil",
+    "text": "mapa"
+  },
+  {
+    "id": "under-fil-1-7",
+    "lang": "fil",
+    "text": "Natulog ang pusa."
+  },
+  {
+    "id": "under-fil-1-7-slow",
+    "lang": "fil",
+    "text": "pu. sa",
+    "syllables": [
+      "pu",
+      "sa"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-1-7-word",
+    "lang": "fil",
+    "text": "pusa"
+  },
+  {
+    "id": "under-fil-1-8",
+    "lang": "fil",
+    "text": "Puno ang baso."
+  },
+  {
+    "id": "under-fil-1-8-slow",
+    "lang": "fil",
+    "text": "ba. so",
+    "syllables": [
+      "ba",
+      "so"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-1-8-word",
+    "lang": "fil",
+    "text": "baso"
+  },
+  {
+    "id": "under-fil-2-1",
+    "lang": "fil",
+    "text": "Mataas ang puno."
+  },
+  {
+    "id": "under-fil-2-1-slow",
+    "lang": "fil",
+    "text": "pu. no",
+    "syllables": [
+      "pu",
+      "no"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-2-1-word",
+    "lang": "fil",
+    "text": "puno"
+  },
+  {
+    "id": "under-fil-2-2",
+    "lang": "fil",
+    "text": "Mabilis ang bisikleta ko."
+  },
+  {
+    "id": "under-fil-2-2-slow",
+    "lang": "fil",
+    "text": "bi. sik. le. ta",
+    "syllables": [
+      "bi",
+      "sik",
+      "le",
+      "ta"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-2-2-word",
+    "lang": "fil",
+    "text": "bisikleta"
+  },
+  {
+    "id": "under-fil-2-3",
+    "lang": "fil",
+    "text": "Maganda ang awit na ito."
+  },
+  {
+    "id": "under-fil-2-3-slow",
+    "lang": "fil",
+    "text": "a. wit",
+    "syllables": [
+      "a",
+      "wit"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-2-3-word",
+    "lang": "fil",
+    "text": "awit"
+  },
+  {
+    "id": "under-fil-2-4",
+    "lang": "fil",
+    "text": "Lumipad ang ibon."
+  },
+  {
+    "id": "under-fil-2-4-slow",
+    "lang": "fil",
+    "text": "i. bon",
+    "syllables": [
+      "i",
+      "bon"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-2-4-word",
+    "lang": "fil",
+    "text": "ibon"
+  },
+  {
+    "id": "under-fil-2-5",
+    "lang": "fil",
+    "text": "Masaya ang laro namin."
+  },
+  {
+    "id": "under-fil-2-5-slow",
+    "lang": "fil",
+    "text": "la. ro",
+    "syllables": [
+      "la",
+      "ro"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-2-5-word",
+    "lang": "fil",
+    "text": "laro"
+  },
+  {
+    "id": "under-fil-2-6",
+    "lang": "fil",
+    "text": "Nanalo ang koponan namin."
+  },
+  {
+    "id": "under-fil-2-6-slow",
+    "lang": "fil",
+    "text": "ko. po. nan",
+    "syllables": [
+      "ko",
+      "po",
+      "nan"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-2-6-word",
+    "lang": "fil",
+    "text": "koponan"
+  },
+  {
+    "id": "under-fil-2-7",
+    "lang": "fil",
+    "text": "Mainit ang sopas."
+  },
+  {
+    "id": "under-fil-2-7-slow",
+    "lang": "fil",
+    "text": "so. pas",
+    "syllables": [
+      "so",
+      "pas"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-2-7-word",
+    "lang": "fil",
+    "text": "sopas"
+  },
+  {
+    "id": "under-fil-2-8",
+    "lang": "fil",
+    "text": "Nagtanim kami ng gulay."
+  },
+  {
+    "id": "under-fil-2-8-slow",
+    "lang": "fil",
+    "text": "gu. lay",
+    "syllables": [
+      "gu",
+      "lay"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-2-8-word",
+    "lang": "fil",
+    "text": "gulay"
+  },
+  {
+    "id": "under-fil-3-1",
+    "lang": "fil",
+    "text": "Kumain ng damo ang kambing."
+  },
+  {
+    "id": "under-fil-3-1-slow",
+    "lang": "fil",
+    "text": "kam. bing",
+    "syllables": [
+      "kam",
+      "bing"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-3-1-word",
+    "lang": "fil",
+    "text": "kambing"
+  },
+  {
+    "id": "under-fil-3-2",
+    "lang": "fil",
+    "text": "May bulaklak sa hardin."
+  },
+  {
+    "id": "under-fil-3-2-slow",
+    "lang": "fil",
+    "text": "bu. lak. lak",
+    "syllables": [
+      "bu",
+      "lak",
+      "lak"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-3-2-word",
+    "lang": "fil",
+    "text": "bulaklak"
+  },
+  {
+    "id": "under-fil-3-3",
+    "lang": "fil",
+    "text": "Nawala ang lapis ko."
+  },
+  {
+    "id": "under-fil-3-3-slow",
+    "lang": "fil",
+    "text": "la. pis",
+    "syllables": [
+      "la",
+      "pis"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-3-3-word",
+    "lang": "fil",
+    "text": "lapis"
+  },
+  {
+    "id": "under-fil-3-4",
+    "lang": "fil",
+    "text": "Inaantok ang tuta."
+  },
+  {
+    "id": "under-fil-3-4-slow",
+    "lang": "fil",
+    "text": "tu. ta",
+    "syllables": [
+      "tu",
+      "ta"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-3-4-word",
+    "lang": "fil",
+    "text": "tuta"
+  },
+  {
+    "id": "under-fil-3-5",
+    "lang": "fil",
+    "text": "Pumunta kami sa palengke."
+  },
+  {
+    "id": "under-fil-3-5-slow",
+    "lang": "fil",
+    "text": "pa. leng. ke",
+    "syllables": [
+      "pa",
+      "leng",
+      "ke"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-3-5-word",
+    "lang": "fil",
+    "text": "palengke"
+  },
+  {
+    "id": "under-fil-3-6",
+    "lang": "fil",
+    "text": "Mahusay siya sa gitara."
+  },
+  {
+    "id": "under-fil-3-6-slow",
+    "lang": "fil",
+    "text": "gi. ta. ra",
+    "syllables": [
+      "gi",
+      "ta",
+      "ra"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-3-6-word",
+    "lang": "fil",
+    "text": "gitara"
+  },
+  {
+    "id": "under-fil-3-7",
+    "lang": "fil",
+    "text": "Dilaw ang payong niya."
+  },
+  {
+    "id": "under-fil-3-7-slow",
+    "lang": "fil",
+    "text": "pa. yong",
+    "syllables": [
+      "pa",
+      "yong"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-3-7-word",
+    "lang": "fil",
+    "text": "payong"
+  },
+  {
+    "id": "under-fil-3-8",
+    "lang": "fil",
+    "text": "Mabait ang doktor."
+  },
+  {
+    "id": "under-fil-3-8-slow",
+    "lang": "fil",
+    "text": "dok. tor",
+    "syllables": [
+      "dok",
+      "tor"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-3-8-word",
+    "lang": "fil",
+    "text": "doktor"
+  },
+  {
+    "id": "under-fil-4-1",
+    "lang": "fil",
+    "text": "Dumapo ang paruparo sa dahon."
+  },
+  {
+    "id": "under-fil-4-1-slow",
+    "lang": "fil",
+    "text": "pa. ru. pa. ro",
+    "syllables": [
+      "pa",
+      "ru",
+      "pa",
+      "ro"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-4-1-word",
+    "lang": "fil",
+    "text": "paruparo"
+  },
+  {
+    "id": "under-fil-4-2",
+    "lang": "fil",
+    "text": "Gumawa kami ng bulkan sa klase."
+  },
+  {
+    "id": "under-fil-4-2-slow",
+    "lang": "fil",
+    "text": "bul. kan",
+    "syllables": [
+      "bul",
+      "kan"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-4-2-word",
+    "lang": "fil",
+    "text": "bulkan"
+  },
+  {
+    "id": "under-fil-4-3",
+    "lang": "fil",
+    "text": "Tahimik sa loob ng aklatan."
+  },
+  {
+    "id": "under-fil-4-3-slow",
+    "lang": "fil",
+    "text": "ak. la. tan",
+    "syllables": [
+      "ak",
+      "la",
+      "tan"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-4-3-word",
+    "lang": "fil",
+    "text": "aklatan"
+  },
+  {
+    "id": "under-fil-4-4",
+    "lang": "fil",
+    "text": "Malambot ang aking kumot."
+  },
+  {
+    "id": "under-fil-4-4-slow",
+    "lang": "fil",
+    "text": "ku. mot",
+    "syllables": [
+      "ku",
+      "mot"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-4-4-word",
+    "lang": "fil",
+    "text": "kumot"
+  },
+  {
+    "id": "under-fil-4-5",
+    "lang": "fil",
+    "text": "Nakita namin ang bahaghari kanina."
+  },
+  {
+    "id": "under-fil-4-5-slow",
+    "lang": "fil",
+    "text": "ba. hag. ha. ri",
+    "syllables": [
+      "ba",
+      "hag",
+      "ha",
+      "ri"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-4-5-word",
+    "lang": "fil",
+    "text": "bahaghari"
+  },
+  {
+    "id": "under-fil-4-6",
+    "lang": "fil",
+    "text": "Nag-ensayo ako sa palaruan kahapon."
+  },
+  {
+    "id": "under-fil-4-6-slow",
+    "lang": "fil",
+    "text": "pa. la. ru. an",
+    "syllables": [
+      "pa",
+      "la",
+      "ru",
+      "an"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-4-6-word",
+    "lang": "fil",
+    "text": "palaruan"
+  },
+  {
+    "id": "under-fil-4-7",
+    "lang": "fil",
+    "text": "Nagbuga ng tubig ang elepante."
+  },
+  {
+    "id": "under-fil-4-7-slow",
+    "lang": "fil",
+    "text": "e. le. pan. te",
+    "syllables": [
+      "e",
+      "le",
+      "pan",
+      "te"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-4-7-word",
+    "lang": "fil",
+    "text": "elepante"
+  },
+  {
+    "id": "under-fil-4-8",
+    "lang": "fil",
+    "text": "Tinuturo ng kompas ang hilaga."
+  },
+  {
+    "id": "under-fil-4-8-slow",
+    "lang": "fil",
+    "text": "kom. pas",
+    "syllables": [
+      "kom",
+      "pas"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-4-8-word",
+    "lang": "fil",
+    "text": "kompas"
+  },
+  {
+    "id": "under-fil-5-1",
+    "lang": "fil",
+    "text": "Napakalaki ng kalansay sa museo."
+  },
+  {
+    "id": "under-fil-5-1-slow",
+    "lang": "fil",
+    "text": "ka. lan. say",
+    "syllables": [
+      "ka",
+      "lan",
+      "say"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-5-1-word",
+    "lang": "fil",
+    "text": "kalansay"
+  },
+  {
+    "id": "under-fil-5-2",
+    "lang": "fil",
+    "text": "Tumingin kami sa teleskopyo kagabi."
+  },
+  {
+    "id": "under-fil-5-2-slow",
+    "lang": "fil",
+    "text": "te. les. kop. yo",
+    "syllables": [
+      "te",
+      "les",
+      "kop",
+      "yo"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-5-2-word",
+    "lang": "fil",
+    "text": "teleskopyo"
+  },
+  {
+    "id": "under-fil-5-3",
+    "lang": "fil",
+    "text": "Nagbago ang iskedyul ngayong umaga."
+  },
+  {
+    "id": "under-fil-5-3-slow",
+    "lang": "fil",
+    "text": "is. ked. yul",
+    "syllables": [
+      "is",
+      "ked",
+      "yul"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-5-3-word",
+    "lang": "fil",
+    "text": "iskedyul"
+  },
+  {
+    "id": "under-fil-5-4",
+    "lang": "fil",
+    "text": "Nagtago ang uod sa ilalim ng dahon."
+  },
+  {
+    "id": "under-fil-5-4-slow",
+    "lang": "fil",
+    "text": "u. od",
+    "syllables": [
+      "u",
+      "od"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-5-4-word",
+    "lang": "fil",
+    "text": "uod"
+  },
+  {
+    "id": "under-fil-5-5",
+    "lang": "fil",
+    "text": "Matarik ang daan sa kabundukan."
+  },
+  {
+    "id": "under-fil-5-5-slow",
+    "lang": "fil",
+    "text": "ka. bun. du. kan",
+    "syllables": [
+      "ka",
+      "bun",
+      "du",
+      "kan"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-5-5-word",
+    "lang": "fil",
+    "text": "kabundukan"
+  },
+  {
+    "id": "under-fil-5-6",
+    "lang": "fil",
+    "text": "Kailangan ng pananaliksik ang proyekto."
+  },
+  {
+    "id": "under-fil-5-6-slow",
+    "lang": "fil",
+    "text": "pa. na. na. lik. sik",
+    "syllables": [
+      "pa",
+      "na",
+      "na",
+      "lik",
+      "sik"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-5-6-word",
+    "lang": "fil",
+    "text": "pananaliksik"
+  },
+  {
+    "id": "under-fil-5-7",
+    "lang": "fil",
+    "text": "Binuksan ng prinsesa ang bintana."
+  },
+  {
+    "id": "under-fil-5-7-slow",
+    "lang": "fil",
+    "text": "prin. se. sa",
+    "syllables": [
+      "prin",
+      "se",
+      "sa"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-5-7-word",
+    "lang": "fil",
+    "text": "prinsesa"
+  },
+  {
+    "id": "under-fil-5-8",
+    "lang": "fil",
+    "text": "Nagulat kami sa eksperimento niya."
+  },
+  {
+    "id": "under-fil-5-8-slow",
+    "lang": "fil",
+    "text": "ek. spe. ri. men. to",
+    "syllables": [
+      "ek",
+      "spe",
+      "ri",
+      "men",
+      "to"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-5-8-word",
+    "lang": "fil",
+    "text": "eksperimento"
+  },
+  {
+    "id": "under-fil-6-1",
+    "lang": "fil",
+    "text": "Nagsimula ang pakikipagsapalaran sa umaga."
+  },
+  {
+    "id": "under-fil-6-1-slow",
+    "lang": "fil",
+    "text": "pa. ki. ki. pag. sa. pa. la. ran",
+    "syllables": [
+      "pa",
+      "ki",
+      "ki",
+      "pag",
+      "sa",
+      "pa",
+      "la",
+      "ran"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-6-1-word",
+    "lang": "fil",
+    "text": "pakikipagsapalaran"
+  },
+  {
+    "id": "under-fil-6-2",
+    "lang": "fil",
+    "text": "Maingat naming sinukat ang temperatura."
+  },
+  {
+    "id": "under-fil-6-2-slow",
+    "lang": "fil",
+    "text": "tem. pe. ra. tu. ra",
+    "syllables": [
+      "tem",
+      "pe",
+      "ra",
+      "tu",
+      "ra"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-6-2-word",
+    "lang": "fil",
+    "text": "temperatura"
+  },
+  {
+    "id": "under-fil-6-3",
+    "lang": "fil",
+    "text": "Mahalaga sa tropa ang komunikasyon."
+  },
+  {
+    "id": "under-fil-6-3-slow",
+    "lang": "fil",
+    "text": "ko. mu. ni. kas. yon",
+    "syllables": [
+      "ko",
+      "mu",
+      "ni",
+      "kas",
+      "yon"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-6-3-word",
+    "lang": "fil",
+    "text": "komunikasyon"
+  },
+  {
+    "id": "under-fil-6-4",
+    "lang": "fil",
+    "text": "Marahang lumutang ang astronota."
+  },
+  {
+    "id": "under-fil-6-4-slow",
+    "lang": "fil",
+    "text": "as. tro. no. ta",
+    "syllables": [
+      "as",
+      "tro",
+      "no",
+      "ta"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-6-4-word",
+    "lang": "fil",
+    "text": "astronota"
+  },
+  {
+    "id": "under-fil-6-5",
+    "lang": "fil",
+    "text": "Nagtanim ng puno ang aming pamayanan."
+  },
+  {
+    "id": "under-fil-6-5-slow",
+    "lang": "fil",
+    "text": "pa. ma. ya. nan",
+    "syllables": [
+      "pa",
+      "ma",
+      "ya",
+      "nan"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-6-5-word",
+    "lang": "fil",
+    "text": "pamayanan"
+  },
+  {
+    "id": "under-fil-6-6",
+    "lang": "fil",
+    "text": "Tinanggap niya ang pananagutan sa plano."
+  },
+  {
+    "id": "under-fil-6-6-slow",
+    "lang": "fil",
+    "text": "pa. na. na. gu. tan",
+    "syllables": [
+      "pa",
+      "na",
+      "na",
+      "gu",
+      "tan"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-6-6-word",
+    "lang": "fil",
+    "text": "pananagutan"
+  },
+  {
+    "id": "under-fil-6-7",
+    "lang": "fil",
+    "text": "Napakahusay ng palabas ng salamangkero."
+  },
+  {
+    "id": "under-fil-6-7-slow",
+    "lang": "fil",
+    "text": "sa. la. mang. ke. ro",
+    "syllables": [
+      "sa",
+      "la",
+      "mang",
+      "ke",
+      "ro"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-6-7-word",
+    "lang": "fil",
+    "text": "salamangkero"
+  },
+  {
+    "id": "under-fil-6-8",
+    "lang": "fil",
+    "text": "Kailangan ng kalikasan ang ating alaga."
+  },
+  {
+    "id": "under-fil-6-8-slow",
+    "lang": "fil",
+    "text": "ka. li. ka. san",
+    "syllables": [
+      "ka",
+      "li",
+      "ka",
+      "san"
+    ],
+    "slow": true
+  },
+  {
+    "id": "under-fil-6-8-word",
+    "lang": "fil",
+    "text": "kalikasan"
+  },
+  {
+    "id": "rhyme-en-1",
+    "lang": "en",
+    "text": "What rhymes with cat? cat"
+  },
+  {
+    "id": "rhyme-en-1-answer",
+    "lang": "en",
+    "text": "hat"
+  },
+  {
+    "id": "hint-rhyme-en-1",
+    "lang": "en",
+    "text": "Listen to how each word ends."
+  },
+  {
+    "id": "hint-rhyme-en-2",
+    "lang": "en",
+    "text": "Say both words slowly. Do the endings match?"
+  },
+  {
+    "id": "rhyme-en-2",
+    "lang": "en",
+    "text": "What rhymes with dog? dog"
+  },
+  {
+    "id": "rhyme-en-2-answer",
+    "lang": "en",
+    "text": "log"
+  },
+  {
+    "id": "rhyme-en-3",
+    "lang": "en",
+    "text": "What rhymes with bee? bee"
+  },
+  {
+    "id": "rhyme-en-4",
+    "lang": "en",
+    "text": "What rhymes with car? car"
+  },
+  {
+    "id": "rhyme-en-4-answer",
+    "lang": "en",
+    "text": "star"
+  },
+  {
+    "id": "rhyme-en-5",
+    "lang": "en",
+    "text": "What rhymes with box? box"
+  },
+  {
+    "id": "rhyme-en-5-answer",
+    "lang": "en",
+    "text": "fox"
+  },
+  {
+    "id": "rhyme-en-6",
+    "lang": "en",
+    "text": "What rhymes with sock? sock"
+  },
+  {
+    "id": "rhyme-en-6-answer",
+    "lang": "en",
+    "text": "clock"
+  },
+  {
+    "id": "blend-en-1",
+    "lang": "en",
+    "text": "Slide the sounds together. c. a. t"
+  },
+  {
+    "id": "hint-blend-en-1",
+    "lang": "en",
+    "text": "Say each sound, then say them closer together."
+  },
+  {
+    "id": "hint-blend-en-2",
+    "lang": "en",
+    "text": "Which picture starts like the first sound?"
+  },
+  {
+    "id": "blend-en-2",
+    "lang": "en",
+    "text": "Slide the sounds together. b. u. s"
+  },
+  {
+    "id": "blend-en-3",
+    "lang": "en",
+    "text": "Slide the sounds together. s. u. n"
+  },
+  {
+    "id": "blend-en-4",
+    "lang": "en",
+    "text": "Slide the sounds together. p. i. g"
+  },
+  {
+    "id": "blend-en-5",
+    "lang": "en",
+    "text": "Slide the sounds together. b. e. d"
+  },
+  {
+    "id": "blend-en-5-answer",
+    "lang": "en",
+    "text": "bed"
+  },
+  {
+    "id": "blend-en-6",
+    "lang": "en",
+    "text": "Slide the sounds together. d. o. g"
+  },
+  {
+    "id": "blend-en-6-answer",
+    "lang": "en",
+    "text": "dog"
+  },
+  {
+    "id": "chop-en-1",
+    "lang": "en",
+    "text": "One coin for each sound in cat. cat"
+  },
+  {
+    "id": "chop-en-1-rest",
+    "lang": "en",
+    "text": "at"
+  },
+  {
+    "id": "hint-chop-en-1",
+    "lang": "en",
+    "text": "Say the word very slowly."
+  },
+  {
+    "id": "hint-chop-en-2",
+    "lang": "en",
+    "text": "Tap once each time your mouth makes a new sound."
+  },
+  {
+    "id": "chop-en-2",
+    "lang": "en",
+    "text": "One coin for each sound in bus. bus"
+  },
+  {
+    "id": "chop-en-2-rest",
+    "lang": "en",
+    "text": "us"
+  },
+  {
+    "id": "chop-en-3",
+    "lang": "en",
+    "text": "One coin for each sound in pig. pig"
+  },
+  {
+    "id": "chop-en-3-rest",
+    "lang": "en",
+    "text": "ig"
+  },
+  {
+    "id": "chop-en-4",
+    "lang": "en",
+    "text": "One coin for each sound in fox. fox"
+  },
+  {
+    "id": "chop-en-4-rest",
+    "lang": "en",
+    "text": "ox"
+  },
+  {
+    "id": "chop-en-5",
+    "lang": "en",
+    "text": "One coin for each sound in star. star"
+  },
+  {
+    "id": "chop-en-5-rest",
+    "lang": "en",
+    "text": "tar"
+  },
+  {
+    "id": "chop-en-6",
+    "lang": "en",
+    "text": "One coin for each sound in train. train"
+  },
+  {
+    "id": "chop-en-6-rest",
+    "lang": "en",
+    "text": "rain"
+  },
+  {
+    "id": "flash-en-1",
+    "lang": "en",
+    "text": "Find the word you saw."
+  },
+  {
+    "id": "flash-en-1-answer",
+    "lang": "en",
+    "text": "was"
+  },
+  {
+    "id": "hint-flash-en-1",
+    "lang": "en",
+    "text": "Picture the first letter you saw."
+  },
+  {
+    "id": "hint-flash-en-2",
+    "lang": "en",
+    "text": "Look at the middle of each word."
+  },
+  {
+    "id": "flash-en-3-answer",
+    "lang": "en",
+    "text": "form"
+  },
+  {
+    "id": "flash-en-4-answer",
+    "lang": "en",
+    "text": "on"
+  },
+  {
+    "id": "flash-en-6-answer",
+    "lang": "en",
+    "text": "left"
+  },
+  {
+    "id": "looks-en-1",
+    "lang": "en",
+    "text": "Which one looks right? said"
+  },
+  {
+    "id": "looks-en-1-answer",
+    "lang": "en",
+    "text": "said"
+  },
+  {
+    "id": "hint-looks-en-1",
+    "lang": "en",
+    "text": "Which one have you seen in a book?"
+  },
+  {
+    "id": "hint-looks-en-2",
+    "lang": "en",
+    "text": "Check each letter from left to right."
+  },
+  {
+    "id": "looks-en-2",
+    "lang": "en",
+    "text": "Which one looks right? friend"
+  },
+  {
+    "id": "looks-en-2-answer",
+    "lang": "en",
+    "text": "friend"
+  },
+  {
+    "id": "looks-en-3",
+    "lang": "en",
+    "text": "Which one looks right? what"
+  },
+  {
+    "id": "looks-en-3-answer",
+    "lang": "en",
+    "text": "what"
+  },
+  {
+    "id": "looks-en-4",
+    "lang": "en",
+    "text": "Which one looks right? come"
+  },
+  {
+    "id": "looks-en-4-answer",
+    "lang": "en",
+    "text": "come"
+  },
+  {
+    "id": "looks-en-5",
+    "lang": "en",
+    "text": "Which one looks right? once"
+  },
+  {
+    "id": "looks-en-5-answer",
+    "lang": "en",
+    "text": "once"
+  },
+  {
+    "id": "looks-en-6",
+    "lang": "en",
+    "text": "Which one looks right? laugh"
+  },
+  {
+    "id": "looks-en-6-answer",
+    "lang": "en",
+    "text": "laugh"
+  },
+  {
+    "id": "pattern-en-1",
+    "lang": "en",
+    "text": "Find \"at\" in each word. at"
+  },
+  {
+    "id": "hint-pattern-en-1",
+    "lang": "en",
+    "text": "Say the pattern, then look for the same letters."
+  },
+  {
+    "id": "hint-pattern-en-2",
+    "lang": "en",
+    "text": "Check the end of the word too."
+  },
+  {
+    "id": "pattern-en-2",
+    "lang": "en",
+    "text": "Find \"ee\" in each word. ee"
+  },
+  {
+    "id": "pattern-en-2-answer",
+    "lang": "en",
+    "text": "ee"
+  },
+  {
+    "id": "pattern-en-3",
+    "lang": "en",
+    "text": "Find \"sh\" in each word. sh"
+  },
+  {
+    "id": "pattern-en-3-answer",
+    "lang": "en",
+    "text": "sh"
+  },
+  {
+    "id": "pattern-en-4",
+    "lang": "en",
+    "text": "Find \"ing\" in each word. ing"
+  },
+  {
+    "id": "pattern-en-4-answer",
+    "lang": "en",
+    "text": "ing"
+  },
+  {
+    "id": "pattern-en-5",
+    "lang": "en",
+    "text": "Find \"ou\" in each word. ou"
+  },
+  {
+    "id": "pattern-en-5-answer",
+    "lang": "en",
+    "text": "ou"
+  },
+  {
+    "id": "pattern-en-6",
+    "lang": "en",
+    "text": "Find \"ch\" in each word. ch"
+  },
+  {
+    "id": "pattern-en-6-answer",
+    "lang": "en",
+    "text": "ch"
+  },
+  {
+    "id": "namerow-en-1",
+    "lang": "en",
+    "text": "Warm-up: name each one. red, blue, green, yellow, purple"
+  },
+  {
+    "id": "namerow-en-1-row",
+    "lang": "en",
+    "text": "red, blue, green, yellow, purple"
+  },
+  {
+    "id": "hint-namerow-en-1",
+    "lang": "en",
+    "text": "Take your time and keep going."
+  },
+  {
+    "id": "namerow-en-2",
+    "lang": "en",
+    "text": "Warm-up: name each one. cat, sun, bus, fish, key"
+  },
+  {
+    "id": "namerow-en-2-row",
+    "lang": "en",
+    "text": "cat, sun, bus, fish, key"
+  },
+  {
+    "id": "namerow-en-3",
+    "lang": "en",
+    "text": "Warm-up: name each one. a, s, d, m, t"
+  },
+  {
+    "id": "namerow-en-3-row",
+    "lang": "en",
+    "text": "a, s, d, m, t"
+  },
+  {
+    "id": "namerow-en-4",
+    "lang": "en",
+    "text": "Warm-up: name each one. o, p, b, k, n"
+  },
+  {
+    "id": "namerow-en-4-row",
+    "lang": "en",
+    "text": "o, p, b, k, n"
+  },
+  {
+    "id": "namerow-en-5",
+    "lang": "en",
+    "text": "Warm-up: name each one. e, r, u, l, g"
+  },
+  {
+    "id": "namerow-en-5-row",
+    "lang": "en",
+    "text": "e, r, u, l, g"
+  },
+  {
+    "id": "namerow-en-6",
+    "lang": "en",
+    "text": "Warm-up: name each one. i, h, f, w, y"
+  },
+  {
+    "id": "namerow-en-6-row",
+    "lang": "en",
+    "text": "i, h, f, w, y"
+  },
+  {
+    "id": "switchrow-en-1",
+    "lang": "en",
+    "text": "Warm-up: name each one. a, red, s, blue, d"
+  },
+  {
+    "id": "switchrow-en-1-row",
+    "lang": "en",
+    "text": "a, red, s, blue, d"
+  },
+  {
+    "id": "switchrow-en-2",
+    "lang": "en",
+    "text": "Warm-up: name each one. o, red, p, blue, b"
+  },
+  {
+    "id": "switchrow-en-2-row",
+    "lang": "en",
+    "text": "o, red, p, blue, b"
+  },
+  {
+    "id": "switchrow-en-3",
+    "lang": "en",
+    "text": "Warm-up: name each one. e, red, r, blue, u"
+  },
+  {
+    "id": "switchrow-en-3-row",
+    "lang": "en",
+    "text": "e, red, r, blue, u"
+  },
+  {
+    "id": "switchrow-en-4",
+    "lang": "en",
+    "text": "Warm-up: name each one. i, red, h, blue, f"
+  },
+  {
+    "id": "switchrow-en-4-row",
+    "lang": "en",
+    "text": "i, red, h, blue, f"
+  },
+  {
+    "id": "switchrow-en-5",
+    "lang": "en",
+    "text": "Warm-up: name each one. m, red, t, blue, a"
+  },
+  {
+    "id": "switchrow-en-5-row",
+    "lang": "en",
+    "text": "m, red, t, blue, a"
+  },
+  {
+    "id": "switchrow-en-6",
+    "lang": "en",
+    "text": "Warm-up: name each one. k, red, n, blue, o"
+  },
+  {
+    "id": "switchrow-en-6-row",
+    "lang": "en",
+    "text": "k, red, n, blue, o"
+  },
+  {
+    "id": "trail-en-1",
+    "lang": "en",
+    "text": "Warm-up: follow the trail. ba ti mo"
+  },
+  {
+    "id": "hint-trail-en-1",
+    "lang": "en",
+    "text": "Say the lit syllable, then find its twin."
+  },
+  {
+    "id": "hint-trail-en-2",
+    "lang": "en",
+    "text": "Look at the first letter."
+  },
+  {
+    "id": "trail-en-2",
+    "lang": "en",
+    "text": "Warm-up: follow the trail. su pa ne"
+  },
+  {
+    "id": "trail-en-3",
+    "lang": "en",
+    "text": "Warm-up: follow the trail. lo ki da"
+  },
+  {
+    "id": "trail-en-4",
+    "lang": "en",
+    "text": "Warm-up: follow the trail. fe mu ta"
+  },
+  {
+    "id": "trail-en-5",
+    "lang": "en",
+    "text": "Warm-up: follow the trail. ri so be"
+  },
+  {
+    "id": "trail-en-6",
+    "lang": "en",
+    "text": "Warm-up: follow the trail. na po li"
+  },
+  {
+    "id": "blendrace-en-1",
+    "lang": "en",
+    "text": "Blend, spot, then warm up. c. a. t"
+  },
+  {
+    "id": "hint-blendrace-en-1",
+    "lang": "en",
+    "text": "Say each sound, then say them together."
+  },
+  {
+    "id": "hint-blendrace-en-2",
+    "lang": "en",
+    "text": "One step at a time."
+  },
+  {
+    "id": "blendrace-en-2",
+    "lang": "en",
+    "text": "Blend, spot, then warm up. b. u. s"
+  },
+  {
+    "id": "blendrace-en-3",
+    "lang": "en",
+    "text": "Blend, spot, then warm up. s. u. n"
+  },
+  {
+    "id": "blendrace-en-4",
+    "lang": "en",
+    "text": "Blend, spot, then warm up. p. i. g"
+  },
+  {
+    "id": "blendrace-en-5",
+    "lang": "en",
+    "text": "Blend, spot, then warm up. b. e. d"
+  },
+  {
+    "id": "blendrace-en-6",
+    "lang": "en",
+    "text": "Blend, spot, then warm up. d. o. g"
+  },
+  {
+    "id": "chunk-en-1",
+    "lang": "en",
+    "text": "The cat sat on the bed."
+  },
+  {
+    "id": "chunk-en-1-part-1",
+    "lang": "en",
+    "text": "The cat"
+  },
+  {
+    "id": "chunk-en-1-part-2",
+    "lang": "en",
+    "text": "sat on"
+  },
+  {
+    "id": "chunk-en-1-part-3",
+    "lang": "en",
+    "text": "the bed."
+  },
+  {
+    "id": "hint-chunk-en-1",
+    "lang": "en",
+    "text": "Read one part at a time."
+  },
+  {
+    "id": "chunk-en-2",
+    "lang": "en",
+    "text": "A big dog can run."
+  },
+  {
+    "id": "chunk-en-2-part-1",
+    "lang": "en",
+    "text": "A big dog"
+  },
+  {
+    "id": "chunk-en-2-part-2",
+    "lang": "en",
+    "text": "can run."
+  },
+  {
+    "id": "chunk-en-3",
+    "lang": "en",
+    "text": "The sun is up high."
+  },
+  {
+    "id": "chunk-en-3-part-1",
+    "lang": "en",
+    "text": "The sun"
+  },
+  {
+    "id": "chunk-en-3-part-2",
+    "lang": "en",
+    "text": "is up"
+  },
+  {
+    "id": "chunk-en-3-part-3",
+    "lang": "en",
+    "text": "high."
+  },
+  {
+    "id": "chunk-en-4",
+    "lang": "en",
+    "text": "I see a red bus."
+  },
+  {
+    "id": "chunk-en-4-part-1",
+    "lang": "en",
+    "text": "I see"
+  },
+  {
+    "id": "chunk-en-4-part-2",
+    "lang": "en",
+    "text": "a red"
+  },
+  {
+    "id": "chunk-en-4-part-3",
+    "lang": "en",
+    "text": "bus."
+  },
+  {
+    "id": "chunk-en-5",
+    "lang": "en",
+    "text": "The pig has a hat."
+  },
+  {
+    "id": "chunk-en-5-part-1",
+    "lang": "en",
+    "text": "The pig"
+  },
+  {
+    "id": "chunk-en-5-part-2",
+    "lang": "en",
+    "text": "has a"
+  },
+  {
+    "id": "chunk-en-5-part-3",
+    "lang": "en",
+    "text": "hat."
+  },
+  {
+    "id": "chunk-en-6",
+    "lang": "en",
+    "text": "My fish can swim fast."
+  },
+  {
+    "id": "chunk-en-6-part-1",
+    "lang": "en",
+    "text": "My fish"
+  },
+  {
+    "id": "chunk-en-6-part-2",
+    "lang": "en",
+    "text": "can swim"
+  },
+  {
+    "id": "chunk-en-6-part-3",
+    "lang": "en",
+    "text": "fast."
+  },
+  {
+    "id": "rhyme-fil-1",
+    "lang": "fil",
+    "text": "Alin ang katugma ng bola? bola"
+  },
+  {
+    "id": "rhyme-fil-1-answer",
+    "lang": "fil",
+    "text": "pola"
+  },
+  {
+    "id": "hint-rhyme-fil-1",
+    "lang": "fil",
+    "text": "Pakinggan ang dulo ng bawat salita."
+  },
+  {
+    "id": "hint-rhyme-fil-2",
+    "lang": "fil",
+    "text": "Bigkasin nang dahan-dahan. Magkapareho ba ang dulo?"
+  },
+  {
+    "id": "rhyme-fil-2",
+    "lang": "fil",
+    "text": "Alin ang katugma ng bahay? bahay"
+  },
+  {
+    "id": "rhyme-fil-2-answer",
+    "lang": "fil",
+    "text": "saging"
+  },
+  {
+    "id": "rhyme-fil-3",
+    "lang": "fil",
+    "text": "Alin ang katugma ng mata? mata"
+  },
+  {
+    "id": "rhyme-fil-3-answer",
+    "lang": "fil",
+    "text": "bata"
+  },
+  {
+    "id": "rhyme-fil-4",
+    "lang": "fil",
+    "text": "Alin ang katugma ng buto? buto"
+  },
+  {
+    "id": "rhyme-fil-4-answer",
+    "lang": "fil",
+    "text": "puto"
+  },
+  {
+    "id": "blend-fil-1",
+    "lang": "fil",
+    "text": "Pagdikitin ang mga tunog. ba. ta"
+  },
+  {
+    "id": "hint-blend-fil-1",
+    "lang": "fil",
+    "text": "Bigkasin ang bawat tunog, saka pagdikitin."
+  },
+  {
+    "id": "hint-blend-fil-2",
+    "lang": "fil",
+    "text": "Aling larawan ang kasimula ng unang tunog?"
+  },
+  {
+    "id": "blend-fil-2",
+    "lang": "fil",
+    "text": "Pagdikitin ang mga tunog. bu. ko"
+  },
+  {
+    "id": "blend-fil-2-answer",
+    "lang": "fil",
+    "text": "buko"
+  },
+  {
+    "id": "blend-fil-3",
+    "lang": "fil",
+    "text": "Pagdikitin ang mga tunog. a. so"
+  },
+  {
+    "id": "blend-fil-4",
+    "lang": "fil",
+    "text": "Pagdikitin ang mga tunog. sa. ging"
+  },
+  {
+    "id": "chop-fil-1",
+    "lang": "fil",
+    "text": "Isang barya bawat pantig ng bata. bata"
+  },
+  {
+    "id": "chop-fil-1-rest",
+    "lang": "fil",
+    "text": "ta"
+  },
+  {
+    "id": "hint-chop-fil-1",
+    "lang": "fil",
+    "text": "Bigkasin nang napakabagal ang salita."
+  },
+  {
+    "id": "hint-chop-fil-2",
+    "lang": "fil",
+    "text": "Pumalakpak sa bawat pantig na maririnig."
+  },
+  {
+    "id": "chop-fil-2",
+    "lang": "fil",
+    "text": "Isang barya bawat pantig ng saging. saging"
+  },
+  {
+    "id": "chop-fil-2-rest",
+    "lang": "fil",
+    "text": "ging"
+  },
+  {
+    "id": "chop-fil-3",
+    "lang": "fil",
+    "text": "Isang barya bawat pantig ng bahay. bahay"
+  },
+  {
+    "id": "chop-fil-3-rest",
+    "lang": "fil",
+    "text": "hay"
+  },
+  {
+    "id": "chop-fil-4",
+    "lang": "fil",
+    "text": "Isang barya bawat pantig ng kamatis. kamatis"
+  },
+  {
+    "id": "chop-fil-4-rest",
+    "lang": "fil",
+    "text": "matis"
+  },
+  {
+    "id": "flash-fil-1",
+    "lang": "fil",
+    "text": "Hanapin ang nakita mong salita."
+  },
+  {
+    "id": "hint-flash-fil-1",
+    "lang": "fil",
+    "text": "Alalahanin ang unang letra."
+  },
+  {
+    "id": "hint-flash-fil-2",
+    "lang": "fil",
+    "text": "Tingnan ang gitna ng bawat salita."
+  },
+  {
+    "id": "flash-fil-2-answer",
+    "lang": "fil",
+    "text": "sako"
+  },
+  {
+    "id": "flash-fil-4-answer",
+    "lang": "fil",
+    "text": "mata"
+  },
+  {
+    "id": "looks-fil-1",
+    "lang": "fil",
+    "text": "Alin ang tamang baybay? ngiti"
+  },
+  {
+    "id": "looks-fil-1-answer",
+    "lang": "fil",
+    "text": "ngiti"
+  },
+  {
+    "id": "hint-looks-fil-1",
+    "lang": "fil",
+    "text": "Hatiin ang salita sa pantig."
+  },
+  {
+    "id": "hint-looks-fil-2",
+    "lang": "fil",
+    "text": "Suriin ang bawat letra mula kaliwa."
+  },
+  {
+    "id": "looks-fil-2",
+    "lang": "fil",
+    "text": "Alin ang tamang baybay? bundok"
+  },
+  {
+    "id": "looks-fil-2-answer",
+    "lang": "fil",
+    "text": "bundok"
+  },
+  {
+    "id": "looks-fil-3",
+    "lang": "fil",
+    "text": "Alin ang tamang baybay? dyip"
+  },
+  {
+    "id": "looks-fil-3-answer",
+    "lang": "fil",
+    "text": "dyip"
+  },
+  {
+    "id": "looks-fil-4",
+    "lang": "fil",
+    "text": "Alin ang tamang baybay? tsinelas"
+  },
+  {
+    "id": "looks-fil-4-answer",
+    "lang": "fil",
+    "text": "tsinelas"
+  },
+  {
+    "id": "pattern-fil-1",
+    "lang": "fil",
+    "text": "Hanapin ang \"ng\" sa bawat salita. ng"
+  },
+  {
+    "id": "pattern-fil-1-answer",
+    "lang": "fil",
+    "text": "ng"
+  },
+  {
+    "id": "hint-pattern-fil-1",
+    "lang": "fil",
+    "text": "Bigkasin ang padron, saka hanapin ang parehong letra."
+  },
+  {
+    "id": "hint-pattern-fil-2",
+    "lang": "fil",
+    "text": "Tingnan din ang dulo ng salita."
+  },
+  {
+    "id": "pattern-fil-2",
+    "lang": "fil",
+    "text": "Hanapin ang \"ba\" sa bawat salita. ba"
+  },
+  {
+    "id": "pattern-fil-2-answer",
+    "lang": "fil",
+    "text": "ba"
+  },
+  {
+    "id": "pattern-fil-3",
+    "lang": "fil",
+    "text": "Hanapin ang \"an\" sa bawat salita. an"
+  },
+  {
+    "id": "pattern-fil-3-answer",
+    "lang": "fil",
+    "text": "an"
+  },
+  {
+    "id": "pattern-fil-4",
+    "lang": "fil",
+    "text": "Hanapin ang \"ay\" sa bawat salita. ay"
+  },
+  {
+    "id": "pattern-fil-4-answer",
+    "lang": "fil",
+    "text": "ay"
+  },
+  {
+    "id": "pattern-fil-5",
+    "lang": "fil",
+    "text": "Hanapin ang \"um\" sa bawat salita. um"
+  },
+  {
+    "id": "pattern-fil-5-answer",
+    "lang": "fil",
+    "text": "um"
+  },
+  {
+    "id": "pattern-fil-6",
+    "lang": "fil",
+    "text": "Hanapin ang \"mag\" sa bawat salita. mag"
+  },
+  {
+    "id": "pattern-fil-6-answer",
+    "lang": "fil",
+    "text": "mag"
+  },
+  {
+    "id": "namerow-fil-1",
+    "lang": "fil",
+    "text": "Pampainit: pangalanan ang bawat isa. pula, asul, berde, dilaw, lila"
+  },
+  {
+    "id": "namerow-fil-1-row",
+    "lang": "fil",
+    "text": "pula, asul, berde, dilaw, lila"
+  },
+  {
+    "id": "hint-namerow-fil-1",
+    "lang": "fil",
+    "text": "Dahan-dahan lang, tuloy lang."
+  },
+  {
+    "id": "namerow-fil-2",
+    "lang": "fil",
+    "text": "Pampainit: pangalanan ang bawat isa. pusa, araw, bus, isda, susi"
+  },
+  {
+    "id": "namerow-fil-2-row",
+    "lang": "fil",
+    "text": "pusa, araw, bus, isda, susi"
+  },
+  {
+    "id": "namerow-fil-3",
+    "lang": "fil",
+    "text": "Pampainit: pangalanan ang bawat isa. a, s, d, m, t"
+  },
+  {
+    "id": "namerow-fil-3-row",
+    "lang": "fil",
+    "text": "a, s, d, m, t"
+  },
+  {
+    "id": "namerow-fil-4",
+    "lang": "fil",
+    "text": "Pampainit: pangalanan ang bawat isa. o, p, b, k, n"
+  },
+  {
+    "id": "namerow-fil-4-row",
+    "lang": "fil",
+    "text": "o, p, b, k, n"
+  },
+  {
+    "id": "switchrow-fil-1",
+    "lang": "fil",
+    "text": "Pampainit: pangalanan ang bawat isa. a, pula, s, asul, d"
+  },
+  {
+    "id": "switchrow-fil-1-row",
+    "lang": "fil",
+    "text": "a, pula, s, asul, d"
+  },
+  {
+    "id": "switchrow-fil-2",
+    "lang": "fil",
+    "text": "Pampainit: pangalanan ang bawat isa. o, pula, p, asul, b"
+  },
+  {
+    "id": "switchrow-fil-2-row",
+    "lang": "fil",
+    "text": "o, pula, p, asul, b"
+  },
+  {
+    "id": "switchrow-fil-3",
+    "lang": "fil",
+    "text": "Pampainit: pangalanan ang bawat isa. e, pula, r, asul, u"
+  },
+  {
+    "id": "switchrow-fil-3-row",
+    "lang": "fil",
+    "text": "e, pula, r, asul, u"
+  },
+  {
+    "id": "switchrow-fil-4",
+    "lang": "fil",
+    "text": "Pampainit: pangalanan ang bawat isa. i, pula, h, asul, f"
+  },
+  {
+    "id": "switchrow-fil-4-row",
+    "lang": "fil",
+    "text": "i, pula, h, asul, f"
+  },
+  {
+    "id": "trail-fil-1",
+    "lang": "fil",
+    "text": "Pampainit: sundan ang daan. ba ta ko"
+  },
+  {
+    "id": "hint-trail-fil-1",
+    "lang": "fil",
+    "text": "Bigkasin ang maliwanag na pantig, saka hanapin."
+  },
+  {
+    "id": "hint-trail-fil-2",
+    "lang": "fil",
+    "text": "Tingnan ang unang letra."
+  },
+  {
+    "id": "trail-fil-2",
+    "lang": "fil",
+    "text": "Pampainit: sundan ang daan. sa li mo"
+  },
+  {
+    "id": "trail-fil-3",
+    "lang": "fil",
+    "text": "Pampainit: sundan ang daan. bu ko na"
+  },
+  {
+    "id": "trail-fil-4",
+    "lang": "fil",
+    "text": "Pampainit: sundan ang daan. ma ta pa"
+  },
+  {
+    "id": "blendrace-fil-1",
+    "lang": "fil",
+    "text": "Buuin, hanapin, saka magpainit. ba. ta"
+  },
+  {
+    "id": "hint-blendrace-fil-1",
+    "lang": "fil",
+    "text": "Bigkasin ang bawat tunog, saka pagsamahin."
+  },
+  {
+    "id": "hint-blendrace-fil-2",
+    "lang": "fil",
+    "text": "Isa-isang hakbang."
+  },
+  {
+    "id": "blendrace-fil-2",
+    "lang": "fil",
+    "text": "Buuin, hanapin, saka magpainit. bu. ko"
+  },
+  {
+    "id": "blendrace-fil-3",
+    "lang": "fil",
+    "text": "Buuin, hanapin, saka magpainit. a. so"
+  },
+  {
+    "id": "blendrace-fil-4",
+    "lang": "fil",
+    "text": "Buuin, hanapin, saka magpainit. sa. ging"
+  },
+  {
+    "id": "chunk-fil-1",
+    "lang": "fil",
+    "text": "Ang bata ay may bola."
+  },
+  {
+    "id": "chunk-fil-1-part-1",
+    "lang": "fil",
+    "text": "Ang bata"
+  },
+  {
+    "id": "chunk-fil-1-part-2",
+    "lang": "fil",
+    "text": "ay may"
+  },
+  {
+    "id": "chunk-fil-1-part-3",
+    "lang": "fil",
+    "text": "bola."
+  },
+  {
+    "id": "hint-chunk-fil-1",
+    "lang": "fil",
+    "text": "Basahin nang paisa-isang bahagi."
+  },
+  {
+    "id": "chunk-fil-2",
+    "lang": "fil",
+    "text": "Ang aso ay tumakbo."
+  },
+  {
+    "id": "chunk-fil-2-part-1",
+    "lang": "fil",
+    "text": "Ang aso"
+  },
+  {
+    "id": "chunk-fil-2-part-2",
+    "lang": "fil",
+    "text": "ay tumakbo."
+  },
+  {
+    "id": "chunk-fil-3",
+    "lang": "fil",
+    "text": "Pula ang saging ko?"
+  },
+  {
+    "id": "chunk-fil-3-part-1",
+    "lang": "fil",
+    "text": "Pula ang"
+  },
+  {
+    "id": "chunk-fil-3-part-2",
+    "lang": "fil",
+    "text": "saging ko?"
+  },
+  {
+    "id": "chunk-fil-4",
+    "lang": "fil",
+    "text": "Nasa bahay ang susi."
+  },
+  {
+    "id": "chunk-fil-4-part-1",
+    "lang": "fil",
+    "text": "Nasa bahay"
+  },
+  {
+    "id": "chunk-fil-4-part-2",
+    "lang": "fil",
+    "text": "ang susi."
+  },
+  {
+    "id": "word-en-1",
+    "lang": "en",
+    "text": "fish"
+  },
+  {
+    "id": "word-en-3",
+    "lang": "en",
+    "text": "house"
+  },
+  {
+    "id": "line-detective-en",
+    "lang": "en",
+    "text": "Shall we solve a word mystery?"
+  },
+  {
+    "id": "line-story-en",
+    "lang": "en",
+    "text": "I have a tiny story. Shall we read it together?"
+  },
+  {
+    "id": "line-phon-en",
+    "lang": "en",
+    "text": "Let's play with sounds today!"
+  },
+  {
+    "id": "line-ortho-en",
+    "lang": "en",
+    "text": "Let's collect some words today!"
+  },
+  {
+    "id": "line-ran-en",
+    "lang": "en",
+    "text": "Let's do a naming warm-up!"
+  },
+  {
+    "id": "line-dual-en",
+    "lang": "en",
+    "text": "Let's mix sounds and a warm-up!"
+  },
+  {
+    "id": "line-age-en",
+    "lang": "en",
+    "text": "How old are you?"
+  },
+  {
+    "id": "line-grade-en",
+    "lang": "en",
+    "text": "What grade are you in?"
+  },
+  {
+    "id": "hint-detective-en-1",
+    "lang": "en",
+    "text": "Listen to the whole sentence again."
+  },
+  {
+    "id": "hint-detective-en-2",
+    "lang": "en",
+    "text": "Say the word slowly. How many beats do you hear?"
+  },
+  {
+    "id": "hint-build-en-1",
+    "lang": "en",
+    "text": "Say the word slowly. Which sound comes next?"
+  },
+  {
+    "id": "hint-build-en-2",
+    "lang": "en",
+    "text": "Look at the picture and say its name again."
+  },
+  {
+    "id": "word-fil-1",
+    "lang": "fil",
+    "text": "bahay"
+  },
+  {
+    "id": "line-detective-fil",
+    "lang": "fil",
+    "text": "Lutasin natin ang misteryo ng salita?"
+  },
+  {
+    "id": "line-story-fil",
+    "lang": "fil",
+    "text": "May munting kuwento ako. Basahin natin?"
+  },
+  {
+    "id": "line-phon-fil",
+    "lang": "fil",
+    "text": "Maglaro tayo ng mga tunog!"
+  },
+  {
+    "id": "line-ortho-fil",
+    "lang": "fil",
+    "text": "Mangolekta tayo ng mga salita!"
+  },
+  {
+    "id": "line-ran-fil",
+    "lang": "fil",
+    "text": "Magpainit tayo sa pagpapangalan!"
+  },
+  {
+    "id": "line-dual-fil",
+    "lang": "fil",
+    "text": "Paghaluin natin ang tunog at pampainit!"
+  },
+  {
+    "id": "line-age-fil",
+    "lang": "fil",
+    "text": "Ilang taon ka na?"
+  },
+  {
+    "id": "line-grade-fil",
+    "lang": "fil",
+    "text": "Anong baitang ka na?"
+  },
+  {
+    "id": "hint-detective-fil-1",
+    "lang": "fil",
+    "text": "Pakinggan ulit ang buong pangungusap."
+  },
+  {
+    "id": "hint-detective-fil-2",
+    "lang": "fil",
+    "text": "Bigkasin nang dahan-dahan. Ilang pantig ito?"
+  },
+  {
+    "id": "hint-build-fil-1",
+    "lang": "fil",
+    "text": "Bigkasin nang dahan-dahan. Anong tunog ang kasunod?"
+  },
+  {
+    "id": "hint-build-fil-2",
+    "lang": "fil",
+    "text": "Tingnan ang larawan at sabihin ulit ang ngalan."
+  }
+]

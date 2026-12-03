@@ -27,3 +27,12 @@ The default SVG buddy is original artwork made by the team. No third-party masco
 included. If you add a `.riv` or `.lottie` file, list its author and license here.
 
 The Rive (`@rive-app/*`) and dotLottie (`@lottiefiles/*`) runtimes are MIT licensed.
+
+## Generated speech
+
+| Model                                                               | Used for       | Author                               | License                          |
+| ------------------------------------------------------------------- | -------------- | ------------------------------------ | -------------------------------- |
+| [facebook/mms-tts-tgl](https://huggingface.co/facebook/mms-tts-tgl) | Filipino clips | Meta (Massively Multilingual Speech) | **CC-BY-NC-4.0, non-commercial** |
+| [facebook/mms-tts-eng](https://huggingface.co/facebook/mms-tts-eng) | English clips  | Meta (Massively Multilingual Speech) | **CC-BY-NC-4.0, non-commercial** |
+
+Clips made with these models are for the prototype only. See `AUDIO.md`.

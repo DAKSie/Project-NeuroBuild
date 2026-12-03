@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { buttonClass } from '../components/buttonClass';
 import { useT } from '../app/useT';
 import { AgePicker, GradePicker } from '../components/AboutPickers';
 import { Button } from '../components/Button';
@@ -72,22 +74,32 @@ function Settings() {
       ) : (
         <p className="m-0">{t('No tips yet.', 'Wala pang mungkahi.')}</p>
       )}
-      <label className="flex min-h-14 cursor-pointer items-center gap-4">
-        <input
-          type="checkbox"
-          role="switch"
-          className="size-8 shrink-0 accent-ink"
-          checked={comfortSettings.realMic}
-          onChange={(e) => setComfort({ realMic: e.target.checked })}
-        />
-        {t('Real mic (experimental)', 'Totoong mikropono (eksperimento)')}
-      </label>
+      {(
+        [
+          ['micOn', t('Use the microphone', 'Gamitin ang mikropono')],
+          ['demoMode', t('Demo mode (pretend listening)', 'Demo mode (kunwaring pakikinig)')],
+        ] as const
+      ).map(([key, label]) => (
+        <label key={key} className="flex min-h-14 cursor-pointer items-center gap-4">
+          <input
+            type="checkbox"
+            role="switch"
+            className="size-8 shrink-0 accent-ink"
+            checked={comfortSettings[key]}
+            onChange={(e) => setComfort({ [key]: e.target.checked })}
+          />
+          {label}
+        </label>
+      ))}
       <p className="m-0 text-sm">
         {t(
-          'Browser speech recognition may send audio to the browser maker. We never record or keep it.',
-          'Maaaring ipadala ng pagkilala ng boses ng browser ang audio sa gumawa nito. Hindi namin ito nire-record o itinatago.',
+          'Some browsers send microphone audio to the browser maker to recognize words. GabAi does not store or upload audio itself.',
+          'May ilang browser na nagpapadala ng audio sa gumawa nito para makilala ang salita. Hindi nag-iimbak o nag-a-upload ng audio ang GabAi.',
         )}
       </p>
+      <Link to="/dev/mic" className={buttonClass('secondary')}>
+        {t('Microphone check', 'Suriin ang mikropono')}
+      </Link>
     </>
   );
 }

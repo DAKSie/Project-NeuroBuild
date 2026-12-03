@@ -45,6 +45,8 @@ export interface SkillItem {
   ttsText: string;
   hintLadder: string[];
   icon: IconName;
+  /** Other spellings a speech recognizer may return for this line. */
+  acceptedAlternates?: string[];
   /** Sounds or syllables (blend, chop). */
   sounds?: string[];
   /** Chop: the word without its first sound. */
