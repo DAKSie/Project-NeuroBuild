@@ -1,19 +1,37 @@
 import { useEffect } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { BottomNav } from '../components/BottomNav';
-import { useStore } from '../store/useStore';
+import { READING_FONT } from '../components/TextBlock';
+import { useStore, type Tint } from '../store/useStore';
 import { useT } from './useT';
+
+/** Soft colors multiplied over the screen. Light enough to keep text contrast at AA. */
+const TINT_COLORS: Record<Tint, string> = {
+  none: 'transparent',
+  cream: '#fff1cc',
+  mint: '#dcf5e3',
+  sky: '#dcecfb',
+};
 
 const TAB_ROUTES = ['/home', '/friends', '/team-quest', '/me'];
 
 export function Layout() {
   const t = useT();
   const language = useStore((s) => s.language);
+  const comfort = useStore((s) => s.comfortSettings);
   const { pathname } = useLocation();
 
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+
+  useEffect(() => {
+    const { style } = document.documentElement;
+    style.setProperty('--font-scale', String(comfort.fontScale));
+    style.setProperty('--letter-spacing', `${comfort.letterSpacing}em`);
+    style.setProperty('--reading-font', READING_FONT[comfort.textStyle]);
+    style.setProperty('--tint', TINT_COLORS[comfort.tint]);
+  }, [comfort]);
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-[480px] flex-col overflow-x-clip bg-bg">

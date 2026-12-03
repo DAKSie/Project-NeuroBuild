@@ -76,7 +76,7 @@
   .text-block[data-style='standard'],
   .text-block[data-style='italic'],
   .text-block[data-style='cursive'] {
-    letter-spacing: calc(var(--letter-spacing) - 0.05em);
+    letter-spacing: max(0em, calc(var(--letter-spacing) - 0.05em));
   }
   .text-block[data-style='italic'] {
     font-style: italic;

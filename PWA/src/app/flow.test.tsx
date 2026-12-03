@@ -100,6 +100,19 @@ test('team quest and Me show shared progress and a freeze day', async () => {
   expect(screen.getByRole('img', { name: 'freeze day' })).toBeTruthy();
 });
 
+test('the comfort menu changes the live CSS variables and the language', () => {
+  signIn();
+  open('/me');
+  fireEvent.click(screen.getByRole('button', { name: 'Comfort menu' }));
+  fireEvent.change(screen.getByRole('slider', { name: 'Text size' }), { target: { value: '1.2' } });
+  fireEvent.click(screen.getByRole('radio', { name: 'Mint' }));
+  const { style } = document.documentElement;
+  expect(style.getPropertyValue('--font-scale')).toBe('1.2');
+  expect(style.getPropertyValue('--tint')).toBe('#dcf5e3');
+  fireEvent.click(screen.getByRole('radio', { name: 'Filipino' }));
+  expect(screen.getByRole('heading', { name: 'Menu ng ginhawa' })).toBeTruthy();
+});
+
 test('the text style cycles and can come back to wide', () => {
   signIn();
   open('/play/reading');

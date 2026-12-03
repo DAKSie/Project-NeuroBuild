@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import { useT } from '../app/useT';
 import { AvatarTag } from '../components/AvatarTag';
+import { Button } from '../components/Button';
+import { ComfortSheet } from '../components/ComfortSheet';
 import { StreakChip } from '../components/StreakChip';
 import { TopBar } from '../components/TopBar';
 import { XPChip } from '../components/XPChip';
@@ -10,6 +13,7 @@ import { useStore } from '../store/useStore';
 export function Me() {
   const t = useT();
   const state = useStore();
+  const [comfort, setComfort] = useState(false);
   const today = toDay(new Date());
   const first = addDays(weekStart(today), -7);
   const days = Array.from({ length: 14 }, (_, i) => addDays(first, i));
@@ -83,6 +87,11 @@ export function Me() {
         {t('played', 'naglaro')} · <span aria-hidden="true">❄️ </span>
         {t('freeze day: your streak rests safely', 'araw ng pahinga: ligtas ang sunod-sunod mo')}
       </p>
+      <Button variant="secondary" onClick={() => setComfort(true)}>
+        <span aria-hidden="true">🎛️</span>
+        {t('Comfort menu', 'Menu ng ginhawa')}
+      </Button>
+      {comfort && <ComfortSheet onClose={() => setComfort(false)} />}
     </>
   );
 }

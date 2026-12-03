@@ -3,6 +3,7 @@ import { ActivityCard } from '../components/ActivityCard';
 import { AvatarTag } from '../components/AvatarTag';
 import { BottomNav } from '../components/BottomNav';
 import { BuddyAvatar } from '../components/BuddyAvatar';
+import { ComfortSheet } from '../components/ComfortSheet';
 import { Button } from '../components/Button';
 import { HintBubble } from '../components/HintBubble';
 import { NumberLine } from '../components/NumberLine';
@@ -21,6 +22,7 @@ import { TRACES, type Point } from '../mock/activities';
 export default function Gallery() {
   const [sheet, setSheet] = useState(false);
   const [spot, setSpot] = useState(3);
+  const [comfort, setComfort] = useState(false);
   const [ink, setInk] = useState<Point[][]>([]);
   return (
     <main className="mx-auto flex max-w-[480px] flex-col gap-4 bg-bg p-4">
@@ -29,6 +31,10 @@ export default function Gallery() {
       <Button variant="secondary" onClick={() => setSheet(true)}>
         Secondary (opens sheet)
       </Button>
+      <Button variant="secondary" onClick={() => setComfort(true)}>
+        Comfort sheet
+      </Button>
+      {comfort && <ComfortSheet onClose={() => setComfort(false)} />}
       <div className="flex gap-2">
         <XPChip xp={120} />
         <StreakChip days={3} label="days" />
