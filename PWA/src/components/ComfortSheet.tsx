@@ -3,14 +3,8 @@ import { TINTS, useStore, type Tint } from '../store/useStore';
 import { Button } from './Button';
 import { Choice } from './Choice';
 import { Sheet } from './Sheet';
-import { TEXT_STYLES, TextBlock, type TextStyle } from './TextBlock';
+import { TextBlock } from './TextBlock';
 
-const STYLE_NAMES: Record<TextStyle, [string, string]> = {
-  wide: ['Wide', 'Malapad'],
-  standard: ['Standard', 'Karaniwan'],
-  italic: ['Italic', 'Pahilig'],
-  cursive: ['Cursive', 'Kabit-kabit'],
-};
 const TINT_NAMES: Record<Tint, [string, string]> = {
   none: ['None', 'Wala'],
   cream: ['Cream', 'Krema'],
@@ -23,6 +17,7 @@ export function ComfortSheet({ onClose }: { onClose: () => void }) {
   const t = useT();
   const language = useStore((s) => s.language);
   const settings = useStore((s) => s.comfortSettings);
+  const level = useStore((s) => s.skills.reading.level);
   const { setComfort, setLanguage } = useStore.getState();
   const title = t('Comfort menu', 'Menu ng ginhawa');
 
@@ -50,27 +45,12 @@ export function ComfortSheet({ onClose }: { onClose: () => void }) {
   return (
     <Sheet label={title} onClose={onClose}>
       <h2 className="m-0">{title}</h2>
-      <TextBlock textStyle={settings.textStyle}>
+      <TextBlock level={level}>
         {t('The little boat sails home.', 'Pauwi na ang munting bangka.')}
       </TextBlock>
       {/* Never below 1, so body text stays at 18px or more. */}
       {slider('fontScale', t('Text size', 'Laki ng letra'), 1, 1.4, 0.1)}
       {slider('letterSpacing', t('Letter spacing', 'Pagitan ng letra'), 0, 0.15, 0.01)}
-      <fieldset className="m-0 border-0 p-0">
-        <legend className="mb-2 font-bold">{t('Text style', 'Istilo ng letra')}</legend>
-        <div className="grid grid-cols-2 gap-2">
-          {TEXT_STYLES.map((s) => (
-            <Choice
-              key={s}
-              name="text-style"
-              checked={settings.textStyle === s}
-              onChange={() => setComfort({ textStyle: s })}
-            >
-              {t(...STYLE_NAMES[s])}
-            </Choice>
-          ))}
-        </div>
-      </fieldset>
       <fieldset className="m-0 border-0 p-0">
         <legend className="mb-2 font-bold">{t('Screen tint', 'Kulay ng screen')}</legend>
         <div className="grid grid-cols-2 gap-2">

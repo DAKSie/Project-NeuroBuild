@@ -1,3 +1,4 @@
+import { AppIcon } from '../components/AppIcon';
 import confetti from 'canvas-confetti';
 import { useEffect } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
@@ -39,7 +40,7 @@ export function FeedbackCorrect() {
       <h1 className="m-0">{t('You did it!', 'Nagawa mo!')}</h1>
       <p className="m-0">{t('Your careful work paid off.', 'Nagbunga ang tiyaga mo.')}</p>
       <p className="m-0 rounded-full border-2 border-xp bg-surface px-6 py-2 text-3xl font-bold">
-        <span aria-hidden="true">⭐ </span>+<CountUp to={state.xp} /> XP
+        <AppIcon name="xp" size={36} decorative /> +<CountUp to={state.xp} /> XP
       </p>
       <div className="w-full">
         <ProgressBar value={quest} max={QUEST_MAX} label={t('Team quest', 'Misyon ng tropa')} />

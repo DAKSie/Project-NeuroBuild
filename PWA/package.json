@@ -4,22 +4,25 @@
   "type": "module",
   "packageManager": "pnpm@12.25.1",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.18"
   },
   "scripts": {
     "dev": "vite",
     "icons": "node scripts/icons.mjs",
-    "prebuild": "node scripts/icons.mjs",
+    "prebuild": "node scripts/icons.mjs && node scripts/icons-check.mjs",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint . && prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "icons:check": "node scripts/icons-check.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
-    "@fontsource/lexend": "^5.3.0",
+    "@fontsource/opendyslexic": "^5.3.0",
     "@fontsource/playpen-sans": "^5.3.0",
+    "@iconify/react": "^6.0.4",
     "canvas-confetti": "^1.9.4",
     "framer-motion": "^14.14.0",
     "react": "^18.3.1",

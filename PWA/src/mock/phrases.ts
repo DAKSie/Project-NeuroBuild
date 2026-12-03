@@ -6,8 +6,10 @@ export const PHRASES = [
 ];
 
 export const STICKERS = [
-  { id: 'star', emoji: '⭐', en: 'Star sticker', fil: 'Sticker na bituin' },
-  { id: 'balloon', emoji: '🎈', en: 'Balloon sticker', fil: 'Sticker na lobo' },
-  { id: 'rainbow', emoji: '🌈', en: 'Rainbow sticker', fil: 'Sticker na bahaghari' },
-  { id: 'turtle', emoji: '🐢', en: 'Turtle sticker', fil: 'Sticker na pagong' },
-];
+  { id: 'star', icon: 'stickerStar', en: 'Star sticker', fil: 'Sticker na bituin' },
+  { id: 'balloon', icon: 'stickerBalloon', en: 'Balloon sticker', fil: 'Sticker na lobo' },
+  { id: 'rainbow', icon: 'stickerRainbow', en: 'Rainbow sticker', fil: 'Sticker na bahaghari' },
+  { id: 'turtle', icon: 'stickerTurtle', en: 'Turtle sticker', fil: 'Sticker na pagong' },
+  { id: 'heart', icon: 'stickerHeart', en: 'Heart sticker', fil: 'Sticker na puso' },
+  { id: 'rocket', icon: 'stickerRocket', en: 'Rocket sticker', fil: 'Sticker na rocket' },
+] as const;

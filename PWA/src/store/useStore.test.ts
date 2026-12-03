@@ -18,10 +18,13 @@ test('quest progress never passes 10', () => {
   expect(useStore.getState().questProgress).toBe(10);
 });
 
-test('a new text style earns XP once per activity', () => {
-  useStore.getState().awardStyle('read-en-1');
-  useStore.getState().awardStyle('read-en-1');
-  expect(useStore.getState().xp).toBe(43);
+test('three good answers raise the skill level; first play of it adds 3 XP', () => {
+  const play = (activityId: string) =>
+    useStore.getState().submitAnswer({ activityId, skill: 'reading', correct: true });
+  ['read-en-1', 'read-en-2', 'read-en-3'].forEach(play);
+  expect(useStore.getState().skills.reading.level).toBe(2);
+  expect(play('read-en-4')).toBe(18);
+  expect(play('read-en-1')).toBe(15);
 });
 
 test('only the demo friend code works, and the friend waits for a grown-up', () => {

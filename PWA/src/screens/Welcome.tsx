@@ -1,3 +1,4 @@
+import { AppIcon } from '../components/AppIcon';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useT } from '../app/useT';
@@ -57,7 +58,7 @@ export function Welcome() {
       </Link>
       {install ? (
         <Button variant="secondary" className="w-full" onClick={install}>
-          <span aria-hidden="true">📲</span>
+          <AppIcon name="install" decorative />
           {t('Add GabAi to this device', 'Ilagay ang GabAi sa device')}
         </Button>
       ) : (

@@ -1,3 +1,4 @@
+import { AppIcon } from '../components/AppIcon';
 import { Link } from 'react-router-dom';
 import { useSuggestion } from '../app/useBuddy';
 import { useT } from '../app/useT';
@@ -10,7 +11,7 @@ import { StreakChip } from '../components/StreakChip';
 import { XPChip } from '../components/XPChip';
 import { QUEST_MAX } from '../lib/xp';
 import { SKILLS, type Skill } from '../mock/activities';
-import { avatarEmoji } from '../mock/avatars';
+import { avatarIcon } from '../mock/avatars';
 import { questThisWeek, useStore } from '../store/useStore';
 
 export function Home() {
@@ -28,7 +29,7 @@ export function Home() {
         <BuddyAvatar idle />
         <h1 className="m-0">
           {t('Hi', 'Kumusta')}, {state.nickname}!{' '}
-          <span aria-hidden="true">{avatarEmoji(state.avatar)}</span>
+          <AppIcon name={avatarIcon(state.avatar)} size={36} decorative />
         </h1>
       </header>
       <div className="flex flex-wrap gap-2">
@@ -49,6 +50,7 @@ export function Home() {
         <h2 className="m-0">{t('Your buddy has an idea', 'May ideya ang kaibigan mo')}</h2>
         <HintBubble text={idea?.message ?? null} thinkingLabel={t('Thinking', 'Nag-iisip')} />
         <Link to="/buddy" className={buttonClass()}>
+          <AppIcon name="buddy" decorative />
           {t('See the idea', 'Tingnan ang ideya')}
         </Link>
       </section>
@@ -57,8 +59,7 @@ export function Home() {
         className="block rounded-card border-[1.5px] border-line bg-surface p-4 text-ink no-underline"
       >
         <h2 className="m-0">
-          <span aria-hidden="true">🤝 </span>
-          {t('Team quest', 'Misyon ng tropa')}
+          <AppIcon name="teamQuest" decorative /> {t('Team quest', 'Misyon ng tropa')}
         </h2>
         <ProgressBar
           value={questThisWeek(state)}

@@ -1,3 +1,4 @@
+import type { IconName } from '../lib/icons';
 import type { Lang } from '../lib/tts';
 
 export type Skill = 'reading' | 'number' | 'handwriting';
@@ -207,8 +208,13 @@ export function pickActivity(
   return others.find((a) => !completed.includes(a.id)) ?? others[0] ?? pool[0];
 }
 
-export const SKILLS: Record<Skill, { icon: string; path: string; en: string; fil: string }> = {
-  reading: { icon: '📖', path: '/play/reading', en: 'Reading', fil: 'Pagbasa' },
-  number: { icon: '🔢', path: '/play/number-line', en: 'Number sense', fil: 'Mga numero' },
-  handwriting: { icon: '✏️', path: '/play/handwriting', en: 'Handwriting', fil: 'Pagsulat' },
+export const SKILLS: Record<Skill, { icon: IconName; path: string; en: string; fil: string }> = {
+  reading: { icon: 'reading', path: '/play/reading', en: 'Reading', fil: 'Pagbasa' },
+  number: { icon: 'numbers', path: '/play/number-line', en: 'Number sense', fil: 'Mga numero' },
+  handwriting: {
+    icon: 'handwriting',
+    path: '/play/handwriting',
+    en: 'Handwriting',
+    fil: 'Pagsulat',
+  },
 };

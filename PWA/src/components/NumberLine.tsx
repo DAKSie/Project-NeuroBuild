@@ -1,15 +1,17 @@
+import type { IconName } from '../lib/icons';
+import { AppIcon } from './AppIcon';
 interface Props {
   value: number;
   onChange: (value: number) => void;
   label: string;
-  marker?: string;
+  marker?: IconName;
 }
 
 export const LINE_MAX = 10;
 const LABELLED = [0, 5, LINE_MAX];
 
 /** A native range input: pointer drag, whole-number snapping and arrow keys come with it. */
-export function NumberLine({ value, onChange, label, marker = '🎈' }: Props) {
+export function NumberLine({ value, onChange, label, marker = 'stickerBalloon' }: Props) {
   return (
     <div className="number-line">
       <span
@@ -17,7 +19,7 @@ export function NumberLine({ value, onChange, label, marker = '🎈' }: Props) {
         className="marker"
         style={{ left: `calc(28px + (100% - 56px) * ${value / LINE_MAX})` }}
       >
-        {marker}
+        <AppIcon name={marker} size={44} decorative />
       </span>
       <input
         type="range"

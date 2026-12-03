@@ -1,3 +1,4 @@
+import { AppIcon } from '../components/AppIcon';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useT } from '../app/useT';
@@ -15,17 +16,17 @@ export function GrownUp() {
   const [agreed, setAgreed] = useState(DEMO_PREFILL_CONSENT);
   const lines = [
     {
-      icon: '🔒',
+      icon: 'privacy' as const,
       en: 'We only keep a made-up nickname, an animal picture and game progress.',
       fil: 'Gawa-gawang palayaw, larawan ng hayop at takbo ng laro lang ang itinatago.',
     },
     {
-      icon: '📱',
-      en: 'Everything stays on this device. Nothing is sent away.',
-      fil: 'Nananatili ang lahat sa device na ito. Walang ipinapadala.',
+      icon: 'device' as const,
+      en: 'Names and progress stay on this device. They are never sent away.',
+      fil: 'Nananatili sa device na ito ang palayaw at laro. Hindi ito ipinapadala.',
     },
     {
-      icon: '🤝',
+      icon: 'handshake' as const,
       en: 'No open chat. A grown-up approves every new friend.',
       fil: 'Walang malayang chat. Nakatatanda ang nag-aapruba ng bagong kaibigan.',
     },
@@ -39,9 +40,11 @@ export function GrownUp() {
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
         {lines.map((line) => (
           <li key={line.icon} className="flex gap-3 rounded-card bg-surface p-4">
-            <span aria-hidden="true" className={line.icon === '🤝' ? 'bob inline-block' : ''}>
-              {line.icon}
-            </span>
+            <AppIcon
+              name={line.icon}
+              className={line.icon === 'handshake' ? 'bob' : ''}
+              decorative
+            />
             {t(line.en, line.fil)}
           </li>
         ))}

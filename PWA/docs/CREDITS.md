@@ -1,0 +1,22 @@
+# Credits and licenses
+
+## Icons (served by the Iconify API)
+
+| Set                                                                                    | Used for                   | Author                | License                                                              |
+| -------------------------------------------------------------------------------------- | -------------------------- | --------------------- | -------------------------------------------------------------------- |
+| [Phosphor](https://github.com/phosphor-icons/core) (`ph`)                              | Functional icons           | Phosphor Icons        | [MIT](https://github.com/phosphor-icons/core/blob/main/LICENSE)      |
+| [Fluent Emoji Flat](https://github.com/microsoft/fluentui-emoji) (`fluent-emoji-flat`) | Avatars, stickers, rewards | Microsoft Corporation | [MIT](https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE) |
+
+MIT asks for the copyright and license notice to travel with copies of the work; it does not ask
+for an on-screen credit.
+
+## Fonts (self-hosted through @fontsource)
+
+All are under the SIL Open Font License 1.1. Each package in `node_modules` carries the full text.
+
+| Font                       | Used for                                | Copyright                                                |
+| -------------------------- | --------------------------------------- | -------------------------------------------------------- |
+| Atkinson Hyperlegible Next | The whole interface                     | 2020-2024 The Atkinson Hyperlegible Next Project Authors |
+| OpenDyslexic               | Activity text, "Starter"                | 2019 Abbie Gonzalez (Reserved Font Name OpenDyslexic)    |
+| Inter                      | Activity text, "Growing" and "Flexible" | 2016 The Inter Project Authors                           |
+| Playpen Sans               | Activity text, "Flexible"               | 2023 The Playpen Sans Project Authors                    |

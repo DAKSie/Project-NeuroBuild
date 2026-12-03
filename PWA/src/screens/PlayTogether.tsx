@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { AppIcon } from '../components/AppIcon';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useActivity } from '../app/useActivity';
 import { useHint } from '../app/useBuddy';
@@ -13,7 +14,7 @@ import { Sheet } from '../components/Sheet';
 import { TopBar } from '../components/TopBar';
 import { TTSButton } from '../components/TTSButton';
 import { checkNumber } from '../lib/check';
-import { avatarEmoji } from '../mock/avatars';
+import { avatarIcon } from '../mock/avatars';
 import type { Friend } from '../mock/friends';
 import { PHRASES, STICKERS } from '../mock/phrases';
 import { useStore } from '../store/useStore';
@@ -46,7 +47,7 @@ function Game({ friend }: { friend: Friend }) {
   const [value, setValue] = useState(() => Math.max(0, activity.target - 3));
   const [result, setResult] = useState<'open' | 'miss' | 'done'>('open');
   const [misses, setMisses] = useState(0);
-  const [said, setSaid] = useState<{ mine: string; reply: string | null; turn: number } | null>(
+  const [said, setSaid] = useState<{ mine: ReactNode; reply: string | null; turn: number } | null>(
     null,
   );
   const [panel, setPanel] = useState<'block' | 'report' | 'reported' | null>(null);
@@ -66,7 +67,7 @@ function Game({ friend }: { friend: Friend }) {
     return () => clearTimeout(timer);
   }, [said, language]);
 
-  const say = (mine: string) => setSaid({ mine, reply: null, turn: (said?.turn ?? -1) + 1 });
+  const say = (mine: ReactNode) => setSaid({ mine, reply: null, turn: (said?.turn ?? -1) + 1 });
 
   const check = () => {
     const correct = checkNumber(activity, value);
@@ -95,7 +96,7 @@ function Game({ friend }: { friend: Friend }) {
       <NumberLine
         value={value}
         label={question}
-        marker={avatarEmoji(friend.avatar)}
+        marker={avatarIcon(friend.avatar)}
         onChange={(v) => {
           setValue(v);
           if (result === 'miss') setResult('open');
@@ -105,7 +106,7 @@ function Game({ friend }: { friend: Friend }) {
       {result === 'done' ? (
         <>
           <p role="status" className="rise m-0 rounded-card border-2 border-success p-4 font-bold">
-            <span aria-hidden="true">🎉 </span>
+            <AppIcon name="celebrate" decorative />{' '}
             {t('You did it together!', 'Nagawa ninyo nang sabay!')}
           </p>
           <Link to="/team-quest" className={buttonClass()}>
@@ -136,8 +137,11 @@ function Game({ friend }: { friend: Friend }) {
             </PhraseChip>
           ))}
           {STICKERS.map((s) => (
-            <PhraseChip key={s.id} label={t(s.en, s.fil)} onClick={() => say(s.emoji)}>
-              {s.emoji}
+            <PhraseChip
+              key={s.id}
+              onClick={() => say(<AppIcon name={s.icon} label={t(s.en, s.fil)} />)}
+            >
+              <AppIcon name={s.icon} size={32} label={t(s.en, s.fil)} />
             </PhraseChip>
           ))}
         </div>
@@ -145,11 +149,11 @@ function Game({ friend }: { friend: Friend }) {
 
       <div className="grid grid-cols-2 gap-2">
         <Button variant="secondary" onClick={() => setPanel('block')}>
-          <span aria-hidden="true">🚫</span>
+          <AppIcon name="block" decorative />
           {t('Block', 'I-block')}
         </Button>
         <Button variant="secondary" onClick={() => setPanel('report')}>
-          <span aria-hidden="true">🚩</span>
+          <AppIcon name="report" decorative />
           {t('Report', 'Isumbong')}
         </Button>
       </div>

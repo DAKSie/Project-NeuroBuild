@@ -1,3 +1,4 @@
+import { AppIcon } from '../components/AppIcon';
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useT } from '../app/useT';
@@ -31,13 +32,12 @@ export function Avatar() {
               checked={pickedAvatar === a.id}
               onChange={() => setAvatar(a.id)}
             >
-              <span
-                className={`text-3xl ${pickedAvatar === a.id ? 'bob inline-block' : ''}`}
-                role="img"
-                aria-label={t(a.en, a.fil)}
-              >
-                {a.emoji}
-              </span>
+              <AppIcon
+                name={a.icon}
+                size={40}
+                label={t(a.en, a.fil)}
+                className={pickedAvatar === a.id ? 'bob' : ''}
+              />
             </Choice>
           ))}
         </div>
@@ -56,7 +56,7 @@ export function Avatar() {
           className="mt-2 w-full"
           onClick={() => setPage((page + 1) % Math.ceil(NICKNAMES.length / PAGE))}
         >
-          <span aria-hidden="true">🔄</span>
+          <AppIcon name="refresh" decorative />
           {t('More names', 'Iba pang pangalan')}
         </Button>
       </fieldset>

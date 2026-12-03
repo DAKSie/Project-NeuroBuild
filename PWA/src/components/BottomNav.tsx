@@ -1,8 +1,10 @@
+import type { IconName } from '../lib/icons';
+import { AppIcon } from './AppIcon';
 import { NavLink } from 'react-router-dom';
 
 export interface NavItem {
   to: string;
-  icon: string;
+  icon: IconName;
   label: string;
 }
 
@@ -19,9 +21,7 @@ export function BottomNav({ items }: { items: NavItem[] }) {
             }`
           }
         >
-          <span aria-hidden="true" className="text-2xl leading-tight">
-            {item.icon}
-          </span>
+          <AppIcon name={item.icon} decorative />
           {item.label}
         </NavLink>
       ))}

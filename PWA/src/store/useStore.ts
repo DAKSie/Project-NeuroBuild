@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { TextStyle } from '../components/TextBlock';
+import { afterAnswer, START, stepDown, type SkillProgress } from '../lib/level';
 import { addDays, recordPlay, toDay, weekStart, type StreakState } from '../lib/streak';
 import type { Lang } from '../lib/tts';
 import { QUEST_MAX, XP, xpForAnswer } from '../lib/xp';
@@ -14,7 +14,6 @@ export type Tint = (typeof TINTS)[number];
 export interface ComfortSettings {
   fontScale: number;
   letterSpacing: number;
-  textStyle: TextStyle;
   tint: Tint;
   soundOn: boolean;
 }
@@ -36,7 +35,9 @@ export interface Data extends StreakState {
   questProgress: number;
   questWeek: string;
   completedActivities: string[];
-  styledActivities: string[];
+  skills: Record<Skill, SkillProgress>;
+  /** Activities stepped down with "Make it easier", by number of steps. */
+  eased: Record<string, number>;
   friends: Friend[];
   answerAttempts: Attempt[];
 }
@@ -47,7 +48,7 @@ interface Actions {
   setLanguage: (language: Lang) => void;
   setComfort: (patch: Partial<ComfortSettings>) => void;
   submitAnswer: (attempt: Attempt) => number;
-  awardStyle: (activityId: string) => void;
+  easeActivity: (skill: Skill, activityId: string) => void;
   addFriend: (code: string) => boolean;
   blockFriend: (id: string) => void;
   reset: () => void;
@@ -70,18 +71,22 @@ export function initialData(today = toDay(new Date())): Data {
     comfortSettings: {
       fontScale: 1,
       letterSpacing: 0.05,
-      textStyle: 'wide',
       tint: 'none',
       soundOn: true,
     },
     questProgress: 6,
     questWeek: weekStart(today),
     completedActivities: [],
-    styledActivities: [],
+    skills: { reading: START, number: START, handwriting: START },
+    eased: {},
     friends: FRIENDS,
     answerAttempts: [],
   };
 }
+
+/** The level this activity is shown at: the skill's level, less any "easier" steps. */
+export const levelFor = (s: Pick<Data, 'skills' | 'eased'>, skill: Skill, activityId: string) =>
+  stepDown(s.skills[skill].level, s.eased[activityId] ?? 0);
 
 /** The shared quest starts fresh every Monday. */
 export const questThisWeek = (s: Pick<Data, 'questProgress' | 'questWeek'>) =>
@@ -98,10 +103,25 @@ export const useStore = create<Data & Actions>()(
       submitAnswer: (attempt) => {
         const s = get();
         const today = toDay(new Date());
-        const gained = xpForAnswer(attempt.correct);
+        const { activityId: id, skill } = attempt;
+        const progress = s.skills[skill];
+        const played = levelFor(s, skill, id);
+        const harder = played > progress.tried;
+        const gained = xpForAnswer(attempt.correct) + (harder ? XP.harder : 0);
+        const previous = s.answerAttempts.findLast((a) => a.activityId === id);
+        const next = afterAnswer(progress, {
+          correct: attempt.correct,
+          retry: previous?.correct === false,
+          eased: Boolean(s.eased[id]),
+        });
+        // Finishing an activity forgets its "easier" steps.
+        const eased = { ...s.eased };
+        if (attempt.correct) delete eased[id];
         set({
           ...recordPlay(s, today),
           xp: s.xp + gained,
+          eased,
+          skills: { ...s.skills, [skill]: { ...next, tried: harder ? played : progress.tried } },
           answerAttempts: [...s.answerAttempts, attempt].slice(-100),
           questWeek: weekStart(today),
           questProgress: Math.min(QUEST_MAX, questThisWeek(s) + (attempt.correct ? 1 : 0)),
@@ -111,11 +131,11 @@ export const useStore = create<Data & Actions>()(
         });
         return gained;
       },
-      awardStyle: (id) => {
-        const s = get();
-        if (s.styledActivities.includes(id)) return;
-        set({ xp: s.xp + XP.newStyle, styledActivities: [...s.styledActivities, id] });
-      },
+      easeActivity: (skill, id) =>
+        set((s) => ({
+          eased: { ...s.eased, [id]: (s.eased[id] ?? 0) + 1 },
+          skills: { ...s.skills, [skill]: { ...s.skills[skill], run: 0 } },
+        })),
       addFriend: (code) => {
         const s = get();
         if (code.trim().toUpperCase() !== DEMO_FRIEND_CODE) return false;

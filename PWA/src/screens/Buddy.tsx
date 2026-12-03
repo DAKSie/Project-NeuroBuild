@@ -1,3 +1,4 @@
+import { AppIcon } from '../components/AppIcon';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSuggestion } from '../app/useBuddy';
@@ -18,9 +19,7 @@ export function Buddy() {
       <HintBubble text={idea?.message ?? null} thinkingLabel={t('Thinking', 'Nag-iisip')} />
       {idea && (
         <p className="rise m-0 flex items-center gap-4 rounded-card bg-surface p-4 text-2xl font-bold">
-          <span aria-hidden="true" className="bob inline-block text-4xl">
-            {SKILLS[idea.skill].icon}
-          </span>
+          <AppIcon name={SKILLS[idea.skill].icon} size={44} className="bob" decorative />
           {t(SKILLS[idea.skill].en, SKILLS[idea.skill].fil)}
         </p>
       )}

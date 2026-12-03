@@ -1,3 +1,4 @@
+import { AppIcon } from './AppIcon';
 import { useEffect, useState } from 'react';
 import { speak, stopSpeaking, type Lang } from '../lib/tts';
 import { Button } from './Button';
@@ -31,7 +32,7 @@ export function TTSButton({ text, lang, label, fallbackNote, soundOn = true }: P
   return (
     <div className="flex flex-col gap-2">
       <Button variant="secondary" onClick={play}>
-        <span aria-hidden="true">🔊</span>
+        <AppIcon name="speaker" decorative />
         {label}
       </Button>
       {word >= 0 && (

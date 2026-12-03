@@ -1,3 +1,4 @@
+import { AppIcon } from '../components/AppIcon';
 import { useState } from 'react';
 import { useT } from '../app/useT';
 import { AvatarTag } from '../components/AvatarTag';
@@ -37,17 +38,14 @@ export function Me() {
           return (
             <li key={skill} className="rounded-card bg-surface p-3">
               <span className="block font-bold">
-                <span aria-hidden="true">{SKILLS[skill].icon} </span>
-                {name}
+                <AppIcon name={SKILLS[skill].icon} size={24} decorative /> {name}
               </span>
               <span role="img" aria-label={`${n} ${t('stars', 'bituin')}`} className="text-2xl">
                 {n === 0 ? (
-                  <span className="bob inline-block text-ink-2">☆</span>
+                  <AppIcon name="starEmpty" className="bob text-ink-2" decorative />
                 ) : (
                   Array.from({ length: n }, (_, i) => (
-                    <span key={i} className="pop inline-block">
-                      ⭐
-                    </span>
+                    <AppIcon key={i} name="star" className="pop" decorative />
                   ))
                 )}
               </span>
@@ -60,9 +58,9 @@ export function Me() {
       <ol className="m-0 grid list-none grid-cols-7 gap-1 p-0 text-center text-sm">
         {days.map((day) => {
           const mark = state.playedDates.includes(day)
-            ? { icon: '🌱', name: t('played', 'naglaro') }
+            ? { icon: 'streak' as const, name: t('played', 'naglaro') }
             : state.frozenDates.includes(day)
-              ? { icon: '❄️', name: t('freeze day', 'araw ng pahinga') }
+              ? { icon: 'freeze' as const, name: t('freeze day', 'araw ng pahinga') }
               : null;
           return (
             <li
@@ -73,22 +71,18 @@ export function Me() {
               }`}
             >
               {Number(day.slice(-2))}
-              {mark && (
-                <span role="img" aria-label={mark.name}>
-                  {mark.icon}
-                </span>
-              )}
+              {mark && <AppIcon name={mark.icon} size={22} label={mark.name} />}
             </li>
           );
         })}
       </ol>
       <p className="m-0 text-sm">
-        <span aria-hidden="true">🌱 </span>
-        {t('played', 'naglaro')} · <span aria-hidden="true">❄️ </span>
+        <AppIcon name="streak" size={22} decorative /> {t('played', 'naglaro')} ·{' '}
+        <AppIcon name="freeze" size={22} decorative />{' '}
         {t('freeze day: your streak rests safely', 'araw ng pahinga: ligtas ang sunod-sunod mo')}
       </p>
       <Button variant="secondary" onClick={() => setComfort(true)}>
-        <span aria-hidden="true">🎛️</span>
+        <AppIcon name="settings" decorative />
         {t('Comfort menu', 'Menu ng ginhawa')}
       </Button>
       {comfort && <ComfortSheet onClose={() => setComfort(false)} />}

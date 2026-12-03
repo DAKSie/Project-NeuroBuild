@@ -6,7 +6,7 @@ database or real AI calls.
 
 ## Run
 
-Needs Node 22.12 or newer and pnpm. Run everything from the `PWA/` folder.
+Needs Node 22.18 or newer and pnpm. Run everything from the `PWA/` folder.
 
 ```
 pnpm install
@@ -42,6 +42,15 @@ path setting are needed, and a subfolder works.
    when offline, fall back to `mockBuddy`.
 5. Add that fallback in `src/app/useBuddy.ts`; the mock never rejects, so none exists yet.
 6. Send no names or free text. Answers stay checked by `src/lib/check.ts`.
+
+## Icons and fonts
+
+- Icons are listed by meaning in `src/lib/icons.ts` and drawn only through `AppIcon`. They come
+  from the Iconify API on the first visit and are then cached for offline use.
+- `pnpm icons:check` verifies every name. It runs before each build; if Iconify cannot be reached
+  it warns and lets the build continue.
+- Fonts are bundled and precached. Activity text changes font by level (`src/lib/activityFont.ts`);
+  the level rules are in `src/lib/level.ts`. Licenses are in `CREDITS.md`.
 
 ## What is mocked
 

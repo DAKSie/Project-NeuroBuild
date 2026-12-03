@@ -1,5 +1,7 @@
+import type { IconName } from '../lib/icons';
+import { AppIcon } from './AppIcon';
 interface Props {
-  icon: string;
+  icon: IconName;
   accent: string;
   label: string;
 }
@@ -11,7 +13,7 @@ export function Chip({ icon, accent, label }: Props) {
       className="inline-flex items-center gap-2 rounded-full border-2 bg-surface px-4 py-1 font-bold"
       style={{ borderColor: accent }}
     >
-      <span aria-hidden="true">{icon}</span>
+      <AppIcon name={icon} size={24} decorative />
       {label}
     </span>
   );

@@ -12,6 +12,5 @@
   /* Comfort settings: overwritten live by the app. */
   --font-scale: 1;
   --letter-spacing: 0.05em;
-  --reading-font: 'Lexend', sans-serif;
   --tint: transparent;
 }

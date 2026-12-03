@@ -1,9 +1,10 @@
+import { AppIcon } from '../components/AppIcon';
 import { useT } from '../app/useT';
 import { ProgressBar } from '../components/ProgressBar';
 import { TopBar } from '../components/TopBar';
 import { QUEST_MAX } from '../lib/xp';
 import { ACHIEVEMENTS } from '../mock/achievements';
-import { avatarEmoji } from '../mock/avatars';
+import { avatarIcon } from '../mock/avatars';
 import { questThisWeek, useStore } from '../store/useStore';
 
 export function TeamQuest() {
@@ -17,7 +18,7 @@ export function TeamQuest() {
       <TopBar title={t('Team quest', 'Misyon ng tropa')} />
       <ProgressBar value={progress} max={QUEST_MAX} label={t('Together', 'Sama-sama')} />
       <p className="m-0 text-sm">
-        <span aria-hidden="true">🔁 </span>
+        <AppIcon name="refresh" size={24} decorative />{' '}
         {t('A fresh quest starts every Monday.', 'May bagong misyon tuwing Lunes.')}
       </p>
       <ul className="m-0 flex list-none flex-col gap-2 p-0">
@@ -30,9 +31,12 @@ export function TeamQuest() {
                 open ? 'border-success bg-surface' : 'border-dashed border-line'
               }`}
             >
-              <span aria-hidden="true" className={`text-3xl ${open ? 'pop inline-block' : ''}`}>
-                {open ? a.icon : '🔒'}
-              </span>
+              <AppIcon
+                name={open ? a.icon : 'lock'}
+                size={36}
+                className={open ? 'pop' : ''}
+                decorative
+              />
               <span>
                 <span className="block font-bold">{t(a.en, a.fil)}</span>
                 <span className="block text-sm text-ink-2">
@@ -49,9 +53,12 @@ export function TeamQuest() {
       <ul className="m-0 grid list-none grid-cols-3 gap-2 p-0">
         {team.map((member, i) => (
           <li key={member.id} className="flex flex-col items-center gap-1 text-center text-sm">
-            <span aria-hidden="true" className={`text-4xl ${i === 0 ? 'bob inline-block' : ''}`}>
-              {avatarEmoji(member.avatar)}
-            </span>
+            <AppIcon
+              name={avatarIcon(member.avatar)}
+              size={44}
+              className={i === 0 ? 'bob' : ''}
+              decorative
+            />
             {member.nickname}
           </li>
         ))}

@@ -1,3 +1,4 @@
+import { AppIcon } from '../components/AppIcon';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useT } from '../app/useT';
@@ -64,9 +65,7 @@ export function Friends() {
           </div>
         ))}
       <Link to="/team-quest" className={buttonClass('secondary')}>
-        <span aria-hidden="true" className="bob inline-block">
-          🤝
-        </span>
+        <AppIcon name="teamQuest" className="bob" decorative />
         {t('Team quest', 'Misyon ng tropa')}
       </Link>
       <form

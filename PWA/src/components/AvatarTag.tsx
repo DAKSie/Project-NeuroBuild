@@ -1,4 +1,5 @@
-import { avatarEmoji, type AvatarId } from '../mock/avatars';
+import { AppIcon } from './AppIcon';
+import { avatarIcon, type AvatarId } from '../mock/avatars';
 
 interface Props {
   avatar: AvatarId;
@@ -11,9 +12,9 @@ export function AvatarTag({ avatar, nickname, note }: Props) {
     <span className="flex items-center gap-3">
       <span
         aria-hidden="true"
-        className="grid size-14 shrink-0 place-items-center rounded-full border-[1.5px] border-line bg-bg text-3xl"
+        className="grid size-14 shrink-0 place-items-center rounded-full border-[1.5px] border-line bg-bg"
       >
-        {avatarEmoji(avatar)}
+        <AppIcon name={avatarIcon(avatar)} size={36} decorative />
       </span>
       <span>
         <span className="block font-bold">{nickname}</span>

@@ -1,3 +1,4 @@
+import { AppIcon } from '../components/AppIcon';
 import { useState } from 'react';
 import { useActivity, useFinish } from '../app/useActivity';
 import { useT } from '../app/useT';
@@ -29,9 +30,7 @@ export function NumberLinePlay() {
         fallbackNote={t('No voice right now. Read along:', 'Walang boses ngayon. Sabayan:')}
       />
       <p className="m-0">
-        <span aria-hidden="true" className="bob inline-block">
-          👉{' '}
-        </span>
+        <AppIcon name="pointer" decorative />{' '}
         {t('Slide the balloon along the line.', 'Ilipat ang lobo sa linya.')}
       </p>
       <NumberLine value={value} onChange={setValue} label={question} />

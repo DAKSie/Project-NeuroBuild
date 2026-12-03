@@ -11,7 +11,7 @@ import { PhraseChip } from '../components/PhraseChip';
 import { ProgressBar } from '../components/ProgressBar';
 import { Sheet } from '../components/Sheet';
 import { StreakChip } from '../components/StreakChip';
-import { TEXT_STYLES, TextBlock } from '../components/TextBlock';
+import { TextBlock } from '../components/TextBlock';
 import { TopBar } from '../components/TopBar';
 import { TraceCanvas } from '../components/TraceCanvas';
 import { TTSButton } from '../components/TTSButton';
@@ -39,22 +39,22 @@ export default function Gallery() {
         <XPChip xp={120} />
         <StreakChip days={3} label="days" />
       </div>
-      <ActivityCard to="." icon="📖" title="Reading" subtitle="A short story" />
+      <ActivityCard to="." icon="reading" title="Reading" subtitle="A short story" />
       <BuddyAvatar idle />
       <NumberLine value={spot} onChange={setSpot} label="Number line" />
       <TraceCanvas guide={TRACES[0].strokes} drawn={ink} onChange={setInk} label="Trace pad" />
       <HintBubble text={null} thinkingLabel="Thinking" />
       <HintBubble text="What do you see first?" thinkingLabel="Thinking" />
-      {TEXT_STYLES.map((s) => (
-        <TextBlock key={s} textStyle={s}>
-          The cat sat on the mat. ({s})
+      {([1, 2, 3] as const).map((level) => (
+        <TextBlock key={level} level={level}>
+          The cat sat on the mat. ({level})
         </TextBlock>
       ))}
       <TTSButton text="The cat sat." lang="en" label="Hear it" fallbackNote="Read along:" />
       <ProgressBar value={6} max={10} label="Team quest" />
       <AvatarTag avatar="fox" nickname="Sunny Otter" />
       <PhraseChip onClick={() => undefined}>Nice try!</PhraseChip>
-      <BottomNav items={[{ to: '/', icon: '🏠', label: 'Home' }]} />
+      <BottomNav items={[{ to: '/', icon: 'home', label: 'Home' }]} />
       {sheet && (
         <Sheet label="Demo sheet" onClose={() => setSheet(false)}>
           <p>Tap outside or press Escape to close.</p>

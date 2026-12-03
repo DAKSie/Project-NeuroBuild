@@ -123,12 +123,16 @@ test('reset demo is reachable from the keyboard; demo tips open', () => {
   expect(useStore.getState()).toMatchObject({ onboarded: false, consent: false });
 });
 
-test('the text style cycles and can come back to wide', () => {
+test('a harder level pays +3 XP once and can be made easier', () => {
   signIn();
+  const { skills } = useStore.getState();
+  useStore.setState({ skills: { ...skills, reading: { ...skills.reading, level: 2 } } });
   open('/play/reading');
-  for (let i = 0; i < 4; i++) {
-    fireEvent.click(screen.getByRole('button', { name: /Try a new style/ }));
-  }
-  expect(useStore.getState().comfortSettings.textStyle).toBe('wide');
-  expect(useStore.getState().xp).toBe(43);
+  expect(screen.getByText('Growing')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Make it easier' }));
+  expect(screen.getByText('Starter')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Make it easier' })).toBeNull();
+  const answer = { activityId: 'read-en-2', skill: 'reading', correct: true } as const;
+  expect(useStore.getState().submitAnswer(answer)).toBe(18);
+  expect(useStore.getState().submitAnswer(answer)).toBe(15);
 });

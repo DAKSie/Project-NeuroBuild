@@ -1,3 +1,4 @@
+import { AppIcon } from './AppIcon';
 import type { ReactNode } from 'react';
 
 interface Props {
@@ -16,7 +17,7 @@ export function Choice({ name, checked, onChange, children }: Props) {
       }`}
     >
       <input type="radio" name={name} checked={checked} onChange={onChange} className="sr-only" />
-      {checked && <span aria-hidden="true">✓</span>}
+      {checked && <AppIcon name="check" size={20} decorative />}
       {children}
     </label>
   );

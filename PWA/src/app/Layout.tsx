@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { Navigate, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { BottomNav } from '../components/BottomNav';
-import { READING_FONT } from '../components/TextBlock';
 import { useStore, type Tint } from '../store/useStore';
 import { useT } from './useT';
 
@@ -30,7 +29,6 @@ export function Layout() {
     const { style } = document.documentElement;
     style.setProperty('--font-scale', String(comfort.fontScale));
     style.setProperty('--letter-spacing', `${comfort.letterSpacing}em`);
-    style.setProperty('--reading-font', READING_FONT[comfort.textStyle]);
     style.setProperty('--tint', TINT_COLORS[comfort.tint]);
   }, [comfort]);
 
@@ -46,10 +44,10 @@ export function Layout() {
       {TAB_ROUTES.includes(pathname) && (
         <BottomNav
           items={[
-            { to: '/home', icon: '🏠', label: t('Home', 'Simula') },
-            { to: '/buddy', icon: '🎈', label: t('Play', 'Laro') },
-            { to: '/friends', icon: '🤝', label: t('Friends', 'Kaibigan') },
-            { to: '/me', icon: '🌟', label: t('Me', 'Ako') },
+            { to: '/home', icon: 'home', label: t('Home', 'Simula') },
+            { to: '/buddy', icon: 'play', label: t('Play', 'Laro') },
+            { to: '/friends', icon: 'friends', label: t('Friends', 'Kaibigan') },
+            { to: '/me', icon: 'me', label: t('Me', 'Ako') },
           ]}
         />
       )}

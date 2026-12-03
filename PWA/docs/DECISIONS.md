@@ -32,3 +32,17 @@
 - **Star map** shows one star per finished activity of a skill, with no numbers.
 - **Co-play, friend approval, block and report** are mocked on the device. A friend added by code
   stays "waiting for a grown-up". Team quest is reached from Home and Friends (not the bottom bar).
+- **Icons come from the Iconify API** (per the icons patch), the one exception to "no network
+  calls". Requests carry only icon names, but the host sees the device's IP address on first load.
+- **Icon offline cache:** the first visit fetches icons before the service worker is in control, so
+  the app also writes those replies into the same cache. Only the main API host is used.
+- **Levels:** a correct answer, or coming back to a missed activity, counts toward moving up (3 in a
+  row). A first-try miss breaks the run; two in a row move down one level. "Make it easier" lasts
+  until that activity is answered correctly, and eased answers neither raise nor lower the level.
+- **+3 XP** is paid when an answer is first given at a level harder than any tried in that skill.
+- **Letter spacing** per level is shifted by the comfort slider (its default gives the level's own
+  value). The comfort preview uses the reading level.
+- **Traced letter:** the level font applies to the letter in the handwriting prompt. The guide path
+  on the pad is fixed strokes, so it looks the same at every level.
+- **Level names** are the only thing shown to the child; font names appear only in code and credits.
+- **No UI credits line:** both icon sets are MIT licensed, which needs no on-screen attribution.

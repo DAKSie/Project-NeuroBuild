@@ -1,5 +1,6 @@
+import type { ReactNode } from 'react';
 interface Props {
-  children: string;
+  children: ReactNode;
   onClick: () => void;
   label?: string;
 }

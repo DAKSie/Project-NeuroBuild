@@ -1,21 +1,18 @@
 import type { ReactNode } from 'react';
+import { getActivityFont, type Level } from '../lib/activityFont';
 
-export const TEXT_STYLES = ['wide', 'standard', 'italic', 'cursive'] as const;
-export type TextStyle = (typeof TEXT_STYLES)[number];
+interface Props {
+  level: Level;
+  item?: number;
+  children: ReactNode;
+}
 
-export const READING_FONT: Record<TextStyle, string> = {
-  wide: "'Lexend', sans-serif",
-  standard: "'Inter', sans-serif",
-  italic: "'Inter', sans-serif",
-  cursive: "'Playpen Sans', cursive",
-};
-
-export function TextBlock({ textStyle, children }: { textStyle: TextStyle; children: ReactNode }) {
+export function TextBlock({ level, item, children }: Props) {
   return (
     <p
-      className="text-block m-0 rounded-card border-[1.5px] border-line bg-surface p-4"
-      data-style={textStyle}
-      style={{ fontFamily: READING_FONT[textStyle] }}
+      className="m-0 rounded-card border-[1.5px] border-line bg-surface p-4 leading-[1.7]"
+      data-level={level}
+      style={getActivityFont(level, item)}
     >
       {children}
     </p>
