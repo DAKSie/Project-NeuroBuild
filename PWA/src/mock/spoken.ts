@@ -2,11 +2,10 @@
  * Every fixed line the app speaks, with the file name its recording uses.
  * The audio tools record from this list, and the voice layer looks clips up in it.
  */
-import { syllables } from '../lib/syllables';
 import type { Lang } from '../lib/tts';
 import { READING } from './activities';
 import { HINTS, IDEAS, PRACTICE, QUESTIONS } from './lines';
-import { SKILL_ITEMS, spokenText } from './skills';
+import { SKILL_ITEMS, heardText, spokenText } from './skills';
 import { BUILD_WORDS, SENTENCES } from './underline';
 
 export interface Clip {
@@ -36,13 +35,14 @@ function collect(): Clip[] {
     a.hints.forEach((h, i) => add(`${a.id}-hint-${i + 1}`, a.language, h));
   }
   for (const s of SENTENCES) {
-    const parts = syllables(s.target);
     add(s.id, s.language, s.sentence);
-    add(`${s.id}-slow`, s.language, parts.join('. '), { syllables: parts, slow: true });
+    add(`${s.id}-slow`, s.language, s.target, { slow: true });
     add(`${s.id}-word`, s.language, s.target);
   }
   for (const item of SKILL_ITEMS) {
     add(item.id, item.language, spokenText(item));
+    const heard = heardText(item);
+    if (heard) add(`${item.id}-heard`, item.language, heard);
     if (item.answer.length > 1) add(`${item.id}-answer`, item.language, item.answer);
     if (item.rest) add(`${item.id}-rest`, item.language, item.rest);
     if (item.kind === 'chunk') {

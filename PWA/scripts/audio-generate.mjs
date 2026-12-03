@@ -1,9 +1,8 @@
 // Records every item with Azure Speech, at build time only. See docs/VOICE.md.
 import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { syllables } from '../src/lib/syllables.ts';
 import { READING } from '../src/mock/activities.ts';
-import { SKILL_ITEMS, spokenText } from '../src/mock/skills.ts';
+import { SKILL_ITEMS, heardText, spokenText } from '../src/mock/skills.ts';
 import { SENTENCES } from '../src/mock/underline.ts';
 
 const { AZURE_TTS_KEY: key, AZURE_TTS_REGION: region } = process.env;
@@ -23,14 +22,18 @@ Details are in docs/VOICE.md.`);
 }
 
 const escape = (s) => s.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]);
-const bySyllable = (word) => syllables(word).map(escape).join('<break time="350ms"/>');
 
 const jobs = [
   ...READING.map((a) => ({ id: a.id, lang: a.language, ssml: escape(`${a.story} ${a.question}`) })),
   ...SKILL_ITEMS.map((i) => ({ id: i.id, lang: i.language, ssml: escape(spokenText(i)) })),
+  ...SKILL_ITEMS.filter(heardText).map((i) => ({
+    id: `${i.id}-heard`,
+    lang: i.language,
+    ssml: escape(heardText(i)),
+  })),
   ...SENTENCES.flatMap((s) => [
     { id: s.id, lang: s.language, ssml: escape(s.sentence) },
-    { id: `${s.id}-slow`, lang: s.language, ssml: bySyllable(s.target) },
+    { id: `${s.id}-slow`, lang: s.language, ssml: escape(s.target) },
   ]),
 ];
 

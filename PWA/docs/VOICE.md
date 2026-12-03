@@ -7,6 +7,8 @@ All speech goes through `src/lib/voice.ts`, in this order:
 3. **Device voice** (`speechSynthesis`): a voice whose language starts with `fil` or `tl`.
 4. **No voice:** a message, syllables with a moving highlight, and the buddy mouthing along.
 
+"Hear it" reads only the sentence on screen. "Slowly" is the whole word at a slower rate.
+
 Clips are matched to what is spoken through `src/mock/spoken.ts`. The list of files is read when
 the app is built or the dev server starts.
 

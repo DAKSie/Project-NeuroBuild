@@ -39,7 +39,7 @@ export function stop() {
   stopSpeaking();
 }
 
-function browserVoice(text: string, lang: Lang, onFail?: () => void): Played {
+function browserVoice(text: string, lang: Lang, { slow, onFail }: PlayOptions): Played {
   const synth = typeof window === 'undefined' ? undefined : window.speechSynthesis;
   // Some browsers load voices late: wait for them once, then give up politely.
   if (synth && !synth.getVoices().length && 'addEventListener' in synth) {
@@ -48,19 +48,19 @@ function browserVoice(text: string, lang: Lang, onFail?: () => void): Played {
       if (done) return;
       done = true;
       synth.removeEventListener('voiceschanged', go);
-      if (!speak(text, lang, onFail)) onFail?.();
+      if (!speak(text, lang, onFail, slow)) onFail?.();
     };
     synth.addEventListener('voiceschanged', go);
     setTimeout(go, VOICE_WAIT_MS);
     return 'voice';
   }
-  return speak(text, lang, onFail) ? 'voice' : 'none';
+  return speak(text, lang, onFail, slow) ? 'voice' : 'none';
 }
 
 export function play(text: string, lang: Lang, { slow, onFail }: PlayOptions = {}): Played {
   stop();
   const files = recordingsFor(text, lang, slow);
-  if (!files.length) return browserVoice(text, lang, onFail);
+  if (!files.length) return browserVoice(text, lang, { slow, onFail });
 
   const attempt = (index: number) => {
     const clip = new Audio(`${import.meta.env.BASE_URL}audio/${files[index]}`);
@@ -71,7 +71,7 @@ export function play(text: string, lang: Lang, { slow, onFail }: PlayOptions = {
       failed = true;
       if (index + 1 < files.length) return attempt(index + 1);
       announce(false);
-      if (browserVoice(text, lang, onFail) === 'none') onFail?.();
+      if (browserVoice(text, lang, { slow, onFail }) === 'none') onFail?.();
     };
     clip.onended = () => audio === clip && announce(false);
     clip.onerror = next;
@@ -86,7 +86,7 @@ export function play(text: string, lang: Lang, { slow, onFail }: PlayOptions = {
  * For lines nobody asked to hear (hints, suggestions). Browsers only allow speech after a tap,
  * and with sound off the buddy just mouths the words.
  */
-export function sayUnprompted(text: string, lang: Lang, soundOn: boolean) {
-  if (soundOn && navigator.userActivation?.hasBeenActive !== false) play(text, lang);
+export function sayUnprompted(text: string, lang: Lang, soundOn: boolean, slow?: boolean) {
+  if (soundOn && navigator.userActivation?.hasBeenActive !== false) play(text, lang, { slow });
   else simulateSpeech(text);
 }

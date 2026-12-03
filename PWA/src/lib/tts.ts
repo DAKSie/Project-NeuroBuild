@@ -45,7 +45,7 @@ export function simulateSpeech(text: string) {
 }
 
 /** Returns false when there is no suitable voice, so the caller can show a visual fallback. */
-export function speak(text: string, lang: Lang, onError?: () => void): boolean {
+export function speak(text: string, lang: Lang, onError?: () => void, slow?: boolean): boolean {
   const s = synth();
   const voice = s && findVoice(s.getVoices(), lang);
   if (!s || !voice) {
@@ -56,7 +56,7 @@ export function speak(text: string, lang: Lang, onError?: () => void): boolean {
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.voice = voice;
   utterance.lang = voice.lang;
-  utterance.rate = 0.85;
+  utterance.rate = slow ? 0.55 : 0.85;
   // A newer line replaces this one, so only the latest may end the talking.
   const finish = () => current === utterance && announce(false);
   utterance.onend = finish;

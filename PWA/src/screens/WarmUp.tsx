@@ -5,7 +5,7 @@ import { Button } from '../components/Button';
 import { GAME_SCREENS } from '../components/games';
 import { ProgressBar } from '../components/ProgressBar';
 import { TopBar } from '../components/TopBar';
-import { TTSButton } from '../components/TTSButton';
+import { ItemAudio } from '../components/ItemAudio';
 import { pickItem, type Kind, type Tag } from '../mock/skills';
 import { trackBand, useStore } from '../store/useStore';
 
@@ -26,7 +26,6 @@ export function shiftsFrom(results: { tag: Tag; ok: boolean }[]) {
 export function WarmUp() {
   const t = useT();
   const navigate = useNavigate();
-  const language = useStore((s) => s.language);
   const [results, setResults] = useState<{ tag: Tag; ok: boolean }[]>([]);
   const [items] = useState(() =>
     PLAN.map((kind) => {
@@ -59,12 +58,7 @@ export function WarmUp() {
           }}
         />
       </div>
-      <TTSButton
-        key={item.id}
-        text={item.kind === 'flash' ? item.prompt : `${item.prompt} ${item.ttsText}`}
-        lang={language}
-        label={t('Hear it', 'Pakinggan')}
-      />
+      <ItemAudio key={item.id} item={item} />
       <Button variant="secondary" onClick={() => leave(results)}>
         {t('Skip for now', 'Laktawan muna')}
       </Button>

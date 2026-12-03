@@ -13,7 +13,6 @@ import { TTSButton } from '../components/TTSButton';
 import { useMoodOnOpen } from '../hooks/useBuddyMood';
 import { getActivityFont } from '../lib/activityFont';
 import { checkSpelling, normalizeWord, type Spelling } from '../lib/check';
-import { syllables } from '../lib/syllables';
 import { findSentence, pickSentence, type Sentence } from '../mock/underline';
 import { levelFor, themeOf, trackBand, useStore } from '../store/useStore';
 
@@ -51,7 +50,6 @@ function Detective({ item }: { item: Sentence }) {
   const [started] = useState(() => Date.now());
   useMoodOnOpen('idle');
   const question = t('Which word has the line under it?', 'Aling salita ang may guhit sa ilalim?');
-  const slowly = syllables(item.target).join('. ');
   // After three tries from memory, the sentence comes back to copy.
   const showAgain = mode === 'recall' && tries >= 3;
   const visible = !hidden || showAgain;
@@ -75,7 +73,7 @@ function Detective({ item }: { item: Sentence }) {
       if (result.result === 'miss') s.tryTrack('ORTHO', 'hardMiss');
       // Effort XP for the first try, however it went.
       if (tries === 0) s.submitAnswer({ activityId: item.id, skill: 'reading', correct: false });
-      if (tries === 0) say(slowly);
+      if (tries === 0) say(item.target, true);
       if (tries >= 2) setTiles(true);
       setTries(tries + 1);
       return;
@@ -124,7 +122,7 @@ function Detective({ item }: { item: Sentence }) {
       <div className="flex flex-col gap-2">
         <TTSButton text={item.sentence} lang={item.language} label={t('Hear it', 'Pakinggan')} />
         <TTSButton
-          text={slowly}
+          text={item.target}
           lang={item.language}
           slow
           label={t('Word slowly', 'Dahan-dahan')}

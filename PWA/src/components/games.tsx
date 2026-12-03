@@ -20,7 +20,7 @@ export interface GameProps {
 
 const useSay = (item: SkillItem) => {
   const soundOn = useStore((s) => s.comfortSettings.soundOn);
-  return (text: string) => void (soundOn && play(text, item.language));
+  return (text: string, slow?: boolean) => void (soundOn && play(text, item.language, { slow }));
 };
 
 /** Three equal, centered answer buttons. */
@@ -43,7 +43,6 @@ function Answers({
           style={getActivityFont(level)}
           onClick={() => onPick(o.text)}
         >
-          {o.icon && <AppIcon name={o.icon} size={44} decorative />}
           {o.text}
         </Button>
       ))}
@@ -51,22 +50,19 @@ function Answers({
   );
 }
 
-const stretch = (word: string) => word.replace(/[aeiou]/i, (v) => v.repeat(4));
-
 function Rhyme({ item, level, onDone }: GameProps) {
   const say = useSay(item);
   return (
     <>
       <ActivityText text={item.prompt} level={level} />
-      <AppIcon name={item.icon} size={72} className="self-center" label={item.ttsText} />
       <Answers
         options={item.options}
         level={level}
         onPick={(picked) => {
-          // On a miss the buddy says both words slowly, stretching the ending.
+          // On a miss the buddy says both words again, slowly.
           if (picked !== item.answer) {
             // Spoken after the screen changes, which stops any earlier speech.
-            setTimeout(() => say(`${stretch(item.ttsText)}. ${stretch(picked)}.`), 300);
+            setTimeout(() => say(`${item.ttsText}. ${picked}.`, true), 300);
           }
           onDone(picked === item.answer);
         }}

@@ -26,9 +26,9 @@ export function useSuggestion(skip = 0): Suggestion | null {
 }
 
 /** Says a buddy line aloud, or mouths it silently when sound is off. */
-export function say(text: string) {
+export function say(text: string, slow?: boolean) {
   const { language, comfortSettings } = useStore.getState();
-  sayUnprompted(text, language, comfortSettings.soundOn);
+  sayUnprompted(text, language, comfortSettings.soundOn, slow);
 }
 
 /** Thinking while the line is on its way, then talking. `after` delays the thinking face. */

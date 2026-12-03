@@ -498,9 +498,12 @@ function spread(items: SkillItem[]): SkillItem[] {
 
 export const SKILL_ITEMS: SkillItem[] = LANGS.flatMap(itemsFor);
 
-/** What "Hear it" says for an item, and so what its recording holds. A flashed word is not given away. */
-export const spokenText = (i: SkillItem) =>
-  i.kind === 'chunk' ? i.ttsText : i.kind === 'flash' ? i.prompt : `${i.prompt} ${i.ttsText}`;
+/** What "Hear it" says: the sentence on screen, nothing tacked on after it. */
+export const spokenText = (i: SkillItem) => (i.kind === 'chunk' ? i.ttsText : i.prompt);
+
+/** Games that cannot be played without hearing something that is not written. */
+export const heardText = (i: SkillItem) =>
+  i.kind === 'looks' || i.kind === 'blend' || i.kind === 'blendrace' ? i.ttsText : undefined;
 
 export const findItem = (id: string) => SKILL_ITEMS.find((i) => i.id === id);
 

@@ -1,6 +1,8 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { MicButton } from '../components/MicButton';
+import { SKILL_ITEMS, spokenText } from '../mock/skills';
+import { CLIPS } from '../mock/spoken';
 import { useStore } from '../store/useStore';
 import {
   afterQuiet,
@@ -202,4 +204,11 @@ test('real speech is matched; demo mode is labelled when switched on', () => {
   useStore.getState().setComfort({ demoMode: true });
   myTurn();
   expect(screen.getByText('Demo mode: pretend listening')).toBeTruthy();
+});
+
+test('"Hear it" reads only the sentence, and slow clips are whole words', () => {
+  for (const item of SKILL_ITEMS.filter((i) => i.kind !== 'chunk')) {
+    expect(spokenText(item)).toBe(item.prompt);
+  }
+  for (const clip of CLIPS.filter((c) => c.slow)) expect(clip.text).toMatch(/^\p{L}+$/u);
 });

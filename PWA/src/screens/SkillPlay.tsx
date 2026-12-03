@@ -5,8 +5,8 @@ import { useT } from '../app/useT';
 import { GAME_SCREENS } from '../components/games';
 import { LevelRow } from '../components/LevelRow';
 import { TopBar } from '../components/TopBar';
-import { TTSButton } from '../components/TTSButton';
-import { findItem, GAMES, pickItem, spokenText, type Kind, type SkillItem } from '../mock/skills';
+import { ItemAudio } from '../components/ItemAudio';
+import { findItem, GAMES, pickItem, type Kind, type SkillItem } from '../mock/skills';
 import { levelFor, trackBand, useStore } from '../store/useStore';
 
 export function SkillPlay() {
@@ -53,7 +53,7 @@ function Play({ item }: { item: SkillItem }) {
       <TopBar title={t(GAMES[item.kind].en, GAMES[item.kind].fil)} />
       <LevelRow skill="reading" activityId={item.id} />
       <Game item={item} level={level} onDone={done} />
-      <TTSButton text={spokenText(item)} lang={item.language} label={t('Hear it', 'Pakinggan')} />
+      <ItemAudio item={item} />
     </div>
   );
 }

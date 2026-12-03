@@ -183,9 +183,6 @@
     "id": "under-en-1-1-slow",
     "lang": "en",
     "text": "cat",
-    "syllables": [
-      "cat"
-    ],
     "slow": true
   },
   {
@@ -202,9 +199,6 @@
     "id": "under-en-1-2-slow",
     "lang": "en",
     "text": "bus",
-    "syllables": [
-      "bus"
-    ],
     "slow": true
   },
   {
@@ -221,9 +215,6 @@
     "id": "under-en-1-3-slow",
     "lang": "en",
     "text": "bag",
-    "syllables": [
-      "bag"
-    ],
     "slow": true
   },
   {
@@ -240,9 +231,6 @@
     "id": "under-en-1-4-slow",
     "lang": "en",
     "text": "sun",
-    "syllables": [
-      "sun"
-    ],
     "slow": true
   },
   {
@@ -259,9 +247,6 @@
     "id": "under-en-1-5-slow",
     "lang": "en",
     "text": "run",
-    "syllables": [
-      "run"
-    ],
     "slow": true
   },
   {
@@ -278,9 +263,6 @@
     "id": "under-en-1-6-slow",
     "lang": "en",
     "text": "map",
-    "syllables": [
-      "map"
-    ],
     "slow": true
   },
   {
@@ -297,9 +279,6 @@
     "id": "under-en-1-7-slow",
     "lang": "en",
     "text": "pig",
-    "syllables": [
-      "pig"
-    ],
     "slow": true
   },
   {
@@ -316,9 +295,6 @@
     "id": "under-en-1-8-slow",
     "lang": "en",
     "text": "cup",
-    "syllables": [
-      "cup"
-    ],
     "slow": true
   },
   {
@@ -335,9 +311,6 @@
     "id": "under-en-2-1-slow",
     "lang": "en",
     "text": "frog",
-    "syllables": [
-      "frog"
-    ],
     "slow": true
   },
   {
@@ -353,11 +326,7 @@
   {
     "id": "under-en-2-2-slow",
     "lang": "en",
-    "text": "bi. ke",
-    "syllables": [
-      "bi",
-      "ke"
-    ],
+    "text": "bike",
     "slow": true
   },
   {
@@ -374,9 +343,6 @@
     "id": "under-en-2-3-slow",
     "lang": "en",
     "text": "song",
-    "syllables": [
-      "song"
-    ],
     "slow": true
   },
   {
@@ -392,11 +358,7 @@
   {
     "id": "under-en-2-4-slow",
     "lang": "en",
-    "text": "ki. te",
-    "syllables": [
-      "ki",
-      "te"
-    ],
+    "text": "kite",
     "slow": true
   },
   {
@@ -412,11 +374,7 @@
   {
     "id": "under-en-2-5-slow",
     "lang": "en",
-    "text": "ga. me",
-    "syllables": [
-      "ga",
-      "me"
-    ],
+    "text": "game",
     "slow": true
   },
   {
@@ -432,11 +390,7 @@
   {
     "id": "under-en-2-6-slow",
     "lang": "en",
-    "text": "te. am",
-    "syllables": [
-      "te",
-      "am"
-    ],
+    "text": "team",
     "slow": true
   },
   {
@@ -453,9 +407,6 @@
     "id": "under-en-2-7-slow",
     "lang": "en",
     "text": "duck",
-    "syllables": [
-      "duck"
-    ],
     "slow": true
   },
   {
@@ -471,11 +422,7 @@
   {
     "id": "under-en-2-8-slow",
     "lang": "en",
-    "text": "tre. e",
-    "syllables": [
-      "tre",
-      "e"
-    ],
+    "text": "tree",
     "slow": true
   },
   {
@@ -491,11 +438,7 @@
   {
     "id": "under-en-3-1-slow",
     "lang": "en",
-    "text": "rab. bit",
-    "syllables": [
-      "rab",
-      "bit"
-    ],
+    "text": "rabbit",
     "slow": true
   },
   {
@@ -511,11 +454,7 @@
   {
     "id": "under-en-3-2-slow",
     "lang": "en",
-    "text": "gar. den",
-    "syllables": [
-      "gar",
-      "den"
-    ],
+    "text": "garden",
     "slow": true
   },
   {
@@ -531,11 +470,7 @@
   {
     "id": "under-en-3-3-slow",
     "lang": "en",
-    "text": "pen. cil",
-    "syllables": [
-      "pen",
-      "cil"
-    ],
+    "text": "pencil",
     "slow": true
   },
   {
@@ -552,9 +487,6 @@
     "id": "under-en-3-4-slow",
     "lang": "en",
     "text": "puppy",
-    "syllables": [
-      "puppy"
-    ],
     "slow": true
   },
   {
@@ -570,11 +502,7 @@
   {
     "id": "under-en-3-5-slow",
     "lang": "en",
-    "text": "mar. ket",
-    "syllables": [
-      "mar",
-      "ket"
-    ],
+    "text": "market",
     "slow": true
   },
   {
@@ -590,12 +518,7 @@
   {
     "id": "under-en-3-6-slow",
     "lang": "en",
-    "text": "gu. i. tar",
-    "syllables": [
-      "gu",
-      "i",
-      "tar"
-    ],
+    "text": "guitar",
     "slow": true
   },
   {
@@ -611,11 +534,7 @@
   {
     "id": "under-en-3-7-slow",
     "lang": "en",
-    "text": "yel. low",
-    "syllables": [
-      "yel",
-      "low"
-    ],
+    "text": "yellow",
     "slow": true
   },
   {
@@ -631,11 +550,7 @@
   {
     "id": "under-en-3-8-slow",
     "lang": "en",
-    "text": "doc. tor",
-    "syllables": [
-      "doc",
-      "tor"
-    ],
+    "text": "doctor",
     "slow": true
   },
   {
@@ -651,11 +566,7 @@
   {
     "id": "under-en-4-1-slow",
     "lang": "en",
-    "text": "but. terfly",
-    "syllables": [
-      "but",
-      "terfly"
-    ],
+    "text": "butterfly",
     "slow": true
   },
   {
@@ -671,12 +582,7 @@
   {
     "id": "under-en-4-2-slow",
     "lang": "en",
-    "text": "vol. ca. no",
-    "syllables": [
-      "vol",
-      "ca",
-      "no"
-    ],
+    "text": "volcano",
     "slow": true
   },
   {
@@ -692,11 +598,7 @@
   {
     "id": "under-en-4-3-slow",
     "lang": "en",
-    "text": "lib. rary",
-    "syllables": [
-      "lib",
-      "rary"
-    ],
+    "text": "library",
     "slow": true
   },
   {
@@ -712,11 +614,7 @@
   {
     "id": "under-en-4-4-slow",
     "lang": "en",
-    "text": "blan. ket",
-    "syllables": [
-      "blan",
-      "ket"
-    ],
+    "text": "blanket",
     "slow": true
   },
   {
@@ -732,12 +630,7 @@
   {
     "id": "under-en-4-5-slow",
     "lang": "en",
-    "text": "ra. in. bow",
-    "syllables": [
-      "ra",
-      "in",
-      "bow"
-    ],
+    "text": "rainbow",
     "slow": true
   },
   {
@@ -753,12 +646,7 @@
   {
     "id": "under-en-4-6-slow",
     "lang": "en",
-    "text": "bas. ket. ball",
-    "syllables": [
-      "bas",
-      "ket",
-      "ball"
-    ],
+    "text": "basketball",
     "slow": true
   },
   {
@@ -774,12 +662,7 @@
   {
     "id": "under-en-4-7-slow",
     "lang": "en",
-    "text": "e. lep. hant",
-    "syllables": [
-      "e",
-      "lep",
-      "hant"
-    ],
+    "text": "elephant",
     "slow": true
   },
   {
@@ -795,11 +678,7 @@
   {
     "id": "under-en-4-8-slow",
     "lang": "en",
-    "text": "com. pass",
-    "syllables": [
-      "com",
-      "pass"
-    ],
+    "text": "compass",
     "slow": true
   },
   {
@@ -815,13 +694,7 @@
   {
     "id": "under-en-5-1-slow",
     "lang": "en",
-    "text": "di. no. sa. ur",
-    "syllables": [
-      "di",
-      "no",
-      "sa",
-      "ur"
-    ],
+    "text": "dinosaur",
     "slow": true
   },
   {
@@ -837,13 +710,7 @@
   {
     "id": "under-en-5-2-slow",
     "lang": "en",
-    "text": "te. les. co. pe",
-    "syllables": [
-      "te",
-      "les",
-      "co",
-      "pe"
-    ],
+    "text": "telescope",
     "slow": true
   },
   {
@@ -859,12 +726,7 @@
   {
     "id": "under-en-5-3-slow",
     "lang": "en",
-    "text": "sche. du. le",
-    "syllables": [
-      "sche",
-      "du",
-      "le"
-    ],
+    "text": "schedule",
     "slow": true
   },
   {
@@ -880,13 +742,7 @@
   {
     "id": "under-en-5-4-slow",
     "lang": "en",
-    "text": "ca. ter. pil. lar",
-    "syllables": [
-      "ca",
-      "ter",
-      "pil",
-      "lar"
-    ],
+    "text": "caterpillar",
     "slow": true
   },
   {
@@ -902,13 +758,7 @@
   {
     "id": "under-en-5-5-slow",
     "lang": "en",
-    "text": "mo. un. ta. in",
-    "syllables": [
-      "mo",
-      "un",
-      "ta",
-      "in"
-    ],
+    "text": "mountain",
     "slow": true
   },
   {
@@ -924,11 +774,7 @@
   {
     "id": "under-en-5-6-slow",
     "lang": "en",
-    "text": "pro. ject",
-    "syllables": [
-      "pro",
-      "ject"
-    ],
+    "text": "project",
     "slow": true
   },
   {
@@ -944,11 +790,7 @@
   {
     "id": "under-en-5-7-slow",
     "lang": "en",
-    "text": "prin. cess",
-    "syllables": [
-      "prin",
-      "cess"
-    ],
+    "text": "princess",
     "slow": true
   },
   {
@@ -964,13 +806,7 @@
   {
     "id": "under-en-5-8-slow",
     "lang": "en",
-    "text": "ex. pe. ri. ment",
-    "syllables": [
-      "ex",
-      "pe",
-      "ri",
-      "ment"
-    ],
+    "text": "experiment",
     "slow": true
   },
   {
@@ -986,13 +822,7 @@
   {
     "id": "under-en-6-1-slow",
     "lang": "en",
-    "text": "ad. ven. tu. re",
-    "syllables": [
-      "ad",
-      "ven",
-      "tu",
-      "re"
-    ],
+    "text": "adventure",
     "slow": true
   },
   {
@@ -1008,14 +838,7 @@
   {
     "id": "under-en-6-2-slow",
     "lang": "en",
-    "text": "tem. pe. ra. tu. re",
-    "syllables": [
-      "tem",
-      "pe",
-      "ra",
-      "tu",
-      "re"
-    ],
+    "text": "temperature",
     "slow": true
   },
   {
@@ -1031,15 +854,7 @@
   {
     "id": "under-en-6-3-slow",
     "lang": "en",
-    "text": "com. mu. ni. ca. ti. on",
-    "syllables": [
-      "com",
-      "mu",
-      "ni",
-      "ca",
-      "ti",
-      "on"
-    ],
+    "text": "communication",
     "slow": true
   },
   {
@@ -1055,13 +870,7 @@
   {
     "id": "under-en-6-4-slow",
     "lang": "en",
-    "text": "as. tro. na. ut",
-    "syllables": [
-      "as",
-      "tro",
-      "na",
-      "ut"
-    ],
+    "text": "astronaut",
     "slow": true
   },
   {
@@ -1077,14 +886,7 @@
   {
     "id": "under-en-6-5-slow",
     "lang": "en",
-    "text": "ne. ig. hbor. ho. od",
-    "syllables": [
-      "ne",
-      "ig",
-      "hbor",
-      "ho",
-      "od"
-    ],
+    "text": "neighborhood",
     "slow": true
   },
   {
@@ -1100,14 +902,7 @@
   {
     "id": "under-en-6-6-slow",
     "lang": "en",
-    "text": "res. pon. si. bi. lity",
-    "syllables": [
-      "res",
-      "pon",
-      "si",
-      "bi",
-      "lity"
-    ],
+    "text": "responsibility",
     "slow": true
   },
   {
@@ -1123,13 +918,7 @@
   {
     "id": "under-en-6-7-slow",
     "lang": "en",
-    "text": "ma. gi. ci. an",
-    "syllables": [
-      "ma",
-      "gi",
-      "ci",
-      "an"
-    ],
+    "text": "magician",
     "slow": true
   },
   {
@@ -1145,13 +934,7 @@
   {
     "id": "under-en-6-8-slow",
     "lang": "en",
-    "text": "en. vi. ron. ment",
-    "syllables": [
-      "en",
-      "vi",
-      "ron",
-      "ment"
-    ],
+    "text": "environment",
     "slow": true
   },
   {
@@ -1167,11 +950,7 @@
   {
     "id": "under-fil-1-1-slow",
     "lang": "fil",
-    "text": "a. so",
-    "syllables": [
-      "a",
-      "so"
-    ],
+    "text": "aso",
     "slow": true
   },
   {
@@ -1187,11 +966,7 @@
   {
     "id": "under-fil-1-2-slow",
     "lang": "fil",
-    "text": "bo. la",
-    "syllables": [
-      "bo",
-      "la"
-    ],
+    "text": "bola",
     "slow": true
   },
   {
@@ -1208,9 +983,6 @@
     "id": "under-fil-1-3-slow",
     "lang": "fil",
     "text": "bag",
-    "syllables": [
-      "bag"
-    ],
     "slow": true
   },
   {
@@ -1226,11 +998,7 @@
   {
     "id": "under-fil-1-4-slow",
     "lang": "fil",
-    "text": "lo. bo",
-    "syllables": [
-      "lo",
-      "bo"
-    ],
+    "text": "lobo",
     "slow": true
   },
   {
@@ -1246,11 +1014,7 @@
   {
     "id": "under-fil-1-5-slow",
     "lang": "fil",
-    "text": "is. da",
-    "syllables": [
-      "is",
-      "da"
-    ],
+    "text": "isda",
     "slow": true
   },
   {
@@ -1266,11 +1030,7 @@
   {
     "id": "under-fil-1-6-slow",
     "lang": "fil",
-    "text": "ma. pa",
-    "syllables": [
-      "ma",
-      "pa"
-    ],
+    "text": "mapa",
     "slow": true
   },
   {
@@ -1286,11 +1046,7 @@
   {
     "id": "under-fil-1-7-slow",
     "lang": "fil",
-    "text": "pu. sa",
-    "syllables": [
-      "pu",
-      "sa"
-    ],
+    "text": "pusa",
     "slow": true
   },
   {
@@ -1306,11 +1062,7 @@
   {
     "id": "under-fil-1-8-slow",
     "lang": "fil",
-    "text": "ba. so",
-    "syllables": [
-      "ba",
-      "so"
-    ],
+    "text": "baso",
     "slow": true
   },
   {
@@ -1326,11 +1078,7 @@
   {
     "id": "under-fil-2-1-slow",
     "lang": "fil",
-    "text": "pu. no",
-    "syllables": [
-      "pu",
-      "no"
-    ],
+    "text": "puno",
     "slow": true
   },
   {
@@ -1346,13 +1094,7 @@
   {
     "id": "under-fil-2-2-slow",
     "lang": "fil",
-    "text": "bi. sik. le. ta",
-    "syllables": [
-      "bi",
-      "sik",
-      "le",
-      "ta"
-    ],
+    "text": "bisikleta",
     "slow": true
   },
   {
@@ -1368,11 +1110,7 @@
   {
     "id": "under-fil-2-3-slow",
     "lang": "fil",
-    "text": "a. wit",
-    "syllables": [
-      "a",
-      "wit"
-    ],
+    "text": "awit",
     "slow": true
   },
   {
@@ -1388,11 +1126,7 @@
   {
     "id": "under-fil-2-4-slow",
     "lang": "fil",
-    "text": "i. bon",
-    "syllables": [
-      "i",
-      "bon"
-    ],
+    "text": "ibon",
     "slow": true
   },
   {
@@ -1408,11 +1142,7 @@
   {
     "id": "under-fil-2-5-slow",
     "lang": "fil",
-    "text": "la. ro",
-    "syllables": [
-      "la",
-      "ro"
-    ],
+    "text": "laro",
     "slow": true
   },
   {
@@ -1428,12 +1158,7 @@
   {
     "id": "under-fil-2-6-slow",
     "lang": "fil",
-    "text": "ko. po. nan",
-    "syllables": [
-      "ko",
-      "po",
-      "nan"
-    ],
+    "text": "koponan",
     "slow": true
   },
   {
@@ -1449,11 +1174,7 @@
   {
     "id": "under-fil-2-7-slow",
     "lang": "fil",
-    "text": "so. pas",
-    "syllables": [
-      "so",
-      "pas"
-    ],
+    "text": "sopas",
     "slow": true
   },
   {
@@ -1469,11 +1190,7 @@
   {
     "id": "under-fil-2-8-slow",
     "lang": "fil",
-    "text": "gu. lay",
-    "syllables": [
-      "gu",
-      "lay"
-    ],
+    "text": "gulay",
     "slow": true
   },
   {
@@ -1489,11 +1206,7 @@
   {
     "id": "under-fil-3-1-slow",
     "lang": "fil",
-    "text": "kam. bing",
-    "syllables": [
-      "kam",
-      "bing"
-    ],
+    "text": "kambing",
     "slow": true
   },
   {
@@ -1509,12 +1222,7 @@
   {
     "id": "under-fil-3-2-slow",
     "lang": "fil",
-    "text": "bu. lak. lak",
-    "syllables": [
-      "bu",
-      "lak",
-      "lak"
-    ],
+    "text": "bulaklak",
     "slow": true
   },
   {
@@ -1530,11 +1238,7 @@
   {
     "id": "under-fil-3-3-slow",
     "lang": "fil",
-    "text": "la. pis",
-    "syllables": [
-      "la",
-      "pis"
-    ],
+    "text": "lapis",
     "slow": true
   },
   {
@@ -1550,11 +1254,7 @@
   {
     "id": "under-fil-3-4-slow",
     "lang": "fil",
-    "text": "tu. ta",
-    "syllables": [
-      "tu",
-      "ta"
-    ],
+    "text": "tuta",
     "slow": true
   },
   {
@@ -1570,12 +1270,7 @@
   {
     "id": "under-fil-3-5-slow",
     "lang": "fil",
-    "text": "pa. leng. ke",
-    "syllables": [
-      "pa",
-      "leng",
-      "ke"
-    ],
+    "text": "palengke",
     "slow": true
   },
   {
@@ -1591,12 +1286,7 @@
   {
     "id": "under-fil-3-6-slow",
     "lang": "fil",
-    "text": "gi. ta. ra",
-    "syllables": [
-      "gi",
-      "ta",
-      "ra"
-    ],
+    "text": "gitara",
     "slow": true
   },
   {
@@ -1612,11 +1302,7 @@
   {
     "id": "under-fil-3-7-slow",
     "lang": "fil",
-    "text": "pa. yong",
-    "syllables": [
-      "pa",
-      "yong"
-    ],
+    "text": "payong",
     "slow": true
   },
   {
@@ -1632,11 +1318,7 @@
   {
     "id": "under-fil-3-8-slow",
     "lang": "fil",
-    "text": "dok. tor",
-    "syllables": [
-      "dok",
-      "tor"
-    ],
+    "text": "doktor",
     "slow": true
   },
   {
@@ -1652,13 +1334,7 @@
   {
     "id": "under-fil-4-1-slow",
     "lang": "fil",
-    "text": "pa. ru. pa. ro",
-    "syllables": [
-      "pa",
-      "ru",
-      "pa",
-      "ro"
-    ],
+    "text": "paruparo",
     "slow": true
   },
   {
@@ -1674,11 +1350,7 @@
   {
     "id": "under-fil-4-2-slow",
     "lang": "fil",
-    "text": "bul. kan",
-    "syllables": [
-      "bul",
-      "kan"
-    ],
+    "text": "bulkan",
     "slow": true
   },
   {
@@ -1694,12 +1366,7 @@
   {
     "id": "under-fil-4-3-slow",
     "lang": "fil",
-    "text": "ak. la. tan",
-    "syllables": [
-      "ak",
-      "la",
-      "tan"
-    ],
+    "text": "aklatan",
     "slow": true
   },
   {
@@ -1715,11 +1382,7 @@
   {
     "id": "under-fil-4-4-slow",
     "lang": "fil",
-    "text": "ku. mot",
-    "syllables": [
-      "ku",
-      "mot"
-    ],
+    "text": "kumot",
     "slow": true
   },
   {
@@ -1735,13 +1398,7 @@
   {
     "id": "under-fil-4-5-slow",
     "lang": "fil",
-    "text": "ba. hag. ha. ri",
-    "syllables": [
-      "ba",
-      "hag",
-      "ha",
-      "ri"
-    ],
+    "text": "bahaghari",
     "slow": true
   },
   {
@@ -1757,13 +1414,7 @@
   {
     "id": "under-fil-4-6-slow",
     "lang": "fil",
-    "text": "pa. la. ru. an",
-    "syllables": [
-      "pa",
-      "la",
-      "ru",
-      "an"
-    ],
+    "text": "palaruan",
     "slow": true
   },
   {
@@ -1779,13 +1430,7 @@
   {
     "id": "under-fil-4-7-slow",
     "lang": "fil",
-    "text": "e. le. pan. te",
-    "syllables": [
-      "e",
-      "le",
-      "pan",
-      "te"
-    ],
+    "text": "elepante",
     "slow": true
   },
   {
@@ -1801,11 +1446,7 @@
   {
     "id": "under-fil-4-8-slow",
     "lang": "fil",
-    "text": "kom. pas",
-    "syllables": [
-      "kom",
-      "pas"
-    ],
+    "text": "kompas",
     "slow": true
   },
   {
@@ -1821,12 +1462,7 @@
   {
     "id": "under-fil-5-1-slow",
     "lang": "fil",
-    "text": "ka. lan. say",
-    "syllables": [
-      "ka",
-      "lan",
-      "say"
-    ],
+    "text": "kalansay",
     "slow": true
   },
   {
@@ -1842,13 +1478,7 @@
   {
     "id": "under-fil-5-2-slow",
     "lang": "fil",
-    "text": "te. les. kop. yo",
-    "syllables": [
-      "te",
-      "les",
-      "kop",
-      "yo"
-    ],
+    "text": "teleskopyo",
     "slow": true
   },
   {
@@ -1864,12 +1494,7 @@
   {
     "id": "under-fil-5-3-slow",
     "lang": "fil",
-    "text": "is. ked. yul",
-    "syllables": [
-      "is",
-      "ked",
-      "yul"
-    ],
+    "text": "iskedyul",
     "slow": true
   },
   {
@@ -1885,11 +1510,7 @@
   {
     "id": "under-fil-5-4-slow",
     "lang": "fil",
-    "text": "u. od",
-    "syllables": [
-      "u",
-      "od"
-    ],
+    "text": "uod",
     "slow": true
   },
   {
@@ -1905,13 +1526,7 @@
   {
     "id": "under-fil-5-5-slow",
     "lang": "fil",
-    "text": "ka. bun. du. kan",
-    "syllables": [
-      "ka",
-      "bun",
-      "du",
-      "kan"
-    ],
+    "text": "kabundukan",
     "slow": true
   },
   {
@@ -1927,14 +1542,7 @@
   {
     "id": "under-fil-5-6-slow",
     "lang": "fil",
-    "text": "pa. na. na. lik. sik",
-    "syllables": [
-      "pa",
-      "na",
-      "na",
-      "lik",
-      "sik"
-    ],
+    "text": "pananaliksik",
     "slow": true
   },
   {
@@ -1950,12 +1558,7 @@
   {
     "id": "under-fil-5-7-slow",
     "lang": "fil",
-    "text": "prin. se. sa",
-    "syllables": [
-      "prin",
-      "se",
-      "sa"
-    ],
+    "text": "prinsesa",
     "slow": true
   },
   {
@@ -1971,14 +1574,7 @@
   {
     "id": "under-fil-5-8-slow",
     "lang": "fil",
-    "text": "ek. spe. ri. men. to",
-    "syllables": [
-      "ek",
-      "spe",
-      "ri",
-      "men",
-      "to"
-    ],
+    "text": "eksperimento",
     "slow": true
   },
   {
@@ -1994,17 +1590,7 @@
   {
     "id": "under-fil-6-1-slow",
     "lang": "fil",
-    "text": "pa. ki. ki. pag. sa. pa. la. ran",
-    "syllables": [
-      "pa",
-      "ki",
-      "ki",
-      "pag",
-      "sa",
-      "pa",
-      "la",
-      "ran"
-    ],
+    "text": "pakikipagsapalaran",
     "slow": true
   },
   {
@@ -2020,14 +1606,7 @@
   {
     "id": "under-fil-6-2-slow",
     "lang": "fil",
-    "text": "tem. pe. ra. tu. ra",
-    "syllables": [
-      "tem",
-      "pe",
-      "ra",
-      "tu",
-      "ra"
-    ],
+    "text": "temperatura",
     "slow": true
   },
   {
@@ -2043,14 +1622,7 @@
   {
     "id": "under-fil-6-3-slow",
     "lang": "fil",
-    "text": "ko. mu. ni. kas. yon",
-    "syllables": [
-      "ko",
-      "mu",
-      "ni",
-      "kas",
-      "yon"
-    ],
+    "text": "komunikasyon",
     "slow": true
   },
   {
@@ -2066,13 +1638,7 @@
   {
     "id": "under-fil-6-4-slow",
     "lang": "fil",
-    "text": "as. tro. no. ta",
-    "syllables": [
-      "as",
-      "tro",
-      "no",
-      "ta"
-    ],
+    "text": "astronota",
     "slow": true
   },
   {
@@ -2088,13 +1654,7 @@
   {
     "id": "under-fil-6-5-slow",
     "lang": "fil",
-    "text": "pa. ma. ya. nan",
-    "syllables": [
-      "pa",
-      "ma",
-      "ya",
-      "nan"
-    ],
+    "text": "pamayanan",
     "slow": true
   },
   {
@@ -2110,14 +1670,7 @@
   {
     "id": "under-fil-6-6-slow",
     "lang": "fil",
-    "text": "pa. na. na. gu. tan",
-    "syllables": [
-      "pa",
-      "na",
-      "na",
-      "gu",
-      "tan"
-    ],
+    "text": "pananagutan",
     "slow": true
   },
   {
@@ -2133,14 +1686,7 @@
   {
     "id": "under-fil-6-7-slow",
     "lang": "fil",
-    "text": "sa. la. mang. ke. ro",
-    "syllables": [
-      "sa",
-      "la",
-      "mang",
-      "ke",
-      "ro"
-    ],
+    "text": "salamangkero",
     "slow": true
   },
   {
@@ -2156,13 +1702,7 @@
   {
     "id": "under-fil-6-8-slow",
     "lang": "fil",
-    "text": "ka. li. ka. san",
-    "syllables": [
-      "ka",
-      "li",
-      "ka",
-      "san"
-    ],
+    "text": "kalikasan",
     "slow": true
   },
   {
@@ -2173,7 +1713,7 @@
   {
     "id": "rhyme-en-1",
     "lang": "en",
-    "text": "What rhymes with cat? cat"
+    "text": "What rhymes with cat?"
   },
   {
     "id": "rhyme-en-1-answer",
@@ -2193,7 +1733,7 @@
   {
     "id": "rhyme-en-2",
     "lang": "en",
-    "text": "What rhymes with dog? dog"
+    "text": "What rhymes with dog?"
   },
   {
     "id": "rhyme-en-2-answer",
@@ -2203,12 +1743,12 @@
   {
     "id": "rhyme-en-3",
     "lang": "en",
-    "text": "What rhymes with bee? bee"
+    "text": "What rhymes with bee?"
   },
   {
     "id": "rhyme-en-4",
     "lang": "en",
-    "text": "What rhymes with car? car"
+    "text": "What rhymes with car?"
   },
   {
     "id": "rhyme-en-4-answer",
@@ -2218,7 +1758,7 @@
   {
     "id": "rhyme-en-5",
     "lang": "en",
-    "text": "What rhymes with box? box"
+    "text": "What rhymes with box?"
   },
   {
     "id": "rhyme-en-5-answer",
@@ -2228,7 +1768,7 @@
   {
     "id": "rhyme-en-6",
     "lang": "en",
-    "text": "What rhymes with sock? sock"
+    "text": "What rhymes with sock?"
   },
   {
     "id": "rhyme-en-6-answer",
@@ -2238,7 +1778,12 @@
   {
     "id": "blend-en-1",
     "lang": "en",
-    "text": "Slide the sounds together. c. a. t"
+    "text": "Slide the sounds together."
+  },
+  {
+    "id": "blend-en-1-heard",
+    "lang": "en",
+    "text": "c. a. t"
   },
   {
     "id": "hint-blend-en-1",
@@ -2251,24 +1796,24 @@
     "text": "Which picture starts like the first sound?"
   },
   {
-    "id": "blend-en-2",
+    "id": "blend-en-2-heard",
     "lang": "en",
-    "text": "Slide the sounds together. b. u. s"
+    "text": "b. u. s"
   },
   {
-    "id": "blend-en-3",
+    "id": "blend-en-3-heard",
     "lang": "en",
-    "text": "Slide the sounds together. s. u. n"
+    "text": "s. u. n"
   },
   {
-    "id": "blend-en-4",
+    "id": "blend-en-4-heard",
     "lang": "en",
-    "text": "Slide the sounds together. p. i. g"
+    "text": "p. i. g"
   },
   {
-    "id": "blend-en-5",
+    "id": "blend-en-5-heard",
     "lang": "en",
-    "text": "Slide the sounds together. b. e. d"
+    "text": "b. e. d"
   },
   {
     "id": "blend-en-5-answer",
@@ -2276,9 +1821,9 @@
     "text": "bed"
   },
   {
-    "id": "blend-en-6",
+    "id": "blend-en-6-heard",
     "lang": "en",
-    "text": "Slide the sounds together. d. o. g"
+    "text": "d. o. g"
   },
   {
     "id": "blend-en-6-answer",
@@ -2288,7 +1833,7 @@
   {
     "id": "chop-en-1",
     "lang": "en",
-    "text": "One coin for each sound in cat. cat"
+    "text": "One coin for each sound in cat."
   },
   {
     "id": "chop-en-1-rest",
@@ -2308,7 +1853,7 @@
   {
     "id": "chop-en-2",
     "lang": "en",
-    "text": "One coin for each sound in bus. bus"
+    "text": "One coin for each sound in bus."
   },
   {
     "id": "chop-en-2-rest",
@@ -2318,7 +1863,7 @@
   {
     "id": "chop-en-3",
     "lang": "en",
-    "text": "One coin for each sound in pig. pig"
+    "text": "One coin for each sound in pig."
   },
   {
     "id": "chop-en-3-rest",
@@ -2328,7 +1873,7 @@
   {
     "id": "chop-en-4",
     "lang": "en",
-    "text": "One coin for each sound in fox. fox"
+    "text": "One coin for each sound in fox."
   },
   {
     "id": "chop-en-4-rest",
@@ -2338,7 +1883,7 @@
   {
     "id": "chop-en-5",
     "lang": "en",
-    "text": "One coin for each sound in star. star"
+    "text": "One coin for each sound in star."
   },
   {
     "id": "chop-en-5-rest",
@@ -2348,7 +1893,7 @@
   {
     "id": "chop-en-6",
     "lang": "en",
-    "text": "One coin for each sound in train. train"
+    "text": "One coin for each sound in train."
   },
   {
     "id": "chop-en-6-rest",
@@ -2393,10 +1938,10 @@
   {
     "id": "looks-en-1",
     "lang": "en",
-    "text": "Which one looks right? said"
+    "text": "Which one looks right?"
   },
   {
-    "id": "looks-en-1-answer",
+    "id": "looks-en-1-heard",
     "lang": "en",
     "text": "said"
   },
@@ -2411,59 +1956,34 @@
     "text": "Check each letter from left to right."
   },
   {
-    "id": "looks-en-2",
-    "lang": "en",
-    "text": "Which one looks right? friend"
-  },
-  {
-    "id": "looks-en-2-answer",
+    "id": "looks-en-2-heard",
     "lang": "en",
     "text": "friend"
   },
   {
-    "id": "looks-en-3",
-    "lang": "en",
-    "text": "Which one looks right? what"
-  },
-  {
-    "id": "looks-en-3-answer",
+    "id": "looks-en-3-heard",
     "lang": "en",
     "text": "what"
   },
   {
-    "id": "looks-en-4",
-    "lang": "en",
-    "text": "Which one looks right? come"
-  },
-  {
-    "id": "looks-en-4-answer",
+    "id": "looks-en-4-heard",
     "lang": "en",
     "text": "come"
   },
   {
-    "id": "looks-en-5",
-    "lang": "en",
-    "text": "Which one looks right? once"
-  },
-  {
-    "id": "looks-en-5-answer",
+    "id": "looks-en-5-heard",
     "lang": "en",
     "text": "once"
   },
   {
-    "id": "looks-en-6",
-    "lang": "en",
-    "text": "Which one looks right? laugh"
-  },
-  {
-    "id": "looks-en-6-answer",
+    "id": "looks-en-6-heard",
     "lang": "en",
     "text": "laugh"
   },
   {
     "id": "pattern-en-1",
     "lang": "en",
-    "text": "Find \"at\" in each word. at"
+    "text": "Find \"at\" in each word."
   },
   {
     "id": "hint-pattern-en-1",
@@ -2478,7 +1998,7 @@
   {
     "id": "pattern-en-2",
     "lang": "en",
-    "text": "Find \"ee\" in each word. ee"
+    "text": "Find \"ee\" in each word."
   },
   {
     "id": "pattern-en-2-answer",
@@ -2488,7 +2008,7 @@
   {
     "id": "pattern-en-3",
     "lang": "en",
-    "text": "Find \"sh\" in each word. sh"
+    "text": "Find \"sh\" in each word."
   },
   {
     "id": "pattern-en-3-answer",
@@ -2498,7 +2018,7 @@
   {
     "id": "pattern-en-4",
     "lang": "en",
-    "text": "Find \"ing\" in each word. ing"
+    "text": "Find \"ing\" in each word."
   },
   {
     "id": "pattern-en-4-answer",
@@ -2508,7 +2028,7 @@
   {
     "id": "pattern-en-5",
     "lang": "en",
-    "text": "Find \"ou\" in each word. ou"
+    "text": "Find \"ou\" in each word."
   },
   {
     "id": "pattern-en-5-answer",
@@ -2518,7 +2038,7 @@
   {
     "id": "pattern-en-6",
     "lang": "en",
-    "text": "Find \"ch\" in each word. ch"
+    "text": "Find \"ch\" in each word."
   },
   {
     "id": "pattern-en-6-answer",
@@ -2528,7 +2048,7 @@
   {
     "id": "namerow-en-1",
     "lang": "en",
-    "text": "Warm-up: name each one. red, blue, green, yellow, purple"
+    "text": "Warm-up: name each one."
   },
   {
     "id": "namerow-en-1-row",
@@ -2541,19 +2061,9 @@
     "text": "Take your time and keep going."
   },
   {
-    "id": "namerow-en-2",
-    "lang": "en",
-    "text": "Warm-up: name each one. cat, sun, bus, fish, key"
-  },
-  {
     "id": "namerow-en-2-row",
     "lang": "en",
     "text": "cat, sun, bus, fish, key"
-  },
-  {
-    "id": "namerow-en-3",
-    "lang": "en",
-    "text": "Warm-up: name each one. a, s, d, m, t"
   },
   {
     "id": "namerow-en-3-row",
@@ -2561,19 +2071,9 @@
     "text": "a, s, d, m, t"
   },
   {
-    "id": "namerow-en-4",
-    "lang": "en",
-    "text": "Warm-up: name each one. o, p, b, k, n"
-  },
-  {
     "id": "namerow-en-4-row",
     "lang": "en",
     "text": "o, p, b, k, n"
-  },
-  {
-    "id": "namerow-en-5",
-    "lang": "en",
-    "text": "Warm-up: name each one. e, r, u, l, g"
   },
   {
     "id": "namerow-en-5-row",
@@ -2581,19 +2081,9 @@
     "text": "e, r, u, l, g"
   },
   {
-    "id": "namerow-en-6",
-    "lang": "en",
-    "text": "Warm-up: name each one. i, h, f, w, y"
-  },
-  {
     "id": "namerow-en-6-row",
     "lang": "en",
     "text": "i, h, f, w, y"
-  },
-  {
-    "id": "switchrow-en-1",
-    "lang": "en",
-    "text": "Warm-up: name each one. a, red, s, blue, d"
   },
   {
     "id": "switchrow-en-1-row",
@@ -2601,19 +2091,9 @@
     "text": "a, red, s, blue, d"
   },
   {
-    "id": "switchrow-en-2",
-    "lang": "en",
-    "text": "Warm-up: name each one. o, red, p, blue, b"
-  },
-  {
     "id": "switchrow-en-2-row",
     "lang": "en",
     "text": "o, red, p, blue, b"
-  },
-  {
-    "id": "switchrow-en-3",
-    "lang": "en",
-    "text": "Warm-up: name each one. e, red, r, blue, u"
   },
   {
     "id": "switchrow-en-3-row",
@@ -2621,29 +2101,14 @@
     "text": "e, red, r, blue, u"
   },
   {
-    "id": "switchrow-en-4",
-    "lang": "en",
-    "text": "Warm-up: name each one. i, red, h, blue, f"
-  },
-  {
     "id": "switchrow-en-4-row",
     "lang": "en",
     "text": "i, red, h, blue, f"
   },
   {
-    "id": "switchrow-en-5",
-    "lang": "en",
-    "text": "Warm-up: name each one. m, red, t, blue, a"
-  },
-  {
     "id": "switchrow-en-5-row",
     "lang": "en",
     "text": "m, red, t, blue, a"
-  },
-  {
-    "id": "switchrow-en-6",
-    "lang": "en",
-    "text": "Warm-up: name each one. k, red, n, blue, o"
   },
   {
     "id": "switchrow-en-6-row",
@@ -2653,7 +2118,7 @@
   {
     "id": "trail-en-1",
     "lang": "en",
-    "text": "Warm-up: follow the trail. ba ti mo"
+    "text": "Warm-up: follow the trail."
   },
   {
     "id": "hint-trail-en-1",
@@ -2666,34 +2131,9 @@
     "text": "Look at the first letter."
   },
   {
-    "id": "trail-en-2",
-    "lang": "en",
-    "text": "Warm-up: follow the trail. su pa ne"
-  },
-  {
-    "id": "trail-en-3",
-    "lang": "en",
-    "text": "Warm-up: follow the trail. lo ki da"
-  },
-  {
-    "id": "trail-en-4",
-    "lang": "en",
-    "text": "Warm-up: follow the trail. fe mu ta"
-  },
-  {
-    "id": "trail-en-5",
-    "lang": "en",
-    "text": "Warm-up: follow the trail. ri so be"
-  },
-  {
-    "id": "trail-en-6",
-    "lang": "en",
-    "text": "Warm-up: follow the trail. na po li"
-  },
-  {
     "id": "blendrace-en-1",
     "lang": "en",
-    "text": "Blend, spot, then warm up. c. a. t"
+    "text": "Blend, spot, then warm up."
   },
   {
     "id": "hint-blendrace-en-1",
@@ -2704,31 +2144,6 @@
     "id": "hint-blendrace-en-2",
     "lang": "en",
     "text": "One step at a time."
-  },
-  {
-    "id": "blendrace-en-2",
-    "lang": "en",
-    "text": "Blend, spot, then warm up. b. u. s"
-  },
-  {
-    "id": "blendrace-en-3",
-    "lang": "en",
-    "text": "Blend, spot, then warm up. s. u. n"
-  },
-  {
-    "id": "blendrace-en-4",
-    "lang": "en",
-    "text": "Blend, spot, then warm up. p. i. g"
-  },
-  {
-    "id": "blendrace-en-5",
-    "lang": "en",
-    "text": "Blend, spot, then warm up. b. e. d"
-  },
-  {
-    "id": "blendrace-en-6",
-    "lang": "en",
-    "text": "Blend, spot, then warm up. d. o. g"
   },
   {
     "id": "chunk-en-1",
@@ -2853,7 +2268,7 @@
   {
     "id": "rhyme-fil-1",
     "lang": "fil",
-    "text": "Alin ang katugma ng bola? bola"
+    "text": "Alin ang katugma ng bola?"
   },
   {
     "id": "rhyme-fil-1-answer",
@@ -2873,7 +2288,7 @@
   {
     "id": "rhyme-fil-2",
     "lang": "fil",
-    "text": "Alin ang katugma ng bahay? bahay"
+    "text": "Alin ang katugma ng bahay?"
   },
   {
     "id": "rhyme-fil-2-answer",
@@ -2883,7 +2298,7 @@
   {
     "id": "rhyme-fil-3",
     "lang": "fil",
-    "text": "Alin ang katugma ng mata? mata"
+    "text": "Alin ang katugma ng mata?"
   },
   {
     "id": "rhyme-fil-3-answer",
@@ -2893,7 +2308,7 @@
   {
     "id": "rhyme-fil-4",
     "lang": "fil",
-    "text": "Alin ang katugma ng buto? buto"
+    "text": "Alin ang katugma ng buto?"
   },
   {
     "id": "rhyme-fil-4-answer",
@@ -2903,7 +2318,12 @@
   {
     "id": "blend-fil-1",
     "lang": "fil",
-    "text": "Pagdikitin ang mga tunog. ba. ta"
+    "text": "Pagdikitin ang mga tunog."
+  },
+  {
+    "id": "blend-fil-1-heard",
+    "lang": "fil",
+    "text": "ba. ta"
   },
   {
     "id": "hint-blend-fil-1",
@@ -2916,9 +2336,9 @@
     "text": "Aling larawan ang kasimula ng unang tunog?"
   },
   {
-    "id": "blend-fil-2",
+    "id": "blend-fil-2-heard",
     "lang": "fil",
-    "text": "Pagdikitin ang mga tunog. bu. ko"
+    "text": "bu. ko"
   },
   {
     "id": "blend-fil-2-answer",
@@ -2926,19 +2346,19 @@
     "text": "buko"
   },
   {
-    "id": "blend-fil-3",
+    "id": "blend-fil-3-heard",
     "lang": "fil",
-    "text": "Pagdikitin ang mga tunog. a. so"
+    "text": "a. so"
   },
   {
-    "id": "blend-fil-4",
+    "id": "blend-fil-4-heard",
     "lang": "fil",
-    "text": "Pagdikitin ang mga tunog. sa. ging"
+    "text": "sa. ging"
   },
   {
     "id": "chop-fil-1",
     "lang": "fil",
-    "text": "Isang barya bawat pantig ng bata. bata"
+    "text": "Isang barya bawat pantig ng bata."
   },
   {
     "id": "chop-fil-1-rest",
@@ -2958,7 +2378,7 @@
   {
     "id": "chop-fil-2",
     "lang": "fil",
-    "text": "Isang barya bawat pantig ng saging. saging"
+    "text": "Isang barya bawat pantig ng saging."
   },
   {
     "id": "chop-fil-2-rest",
@@ -2968,7 +2388,7 @@
   {
     "id": "chop-fil-3",
     "lang": "fil",
-    "text": "Isang barya bawat pantig ng bahay. bahay"
+    "text": "Isang barya bawat pantig ng bahay."
   },
   {
     "id": "chop-fil-3-rest",
@@ -2978,7 +2398,7 @@
   {
     "id": "chop-fil-4",
     "lang": "fil",
-    "text": "Isang barya bawat pantig ng kamatis. kamatis"
+    "text": "Isang barya bawat pantig ng kamatis."
   },
   {
     "id": "chop-fil-4-rest",
@@ -3013,10 +2433,10 @@
   {
     "id": "looks-fil-1",
     "lang": "fil",
-    "text": "Alin ang tamang baybay? ngiti"
+    "text": "Alin ang tamang baybay?"
   },
   {
-    "id": "looks-fil-1-answer",
+    "id": "looks-fil-1-heard",
     "lang": "fil",
     "text": "ngiti"
   },
@@ -3031,39 +2451,24 @@
     "text": "Suriin ang bawat letra mula kaliwa."
   },
   {
-    "id": "looks-fil-2",
-    "lang": "fil",
-    "text": "Alin ang tamang baybay? bundok"
-  },
-  {
-    "id": "looks-fil-2-answer",
+    "id": "looks-fil-2-heard",
     "lang": "fil",
     "text": "bundok"
   },
   {
-    "id": "looks-fil-3",
-    "lang": "fil",
-    "text": "Alin ang tamang baybay? dyip"
-  },
-  {
-    "id": "looks-fil-3-answer",
+    "id": "looks-fil-3-heard",
     "lang": "fil",
     "text": "dyip"
   },
   {
-    "id": "looks-fil-4",
-    "lang": "fil",
-    "text": "Alin ang tamang baybay? tsinelas"
-  },
-  {
-    "id": "looks-fil-4-answer",
+    "id": "looks-fil-4-heard",
     "lang": "fil",
     "text": "tsinelas"
   },
   {
     "id": "pattern-fil-1",
     "lang": "fil",
-    "text": "Hanapin ang \"ng\" sa bawat salita. ng"
+    "text": "Hanapin ang \"ng\" sa bawat salita."
   },
   {
     "id": "pattern-fil-1-answer",
@@ -3083,7 +2488,7 @@
   {
     "id": "pattern-fil-2",
     "lang": "fil",
-    "text": "Hanapin ang \"ba\" sa bawat salita. ba"
+    "text": "Hanapin ang \"ba\" sa bawat salita."
   },
   {
     "id": "pattern-fil-2-answer",
@@ -3093,7 +2498,7 @@
   {
     "id": "pattern-fil-3",
     "lang": "fil",
-    "text": "Hanapin ang \"an\" sa bawat salita. an"
+    "text": "Hanapin ang \"an\" sa bawat salita."
   },
   {
     "id": "pattern-fil-3-answer",
@@ -3103,7 +2508,7 @@
   {
     "id": "pattern-fil-4",
     "lang": "fil",
-    "text": "Hanapin ang \"ay\" sa bawat salita. ay"
+    "text": "Hanapin ang \"ay\" sa bawat salita."
   },
   {
     "id": "pattern-fil-4-answer",
@@ -3113,7 +2518,7 @@
   {
     "id": "pattern-fil-5",
     "lang": "fil",
-    "text": "Hanapin ang \"um\" sa bawat salita. um"
+    "text": "Hanapin ang \"um\" sa bawat salita."
   },
   {
     "id": "pattern-fil-5-answer",
@@ -3123,7 +2528,7 @@
   {
     "id": "pattern-fil-6",
     "lang": "fil",
-    "text": "Hanapin ang \"mag\" sa bawat salita. mag"
+    "text": "Hanapin ang \"mag\" sa bawat salita."
   },
   {
     "id": "pattern-fil-6-answer",
@@ -3133,7 +2538,7 @@
   {
     "id": "namerow-fil-1",
     "lang": "fil",
-    "text": "Pampainit: pangalanan ang bawat isa. pula, asul, berde, dilaw, lila"
+    "text": "Pampainit: pangalanan ang bawat isa."
   },
   {
     "id": "namerow-fil-1-row",
@@ -3146,19 +2551,9 @@
     "text": "Dahan-dahan lang, tuloy lang."
   },
   {
-    "id": "namerow-fil-2",
-    "lang": "fil",
-    "text": "Pampainit: pangalanan ang bawat isa. pusa, araw, bus, isda, susi"
-  },
-  {
     "id": "namerow-fil-2-row",
     "lang": "fil",
     "text": "pusa, araw, bus, isda, susi"
-  },
-  {
-    "id": "namerow-fil-3",
-    "lang": "fil",
-    "text": "Pampainit: pangalanan ang bawat isa. a, s, d, m, t"
   },
   {
     "id": "namerow-fil-3-row",
@@ -3166,19 +2561,9 @@
     "text": "a, s, d, m, t"
   },
   {
-    "id": "namerow-fil-4",
-    "lang": "fil",
-    "text": "Pampainit: pangalanan ang bawat isa. o, p, b, k, n"
-  },
-  {
     "id": "namerow-fil-4-row",
     "lang": "fil",
     "text": "o, p, b, k, n"
-  },
-  {
-    "id": "switchrow-fil-1",
-    "lang": "fil",
-    "text": "Pampainit: pangalanan ang bawat isa. a, pula, s, asul, d"
   },
   {
     "id": "switchrow-fil-1-row",
@@ -3186,29 +2571,14 @@
     "text": "a, pula, s, asul, d"
   },
   {
-    "id": "switchrow-fil-2",
-    "lang": "fil",
-    "text": "Pampainit: pangalanan ang bawat isa. o, pula, p, asul, b"
-  },
-  {
     "id": "switchrow-fil-2-row",
     "lang": "fil",
     "text": "o, pula, p, asul, b"
   },
   {
-    "id": "switchrow-fil-3",
-    "lang": "fil",
-    "text": "Pampainit: pangalanan ang bawat isa. e, pula, r, asul, u"
-  },
-  {
     "id": "switchrow-fil-3-row",
     "lang": "fil",
     "text": "e, pula, r, asul, u"
-  },
-  {
-    "id": "switchrow-fil-4",
-    "lang": "fil",
-    "text": "Pampainit: pangalanan ang bawat isa. i, pula, h, asul, f"
   },
   {
     "id": "switchrow-fil-4-row",
@@ -3218,7 +2588,7 @@
   {
     "id": "trail-fil-1",
     "lang": "fil",
-    "text": "Pampainit: sundan ang daan. ba ta ko"
+    "text": "Pampainit: sundan ang daan."
   },
   {
     "id": "hint-trail-fil-1",
@@ -3231,24 +2601,9 @@
     "text": "Tingnan ang unang letra."
   },
   {
-    "id": "trail-fil-2",
-    "lang": "fil",
-    "text": "Pampainit: sundan ang daan. sa li mo"
-  },
-  {
-    "id": "trail-fil-3",
-    "lang": "fil",
-    "text": "Pampainit: sundan ang daan. bu ko na"
-  },
-  {
-    "id": "trail-fil-4",
-    "lang": "fil",
-    "text": "Pampainit: sundan ang daan. ma ta pa"
-  },
-  {
     "id": "blendrace-fil-1",
     "lang": "fil",
-    "text": "Buuin, hanapin, saka magpainit. ba. ta"
+    "text": "Buuin, hanapin, saka magpainit."
   },
   {
     "id": "hint-blendrace-fil-1",
@@ -3259,21 +2614,6 @@
     "id": "hint-blendrace-fil-2",
     "lang": "fil",
     "text": "Isa-isang hakbang."
-  },
-  {
-    "id": "blendrace-fil-2",
-    "lang": "fil",
-    "text": "Buuin, hanapin, saka magpainit. bu. ko"
-  },
-  {
-    "id": "blendrace-fil-3",
-    "lang": "fil",
-    "text": "Buuin, hanapin, saka magpainit. a. so"
-  },
-  {
-    "id": "blendrace-fil-4",
-    "lang": "fil",
-    "text": "Buuin, hanapin, saka magpainit. sa. ging"
   },
   {
     "id": "chunk-fil-1",
