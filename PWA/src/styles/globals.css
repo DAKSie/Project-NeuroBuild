@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-line: var(--border);
+  --color-success: var(--success);
+  --color-retry: var(--retry);
+  --color-xp: var(--xp);
+  --color-team: var(--team);
+  --radius-card: 1.25rem;
+  --font-sans: 'Lexend', system-ui, sans-serif;
+}
+
+@layer base {
+  /* 18px minimum body text. rem-based sizes grow with the text size setting. */
+  html {
+    font-size: calc(112.5% * var(--font-scale));
+    background: var(--surface);
+    color: var(--text);
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    letter-spacing: var(--letter-spacing);
+    line-height: 1.6;
+    text-align: left;
+  }
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+  button,
+  input {
+    letter-spacing: inherit;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--team);
+    outline-offset: 3px;
+  }
+  /* Comfort tint: a soft overlay that never blocks input. */
+  body::after,
+  dialog::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: var(--tint);
+    mix-blend-mode: multiply;
+    z-index: 50;
+  }
+}

@@ -1,0 +1,6 @@
+# Makes PWA/ its own pnpm root, independent of the parent monorepo.
+packages:
+  - .
+allowBuilds:
+  esbuild: true
+  sharp: true

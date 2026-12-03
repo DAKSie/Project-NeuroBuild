@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><!-- gabai-placeholder --><rect width="512" height="512" fill="#22201E"/><svg x="96" y="136" width="320" height="240" id="svg-inverted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" class="w-64 h-48">
+            <!-- Primary Four-Point Guiding Star (#D6CEC0) -->
+            <path d="M90 16 C93 30, 97 34, 111 37 C97 40, 93 44, 90 58 C87 44, 83 40, 69 37 C83 34, 87 30, 90 16 Z" fill="#D6CEC0"/>
+            <!-- Secondary Companion Four-Point Star (#D6CEC0) -->
+            <path d="M113 8 C114.8 16, 117 18.2, 125 20 C117 21.8, 114.8 24, 113 32 C111.2 24, 109 21.8, 101 20 C109 18.2, 111.2 16, 113 8 Z" fill="#D6CEC0"/>
+
+            <!-- Back Finger 1 -->
+            <path d="M97 64 L111 54 C114 52, 118 53, 119 55 L100 68 Z" fill="#FAF6EE"/>
+            <!-- Back Finger 2 -->
+            <path d="M100 71 L122 55 C126 52, 131 53, 132 56 L101 77 Z" fill="#FAF6EE"/>
+
+            <!-- Main Sweeping Open Palm, Wrist, Thumb & Index Finger (#FAF6EE) -->
+            <path d="M19 77 L40 59 C48 52, 58 52, 69 56 C78 59, 86 60, 93 60 C98 60, 100 65, 97 69 C93 73, 84 74, 71 73 L66 73 C65 73, 64 75, 66 76 C77 79, 89 79, 98 76 C106 73, 116 67, 128 59 C133 55, 139 55, 141 59 C143 63, 139 68, 132 74 C119 85, 104 95, 89 101 C77 105, 65 104, 52 100 C43 97, 37 98, 32 103 L19 77 Z" fill="#FAF6EE"/>
+          </svg></svg>

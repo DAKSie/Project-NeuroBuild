@@ -1,0 +1,17 @@
+:root {
+  --bg: #faf6ee;
+  --surface: #f0e8d9;
+  --text: #22201e;
+  --text-2: #57534e;
+  --border: #d6cec0;
+  --success: #4f8a5b;
+  --retry: #c7683f;
+  --xp: #e0a526;
+  --team: #4a7fa7;
+
+  /* Comfort settings: overwritten live by the app. */
+  --font-scale: 1;
+  --letter-spacing: 0.05em;
+  --reading-font: 'Lexend', sans-serif;
+  --tint: transparent;
+}
