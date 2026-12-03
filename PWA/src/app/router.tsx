@@ -5,6 +5,8 @@ import { FeedbackCorrect } from '../screens/FeedbackCorrect';
 import { FeedbackTryAgain } from '../screens/FeedbackTryAgain';
 import { Reading } from '../screens/Reading';
 import { GrownUp } from '../screens/GrownUp';
+import { Handwriting } from '../screens/Handwriting';
+import { NumberLinePlay } from '../screens/NumberLinePlay';
 import { Home } from '../screens/Home';
 import { Welcome } from '../screens/Welcome';
 import { Layout, RequireProfile } from './Layout';
@@ -32,6 +34,8 @@ export const routes: RouteObject[] = [
           { path: '/home', element: <Home /> },
           { path: '/buddy', element: <Buddy /> },
           { path: '/play/reading', element: <Reading /> },
+          { path: '/play/number-line', element: <NumberLinePlay /> },
+          { path: '/play/handwriting', element: <Handwriting /> },
           { path: '/feedback/correct', element: <FeedbackCorrect /> },
           { path: '/feedback/try-again', element: <FeedbackTryAgain /> },
         ],

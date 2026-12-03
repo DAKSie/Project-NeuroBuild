@@ -5,18 +5,23 @@ import { BottomNav } from '../components/BottomNav';
 import { BuddyAvatar } from '../components/BuddyAvatar';
 import { Button } from '../components/Button';
 import { HintBubble } from '../components/HintBubble';
+import { NumberLine } from '../components/NumberLine';
 import { PhraseChip } from '../components/PhraseChip';
 import { ProgressBar } from '../components/ProgressBar';
 import { Sheet } from '../components/Sheet';
 import { StreakChip } from '../components/StreakChip';
 import { TEXT_STYLES, TextBlock } from '../components/TextBlock';
 import { TopBar } from '../components/TopBar';
+import { TraceCanvas } from '../components/TraceCanvas';
 import { TTSButton } from '../components/TTSButton';
 import { XPChip } from '../components/XPChip';
+import { TRACES, type Point } from '../mock/activities';
 
 /** Development only: /#/dev/components */
 export default function Gallery() {
   const [sheet, setSheet] = useState(false);
+  const [spot, setSpot] = useState(3);
+  const [ink, setInk] = useState<Point[][]>([]);
   return (
     <main className="mx-auto flex max-w-[480px] flex-col gap-4 bg-bg p-4">
       <TopBar title="Components" />
@@ -30,6 +35,8 @@ export default function Gallery() {
       </div>
       <ActivityCard to="." icon="📖" title="Reading" subtitle="A short story" />
       <BuddyAvatar idle />
+      <NumberLine value={spot} onChange={setSpot} label="Number line" />
+      <TraceCanvas guide={TRACES[0].strokes} drawn={ink} onChange={setInk} label="Trace pad" />
       <HintBubble text={null} thinkingLabel="Thinking" />
       <HintBubble text="What do you see first?" thinkingLabel="Thinking" />
       {TEXT_STYLES.map((s) => (

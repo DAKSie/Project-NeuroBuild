@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { HINTS } from '../mock/buddy';
 import { useStore } from '../store/useStore';
 import { routes } from './router';
 
@@ -44,6 +45,30 @@ test('a miss earns effort XP and retries the same story; a hit celebrates', asyn
   fireEvent.click(await screen.findByRole('button', { name: 'Red' }));
   expect(await screen.findByRole('heading', { name: 'You did it!' })).toBeTruthy();
   expect(useStore.getState()).toMatchObject({ xp: 60, completedActivities: ['read-en-1'] });
+});
+
+test('the buddy leads from a miss on the number line, with a hint, back home', async () => {
+  signIn();
+  useStore.getState().submitAnswer({ activityId: 'read-en-1', skill: 'reading', correct: true });
+  open('/buddy');
+  const wait = { timeout: 2000 };
+  expect(await screen.findByText(/number line/, {}, wait)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: "Yes, let's go" }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Check' }));
+  expect(await screen.findByText(HINTS.number.en[0], {}, wait)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+  fireEvent.change(await screen.findByRole('slider'), { target: { value: '7' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Next' }));
+  expect(await screen.findByRole('heading', { name: /Hi, Sunny Otter/ })).toBeTruthy();
+});
+
+test('a letter can be traced with the keyboard', async () => {
+  signIn();
+  open('/play/handwriting?id=trace-l');
+  for (let i = 0; i < 4; i++) fireEvent.keyDown(screen.getByRole('application'), { key: ' ' });
+  fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+  expect(await screen.findByRole('heading', { name: 'You did it!' })).toBeTruthy();
 });
 
 test('the text style cycles and can come back to wide', () => {
