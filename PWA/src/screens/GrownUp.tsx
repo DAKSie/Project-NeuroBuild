@@ -39,7 +39,9 @@ export function GrownUp() {
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
         {lines.map((line) => (
           <li key={line.icon} className="flex gap-3 rounded-card bg-surface p-4">
-            <span aria-hidden="true">{line.icon}</span>
+            <span aria-hidden="true" className={line.icon === '🤝' ? 'bob inline-block' : ''}>
+              {line.icon}
+            </span>
             {t(line.en, line.fil)}
           </li>
         ))}

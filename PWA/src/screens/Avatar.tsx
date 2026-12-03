@@ -31,7 +31,11 @@ export function Avatar() {
               checked={pickedAvatar === a.id}
               onChange={() => setAvatar(a.id)}
             >
-              <span className="text-3xl" role="img" aria-label={t(a.en, a.fil)}>
+              <span
+                className={`text-3xl ${pickedAvatar === a.id ? 'bob inline-block' : ''}`}
+                role="img"
+                aria-label={t(a.en, a.fil)}
+              >
                 {a.emoji}
               </span>
             </Choice>

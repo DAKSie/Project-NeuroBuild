@@ -28,7 +28,12 @@ export function NumberLinePlay() {
         label={t('Hear it', 'Pakinggan')}
         fallbackNote={t('No voice right now. Read along:', 'Walang boses ngayon. Sabayan:')}
       />
-      <p className="m-0">{t('Slide the balloon along the line.', 'Ilipat ang lobo sa linya.')}</p>
+      <p className="m-0">
+        <span aria-hidden="true" className="bob inline-block">
+          👉{' '}
+        </span>
+        {t('Slide the balloon along the line.', 'Ilipat ang lobo sa linya.')}
+      </p>
       <NumberLine value={value} onChange={setValue} label={question} />
       <Button
         className="mt-auto"

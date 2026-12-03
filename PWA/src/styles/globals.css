@@ -137,6 +137,12 @@
   .pop {
     animation: pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
+  .screen-forward {
+    animation: from-right 300ms ease-out;
+  }
+  .screen-back {
+    animation: from-left 300ms ease-out;
+  }
   .rise {
     animation: slide-up-small 300ms ease-out;
   }
@@ -163,6 +169,18 @@
     transform: scale(0.4);
   }
 }
+@keyframes from-right {
+  from {
+    transform: translateX(3rem);
+    opacity: 0.4;
+  }
+}
+@keyframes from-left {
+  from {
+    transform: translateX(-3rem);
+    opacity: 0.4;
+  }
+}
 @keyframes fade {
   from {
     opacity: 0;
@@ -181,7 +199,9 @@
     animation: none;
   }
   dialog.sheet[open],
-  .rise {
+  .rise,
+  .screen-forward,
+  .screen-back {
     animation: fade 300ms ease-out;
   }
 }

@@ -77,7 +77,9 @@ export function Reading() {
         )}
       </p>
       <Button variant="secondary" onClick={nextStyle}>
-        <span aria-hidden="true">🔤</span>
+        <span aria-hidden="true" className="bob inline-block">
+          🔤
+        </span>
         {t('Try a new style', 'Ibang istilo')} ({styleName})
       </Button>
       <p role="status" className="m-0 text-sm empty:hidden">

@@ -113,6 +113,16 @@ test('the comfort menu changes the live CSS variables and the language', () => {
   expect(screen.getByRole('heading', { name: 'Menu ng ginhawa' })).toBeTruthy();
 });
 
+test('reset demo is reachable from the keyboard; demo tips open', () => {
+  signIn();
+  open('/welcome');
+  fireEvent.click(screen.getByRole('button', { name: 'Demo tips' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+  fireEvent.click(screen.getByRole('button', { name: /Hold to reset/ }), { detail: 0 });
+  fireEvent.click(screen.getByRole('button', { name: 'Reset demo' }));
+  expect(useStore.getState()).toMatchObject({ onboarded: false, consent: false });
+});
+
 test('the text style cycles and can come back to wide', () => {
   signIn();
   open('/play/reading');

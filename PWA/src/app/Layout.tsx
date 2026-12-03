@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { Navigate, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { BottomNav } from '../components/BottomNav';
 import { READING_FONT } from '../components/TextBlock';
 import { useStore, type Tint } from '../store/useStore';
@@ -19,7 +19,8 @@ export function Layout() {
   const t = useT();
   const language = useStore((s) => s.language);
   const comfort = useStore((s) => s.comfortSettings);
-  const { pathname } = useLocation();
+  const { pathname, key } = useLocation();
+  const direction = useNavigationType() === 'POP' ? 'screen-back' : 'screen-forward';
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -35,7 +36,11 @@ export function Layout() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-[480px] flex-col overflow-x-clip bg-bg">
-      <main key={pathname} className="flex flex-1 flex-col gap-4 p-4">
+      <main
+        key={pathname}
+        // The very first screen (key "default") appears in place.
+        className={`flex flex-1 flex-col gap-4 p-4 ${key === 'default' ? '' : direction}`}
+      >
         <Outlet />
       </main>
       {TAB_ROUTES.includes(pathname) && (

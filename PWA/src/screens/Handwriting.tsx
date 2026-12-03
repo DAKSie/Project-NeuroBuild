@@ -34,6 +34,9 @@ export function Handwriting() {
       />
       <TraceCanvas guide={activity.strokes} drawn={drawn} onChange={setDrawn} label={question} />
       <p className="m-0 text-sm text-ink-2">
+        <span aria-hidden="true" className="bob inline-block">
+          ✏️{' '}
+        </span>
         {t(
           'Start at a green dot. On a keyboard, select the pad and press Space.',
           'Magsimula sa berdeng tuldok. Sa keyboard, piliin ang pad at pindutin ang Space.',

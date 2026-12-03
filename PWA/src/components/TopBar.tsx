@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useT } from '../app/useT';
 
 interface Props {
   title: string;
@@ -7,14 +8,15 @@ interface Props {
   right?: ReactNode;
 }
 
-export function TopBar({ title, backLabel = 'Go back', right }: Props) {
+export function TopBar({ title, backLabel, right }: Props) {
+  const t = useT();
   const navigate = useNavigate();
   const { key } = useLocation();
   return (
     <header className="flex items-center gap-3">
       <button
         type="button"
-        aria-label={backLabel}
+        aria-label={backLabel ?? t('Go back', 'Bumalik')}
         className="grid size-14 shrink-0 place-items-center rounded-full border-[1.5px] border-line bg-surface text-2xl active:scale-[0.97]"
         // A fresh visit has no history, so go home instead of leaving the app.
         onClick={() => (key === 'default' ? navigate('/home') : navigate(-1))}
