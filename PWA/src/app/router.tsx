@@ -1,5 +1,8 @@
 import { createHashRouter, Navigate, type RouteObject } from 'react-router-dom';
 import { Avatar } from '../screens/Avatar';
+import { FeedbackCorrect } from '../screens/FeedbackCorrect';
+import { FeedbackTryAgain } from '../screens/FeedbackTryAgain';
+import { Reading } from '../screens/Reading';
 import { GrownUp } from '../screens/GrownUp';
 import { Home } from '../screens/Home';
 import { Welcome } from '../screens/Welcome';
@@ -22,7 +25,15 @@ export const routes: RouteObject[] = [
       { path: '/welcome', element: <Welcome /> },
       { path: '/grown-up', element: <GrownUp /> },
       { path: '/avatar', element: <Avatar /> },
-      { element: <RequireProfile />, children: [{ path: '/home', element: <Home /> }] },
+      {
+        element: <RequireProfile />,
+        children: [
+          { path: '/home', element: <Home /> },
+          { path: '/play/reading', element: <Reading /> },
+          { path: '/feedback/correct', element: <FeedbackCorrect /> },
+          { path: '/feedback/try-again', element: <FeedbackTryAgain /> },
+        ],
+      },
     ],
   },
   { path: '*', element: <Navigate to="/welcome" replace /> },
