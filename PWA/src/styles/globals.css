@@ -62,3 +62,78 @@
     z-index: 50;
   }
 }
+
+@layer components {
+  .text-block {
+    font-size: 1.5rem;
+    line-height: 1.7;
+    font-family: var(--reading-font);
+  }
+  .text-block[data-style='wide'] {
+    letter-spacing: calc(var(--letter-spacing) + 0.03em);
+    word-spacing: 0.25em;
+  }
+  .text-block[data-style='standard'],
+  .text-block[data-style='italic'],
+  .text-block[data-style='cursive'] {
+    letter-spacing: calc(var(--letter-spacing) - 0.05em);
+  }
+  .text-block[data-style='italic'] {
+    font-style: italic;
+  }
+
+  .bob {
+    animation: bob 4s ease-in-out infinite;
+  }
+  .dot {
+    animation: bob 1.4s ease-in-out infinite;
+  }
+  dialog.sheet[open] {
+    animation: slide-up 300ms ease-out;
+  }
+  dialog.sheet::backdrop {
+    background: rgb(34 32 30 / 0.45);
+    animation: fade 300ms ease-out;
+  }
+  .rise {
+    animation: slide-up-small 300ms ease-out;
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-0.3rem);
+  }
+}
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes slide-up-small {
+  from {
+    transform: translateY(1.5rem);
+    opacity: 0;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+  .bob,
+  .dot {
+    animation: none;
+  }
+  dialog.sheet[open],
+  .rise {
+    animation: fade 300ms ease-out;
+  }
+}

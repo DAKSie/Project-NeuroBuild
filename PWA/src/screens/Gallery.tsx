@@ -1,0 +1,52 @@
+import { useState } from 'react';
+import { ActivityCard } from '../components/ActivityCard';
+import { AvatarTag } from '../components/AvatarTag';
+import { BottomNav } from '../components/BottomNav';
+import { BuddyAvatar } from '../components/BuddyAvatar';
+import { Button } from '../components/Button';
+import { HintBubble } from '../components/HintBubble';
+import { PhraseChip } from '../components/PhraseChip';
+import { ProgressBar } from '../components/ProgressBar';
+import { Sheet } from '../components/Sheet';
+import { StreakChip } from '../components/StreakChip';
+import { TEXT_STYLES, TextBlock } from '../components/TextBlock';
+import { TopBar } from '../components/TopBar';
+import { TTSButton } from '../components/TTSButton';
+import { XPChip } from '../components/XPChip';
+
+/** Development only: /#/dev/components */
+export default function Gallery() {
+  const [sheet, setSheet] = useState(false);
+  return (
+    <main className="mx-auto flex max-w-[480px] flex-col gap-4 bg-bg p-4">
+      <TopBar title="Components" />
+      <Button>Primary</Button>
+      <Button variant="secondary" onClick={() => setSheet(true)}>
+        Secondary (opens sheet)
+      </Button>
+      <div className="flex gap-2">
+        <XPChip xp={120} />
+        <StreakChip days={3} label="days" />
+      </div>
+      <ActivityCard to="." icon="📖" title="Reading" subtitle="A short story" />
+      <BuddyAvatar idle />
+      <HintBubble text={null} thinkingLabel="Thinking" />
+      <HintBubble text="What do you see first?" thinkingLabel="Thinking" />
+      {TEXT_STYLES.map((s) => (
+        <TextBlock key={s} textStyle={s}>
+          The cat sat on the mat. ({s})
+        </TextBlock>
+      ))}
+      <TTSButton text="The cat sat." lang="en" label="Hear it" fallbackNote="Read along:" />
+      <ProgressBar value={6} max={10} label="Team quest" />
+      <AvatarTag avatar="fox" nickname="Sunny Otter" />
+      <PhraseChip onClick={() => undefined}>Nice try!</PhraseChip>
+      <BottomNav items={[{ to: '/', icon: '🏠', label: 'Home' }]} />
+      {sheet && (
+        <Sheet label="Demo sheet" onClose={() => setSheet(false)}>
+          <p>Tap outside or press Escape to close.</p>
+        </Sheet>
+      )}
+    </main>
+  );
+}

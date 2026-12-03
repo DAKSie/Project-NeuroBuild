@@ -1,17 +1,31 @@
-import { createHashRouter, Navigate } from 'react-router-dom';
+import { createHashRouter, Navigate, type RouteObject } from 'react-router-dom';
+import { Avatar } from '../screens/Avatar';
+import { GrownUp } from '../screens/GrownUp';
+import { Home } from '../screens/Home';
+import { Welcome } from '../screens/Welcome';
+import { Layout, RequireProfile } from './Layout';
 
-function Shell() {
-  return (
-    <main className="mx-auto grid min-h-dvh max-w-[480px] place-content-center justify-items-center gap-4 bg-bg p-6">
-      <div className="rounded-card bg-ink p-4">
-        <img src="./logo.svg" alt="" width="160" height="120" />
-      </div>
-      <h1>GabAi</h1>
-    </main>
-  );
-}
+const devRoutes: RouteObject[] = import.meta.env.DEV
+  ? [
+      {
+        path: '/dev/components',
+        lazy: async () => ({ Component: (await import('../screens/Gallery')).default }),
+      },
+    ]
+  : [];
 
-export const router = createHashRouter([
-  { path: '/', element: <Shell /> },
-  { path: '*', element: <Navigate to="/" replace /> },
-]);
+export const routes: RouteObject[] = [
+  ...devRoutes,
+  {
+    element: <Layout />,
+    children: [
+      { path: '/welcome', element: <Welcome /> },
+      { path: '/grown-up', element: <GrownUp /> },
+      { path: '/avatar', element: <Avatar /> },
+      { element: <RequireProfile />, children: [{ path: '/home', element: <Home /> }] },
+    ],
+  },
+  { path: '*', element: <Navigate to="/welcome" replace /> },
+];
+
+export const router = createHashRouter(routes);
