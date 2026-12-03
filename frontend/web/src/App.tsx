@@ -30,7 +30,7 @@ export function App() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-8 p-6 text-center">
       <img src="/icon.svg" alt="" className="size-32" />
-      <h1 className="text-4xl font-bold text-blue-900">Kiddo Quest</h1>
+      <h1 className="text-4xl font-bold text-blue-900">We don't have a title 💔</h1>
       <p role="status" className="text-2xl">
         {messages[state]}
       </p>
