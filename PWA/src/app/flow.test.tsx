@@ -71,6 +71,35 @@ test('a letter can be traced with the keyboard', async () => {
   expect(await screen.findByRole('heading', { name: 'You did it!' })).toBeTruthy();
 });
 
+test('friend code, co-play with preset phrases, and block', async () => {
+  signIn();
+  open('/friends');
+  fireEvent.click(screen.getByRole('button', { name: 'Add friend' }));
+  expect(screen.getByText('Waiting for a grown-up')).toBeTruthy();
+  fireEvent.click(screen.getByRole('link', { name: 'Play together' }));
+  expect(await screen.findByRole('slider')).toBeTruthy();
+  expect(screen.queryByRole('textbox')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Nice try!' }));
+  fireEvent.change(screen.getByRole('slider'), { target: { value: '7' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+  expect(screen.getByText('You did it together!')).toBeTruthy();
+  expect(screen.getByRole('slider').getAttribute('aria-label')).toContain('7');
+  fireEvent.click(screen.getByRole('button', { name: 'Block' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Yes, block' }));
+  expect(await screen.findByRole('heading', { name: 'Friends' })).toBeTruthy();
+  expect(useStore.getState().friends.some((f) => f.id === 'f1')).toBe(false);
+});
+
+test('team quest and Me show shared progress and a freeze day', async () => {
+  signIn();
+  open('/team-quest');
+  expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('6');
+  expect(screen.getByText('Opens at 7')).toBeTruthy();
+  cleanup();
+  open('/me');
+  expect(screen.getByRole('img', { name: 'freeze day' })).toBeTruthy();
+});
+
 test('the text style cycles and can come back to wide', () => {
   signIn();
   open('/play/reading');

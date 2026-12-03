@@ -4,7 +4,11 @@ import { Buddy } from '../screens/Buddy';
 import { FeedbackCorrect } from '../screens/FeedbackCorrect';
 import { FeedbackTryAgain } from '../screens/FeedbackTryAgain';
 import { Reading } from '../screens/Reading';
+import { Friends } from '../screens/Friends';
 import { GrownUp } from '../screens/GrownUp';
+import { Me } from '../screens/Me';
+import { PlayTogether } from '../screens/PlayTogether';
+import { TeamQuest } from '../screens/TeamQuest';
 import { Handwriting } from '../screens/Handwriting';
 import { NumberLinePlay } from '../screens/NumberLinePlay';
 import { Home } from '../screens/Home';
@@ -36,6 +40,10 @@ export const routes: RouteObject[] = [
           { path: '/play/reading', element: <Reading /> },
           { path: '/play/number-line', element: <NumberLinePlay /> },
           { path: '/play/handwriting', element: <Handwriting /> },
+          { path: '/friends', element: <Friends /> },
+          { path: '/play/together', element: <PlayTogether /> },
+          { path: '/team-quest', element: <TeamQuest /> },
+          { path: '/me', element: <Me /> },
           { path: '/feedback/correct', element: <FeedbackCorrect /> },
           { path: '/feedback/try-again', element: <FeedbackTryAgain /> },
         ],
