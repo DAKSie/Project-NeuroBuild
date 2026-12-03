@@ -55,9 +55,10 @@ test('it thinks for 600 to 900 ms and never repeats the last activity', async ()
   const idea = mockBuddy.suggestNext({
     language: 'en',
     completedActivities: [],
+    skillLog: [],
     answerAttempts: [{ activityId: 'read-en-1', skill: 'reading', correct: false }],
   });
   await vi.advanceTimersByTimeAsync(900);
-  expect(await idea).toMatchObject({ skill: 'reading', activityId: 'read-en-2' });
+  expect(await idea).toMatchObject({ activityId: 'rhyme-en-1' });
   vi.useRealTimers();
 });

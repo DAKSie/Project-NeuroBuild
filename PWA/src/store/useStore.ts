@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import type { SkillLog } from '../lib/skillRouter';
+import type { SkillItem } from '../mock/skills';
 import { afterAnswer, START, stepDown, type SkillProgress } from '../lib/level';
 import { addDays, recordPlay, toDay, weekStart, type StreakState } from '../lib/streak';
 import type { Lang } from '../lib/tts';
@@ -16,7 +18,11 @@ export interface ComfortSettings {
   letterSpacing: number;
   tint: Tint;
   soundOn: boolean;
+  /** How long a Word Wall word stays on screen. */
+  flashMs?: number;
 }
+
+export type Note = 'first' | 'smoother' | 'steady';
 
 export interface Attempt {
   activityId: string;
@@ -38,6 +44,11 @@ export interface Data extends StreakState {
   skills: Record<Skill, SkillProgress>;
   /** Activities stepped down with "Make it easier", by number of steps. */
   eased: Record<string, number>;
+  skillLog: SkillLog[];
+  /** Own best warm-up time per game, in milliseconds. */
+  bests: Record<string, number>;
+  /** Words collected on the Word Wall shelf. */
+  wall: string[];
   friends: Friend[];
   answerAttempts: Attempt[];
 }
@@ -49,6 +60,8 @@ interface Actions {
   setComfort: (patch: Partial<ComfortSettings>) => void;
   submitAnswer: (attempt: Attempt) => number;
   easeActivity: (skill: Skill, activityId: string) => void;
+  submitSkill: (item: SkillItem, correct: boolean, ms: number) => { xp: number; note?: Note };
+  keepWord: (word: string) => void;
   addFriend: (code: string) => boolean;
   blockFriend: (id: string) => void;
   reset: () => void;
@@ -79,6 +92,9 @@ export function initialData(today = toDay(new Date())): Data {
     completedActivities: [],
     skills: { reading: START, number: START, handwriting: START },
     eased: {},
+    skillLog: [],
+    bests: {},
+    wall: [],
     friends: FRIENDS,
     answerAttempts: [],
   };
@@ -136,6 +152,36 @@ export const useStore = create<Data & Actions>()(
           eased: { ...s.eased, [id]: (s.eased[id] ?? 0) + 1 },
           skills: { ...s.skills, [skill]: { ...s.skills[skill], run: 0 } },
         })),
+      submitSkill: (item, correct, ms) => {
+        const s = get();
+        const entry: SkillLog = {
+          tag: item.tag,
+          kind: item.kind,
+          activityId: item.id,
+          correct,
+          responseTimeMs: ms,
+          hintsUsed: s.skillLog.filter((a) => a.activityId === item.id && !a.correct).length,
+          level: levelFor(s, 'reading', item.id),
+          day: toDay(new Date()),
+        };
+        // Warm-ups compare only with the child's own best. Speed never changes XP.
+        const speedy = item.tag === 'RAN';
+        const best = s.bests[item.kind];
+        const note: Note | undefined = !speedy
+          ? undefined
+          : best === undefined
+            ? 'first'
+            : ms < best
+              ? 'smoother'
+              : 'steady';
+        set({
+          skillLog: [...s.skillLog, entry].slice(-200),
+          bests: speedy ? { ...s.bests, [item.kind]: Math.min(best ?? ms, ms) } : s.bests,
+        });
+        const xp = get().submitAnswer({ activityId: item.id, skill: 'reading', correct });
+        return { xp, note };
+      },
+      keepWord: (word) => set((s) => ({ wall: [...new Set([...s.wall, word])].slice(-30) })),
       addFriend: (code) => {
         const s = get();
         if (code.trim().toUpperCase() !== DEMO_FRIEND_CODE) return false;

@@ -6,13 +6,21 @@
  */
 import type { Lang } from '../lib/tts';
 import type { Data } from '../store/useStore';
+import type { IconName } from '../lib/icons';
+import { nextGame } from '../lib/skillRouter';
 import { findActivity, pickActivity, SKILLS, type Skill } from './activities';
+import { findItem, GAMES, pickItem, TRACKS, type Tag } from './skills';
 
-export type BuddyState = Pick<Data, 'answerAttempts' | 'completedActivities' | 'language'>;
+export type BuddyState = Pick<
+  Data,
+  'answerAttempts' | 'completedActivities' | 'language' | 'skillLog'
+>;
 
 export interface Suggestion {
-  skill: Skill;
   activityId: string;
+  path: string;
+  icon: IconName;
+  title: string;
   message: string;
 }
 
@@ -50,6 +58,13 @@ const IDEAS: Record<Skill, Record<Lang, string>> = {
   },
 };
 
+const PRACTICE: Record<Tag, Record<Lang, string>> = {
+  PHON: { en: "Let's play with sounds today!", fil: 'Maglaro tayo ng mga tunog!' },
+  ORTHO: { en: "Let's collect some words today!", fil: 'Mangolekta tayo ng mga salita!' },
+  RAN: { en: "Let's do a naming warm-up!", fil: 'Magpainit tayo sa pagpapangalan!' },
+  DUAL: { en: "Let's mix sounds and a warm-up!", fil: 'Paghaluin natin ang tunog at pampainit!' },
+};
+
 /** Number and trace hints never name a number or a spot on the line. Reading hints live on each activity. */
 export const HINTS: Record<'number' | 'handwriting', Record<Lang, string[]>> = {
   number: {
@@ -81,6 +96,10 @@ export const HINTS: Record<'number' | 'handwriting', Record<Lang, string[]>> = {
 };
 
 export function hintFor(activityId: string, attemptCount: number, language: Lang): string {
+  const item = findItem(activityId);
+  if (item) {
+    return item.hintLadder[Math.min(Math.max(attemptCount, 1), item.hintLadder.length) - 1];
+  }
   const activity = findActivity(activityId);
   if (!activity) return IDEAS.reading[language];
   const hints = activity.skill === 'reading' ? activity.hints : HINTS[activity.skill][language];
@@ -95,12 +114,32 @@ const think = <T>(key: string, value: T) =>
   new Promise<T>((resolve) => setTimeout(() => resolve(value), thinkingMs(key)));
 
 export const mockBuddy: BuddyClient = {
-  suggestNext({ answerAttempts, completedActivities, language }, skip = 0) {
+  suggestNext({ answerAttempts, completedActivities, language, skillLog }, skip = 0) {
+    // First idea: the practice router. "Pick something else" walks the other skills.
     const ranked = rankSkills(answerAttempts);
-    const skill = ranked[skip % ranked.length];
+    const turn = skip % (ranked.length + 1);
+    if (turn === 0) {
+      const kind = nextGame(skillLog);
+      const { tag, en, fil } = GAMES[kind];
+      const { id } = pickItem(kind, language, completedActivities);
+      return think(id, {
+        activityId: id,
+        path: `/play/skill/${kind}?id=${id}`,
+        icon: TRACKS[tag].icon,
+        title: language === 'fil' ? fil : en,
+        message: PRACTICE[tag][language],
+      });
+    }
+    const skill = ranked[turn - 1];
     const last = answerAttempts.at(-1)?.activityId;
     const activityId = pickActivity(skill, language, completedActivities, last).id;
-    return think(activityId, { skill, activityId, message: IDEAS[skill][language] });
+    return think(activityId, {
+      activityId,
+      path: `${SKILLS[skill].path}?id=${activityId}`,
+      icon: SKILLS[skill].icon,
+      title: SKILLS[skill][language],
+      message: IDEAS[skill][language],
+    });
   },
   getHint(activityId, attemptCount, language) {
     return think(activityId, hintFor(activityId, attemptCount, language));

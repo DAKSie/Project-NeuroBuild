@@ -8,6 +8,8 @@ import { Friends } from '../screens/Friends';
 import { GrownUp } from '../screens/GrownUp';
 import { Me } from '../screens/Me';
 import { PlayTogether } from '../screens/PlayTogether';
+import { SkillPlay } from '../screens/SkillPlay';
+import { Track, Tracks } from '../screens/Tracks';
 import { TeamQuest } from '../screens/TeamQuest';
 import { Handwriting } from '../screens/Handwriting';
 import { NumberLinePlay } from '../screens/NumberLinePlay';
@@ -44,6 +46,9 @@ export const routes: RouteObject[] = [
           { path: '/play/together', element: <PlayTogether /> },
           { path: '/team-quest', element: <TeamQuest /> },
           { path: '/me', element: <Me /> },
+          { path: '/tracks', element: <Tracks /> },
+          { path: '/tracks/:track', element: <Track /> },
+          { path: '/play/skill/:kind', element: <SkillPlay /> },
           { path: '/feedback/correct', element: <FeedbackCorrect /> },
           { path: '/feedback/try-again', element: <FeedbackTryAgain /> },
         ],

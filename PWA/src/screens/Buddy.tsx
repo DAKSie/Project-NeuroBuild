@@ -6,7 +6,6 @@ import { useT } from '../app/useT';
 import { Button } from '../components/Button';
 import { HintBubble } from '../components/HintBubble';
 import { TopBar } from '../components/TopBar';
-import { SKILLS } from '../mock/activities';
 
 export function Buddy() {
   const t = useT();
@@ -19,19 +18,14 @@ export function Buddy() {
       <HintBubble text={idea?.message ?? null} thinkingLabel={t('Thinking', 'Nag-iisip')} />
       {idea && (
         <p className="rise m-0 flex items-center gap-4 rounded-card bg-surface p-4 text-2xl font-bold">
-          <AppIcon name={SKILLS[idea.skill].icon} size={44} className="bob" decorative />
-          {t(SKILLS[idea.skill].en, SKILLS[idea.skill].fil)}
+          <AppIcon name={idea.icon} size={44} className="bob" decorative />
+          {idea.title}
         </p>
       )}
       <Button
         className="mt-auto"
         disabled={!idea}
-        onClick={() =>
-          idea &&
-          navigate(`${SKILLS[idea.skill].path}?id=${idea.activityId}`, {
-            state: { fromBuddy: true },
-          })
-        }
+        onClick={() => idea && navigate(idea.path, { state: { fromBuddy: true } })}
       >
         {t("Yes, let's go", 'Sige, tara')}
       </Button>

@@ -39,6 +39,14 @@ export function FeedbackCorrect() {
       </span>
       <h1 className="m-0">{t('You did it!', 'Nagawa mo!')}</h1>
       <p className="m-0">{t('Your careful work paid off.', 'Nagbunga ang tiyaga mo.')}</p>
+      {state.note && (
+        <p className="m-0 font-bold">
+          {state.note === 'smoother' && t('Smoother than last time!', 'Mas madulas kaysa dati!')}
+          {state.note === 'steady' && t('Nice steady warm-up!', 'Maayos na pampainit!')}
+          {state.note === 'first' &&
+            t('You set your first warm-up pace!', 'Nagawa mo ang unang bilis mo!')}
+        </p>
+      )}
       <p className="m-0 rounded-full border-2 border-xp bg-surface px-6 py-2 text-3xl font-bold">
         <AppIcon name="xp" size={36} decorative /> +<CountUp to={state.xp} /> XP
       </p>

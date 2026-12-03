@@ -22,7 +22,7 @@ export function ComfortSheet({ onClose }: { onClose: () => void }) {
   const title = t('Comfort menu', 'Menu ng ginhawa');
 
   const slider = (
-    key: 'fontScale' | 'letterSpacing',
+    key: 'fontScale' | 'letterSpacing' | 'flashMs',
     label: string,
     min: number,
     max: number,
@@ -36,7 +36,7 @@ export function ComfortSheet({ onClose }: { onClose: () => void }) {
         min={min}
         max={max}
         step={step}
-        value={settings[key]}
+        value={settings[key] ?? 1500}
         onChange={(e) => setComfort({ [key]: Number(e.target.value) })}
       />
     </label>
@@ -51,6 +51,7 @@ export function ComfortSheet({ onClose }: { onClose: () => void }) {
       {/* Never below 1, so body text stays at 18px or more. */}
       {slider('fontScale', t('Text size', 'Laki ng letra'), 1, 1.4, 0.1)}
       {slider('letterSpacing', t('Letter spacing', 'Pagitan ng letra'), 0, 0.15, 0.01)}
+      {slider('flashMs', t('Word showing time', 'Tagal ng pagpapakita ng salita'), 800, 4000, 200)}
       <fieldset className="m-0 border-0 p-0">
         <legend className="mb-2 font-bold">{t('Screen tint', 'Kulay ng screen')}</legend>
         <div className="grid grid-cols-2 gap-2">

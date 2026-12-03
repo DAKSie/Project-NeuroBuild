@@ -46,3 +46,12 @@
   on the pad is fixed strokes, so it looks the same at every level.
 - **Level names** are the only thing shown to the child; font names appear only in code and credits.
 - **No UI credits line:** both icon sets are MIT licensed, which needs no on-screen attribution.
+- **Practice tracks** reach the child from Home ("Practice tracks") and from the buddy, whose first
+  idea now comes from `skillRouter`; "Pick something else" walks reading, number sense and
+  handwriting. They count as reading for XP, level, streak and quest.
+- **"At most 3 buttons"** is read as at most three answer choices; "Hear it", the level button and
+  back stay available.
+- **Sliding sounds together** uses a native range input (drag or arrow keys). Naming is self-paced
+  taps with a scripted mic. The pace bar counts items done; the comparison with the child's own
+  best is given in words at the end.
+- **Weekly grown-up view** is not built; the attempts it needs are logged on the device.

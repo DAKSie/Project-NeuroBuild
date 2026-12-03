@@ -46,6 +46,12 @@ export function Home() {
           subtitle={subtitles[skill]}
         />
       ))}
+      <ActivityCard
+        to="/tracks"
+        icon="puzzle"
+        title={t('Practice tracks', 'Mga landas ng ensayo')}
+        subtitle={t('Sounds, words and warm-ups', 'Tunog, salita at pampainit')}
+      />
       <section className="flex flex-col gap-3 rounded-card border-[1.5px] border-line p-4">
         <h2 className="m-0">{t('Your buddy has an idea', 'May ideya ang kaibigan mo')}</h2>
         <HintBubble text={idea?.message ?? null} thinkingLabel={t('Thinking', 'Nag-iisip')} />

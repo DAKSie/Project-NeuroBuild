@@ -13,6 +13,8 @@ export interface FeedbackState extends PlayState {
   xp: number;
   /** How many misses this activity has had, for gentler-to-clearer hints. */
   misses: number;
+  /** Warm-up games: how this round went against the child's own best. */
+  note?: 'first' | 'smoother' | 'steady';
 }
 
 /** The activity asked for by `?id=`, or the next one for this skill. */
