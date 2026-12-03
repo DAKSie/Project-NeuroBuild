@@ -1,3 +1,5 @@
+import { HintBuddy } from '../components/buddy/LiveBuddy';
+import { useMoodOnOpen } from '../hooks/useBuddyMood';
 import { useActivity, useFinish } from '../app/useActivity';
 import { useT } from '../app/useT';
 import { Button } from '../components/Button';
@@ -15,6 +17,7 @@ export function Reading() {
   const t = useT();
   const activity = useActivity('reading');
   const finish = useFinish();
+  useMoodOnOpen('idle');
   const soundOn = useStore((s) => s.comfortSettings.soundOn);
   const level = useStore((s) => levelFor(s, 'reading', activity.id));
   const item = READING.indexOf(activity);
@@ -22,6 +25,7 @@ export function Reading() {
   return (
     <>
       <TopBar title={t('Reading', 'Pagbasa')} />
+      <HintBuddy activityId={activity.id} />
       <LevelRow skill="reading" activityId={activity.id} />
       <TextBlock level={level} item={item}>
         {activity.story}

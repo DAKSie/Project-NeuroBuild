@@ -1,3 +1,5 @@
+import { HintBuddy } from '../components/buddy/LiveBuddy';
+import { useMoodOnOpen } from '../hooks/useBuddyMood';
 import { AppIcon } from '../components/AppIcon';
 import { LevelRow } from '../components/LevelRow';
 import { useState } from 'react';
@@ -16,6 +18,7 @@ export function Handwriting() {
   const t = useT();
   const activity = useActivity('handwriting');
   const finish = useFinish();
+  useMoodOnOpen('idle');
   const language = useStore((s) => s.language);
   const soundOn = useStore((s) => s.comfortSettings.soundOn);
   const [drawn, setDrawn] = useState<Point[][]>([]);
@@ -26,6 +29,7 @@ export function Handwriting() {
   return (
     <>
       <TopBar title={t('Handwriting', 'Pagsulat')} />
+      <HintBuddy activityId={activity.id} />
       <LevelRow skill="handwriting" activityId={activity.id} />
       <h2 className="m-0 text-3xl">
         {prompt}{' '}

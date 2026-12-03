@@ -1,10 +1,9 @@
+import { useMoodOnOpen } from '../hooks/useBuddyMood';
 import { AppIcon } from '../components/AppIcon';
-import confetti from 'canvas-confetti';
-import { useEffect } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import type { FeedbackState } from '../app/useActivity';
 import { useT } from '../app/useT';
-import { BuddyAvatar } from '../components/BuddyAvatar';
+import { LiveBuddy } from '../components/buddy/LiveBuddy';
 import { Button } from '../components/Button';
 import { CountUp } from '../components/CountUp';
 import { ProgressBar } from '../components/ProgressBar';
@@ -17,26 +16,12 @@ export function FeedbackCorrect() {
   const state = useLocation().state as FeedbackState | null;
   const quest = useStore(questThisWeek);
 
-  useEffect(() => {
-    void confetti({
-      particleCount: 40,
-      spread: 60,
-      startVelocity: 25,
-      origin: { y: 0.35 },
-      disableForReducedMotion: true,
-    });
-    // Confetti belongs to this screen only: it must not drift onto the next one.
-    return () => {
-      confetti.reset();
-    };
-  }, []);
+  useMoodOnOpen('cheering', 2000);
 
   if (!state) return <Navigate to="/home" replace />;
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-      <span className="bob">
-        <BuddyAvatar mood="cheer" size="8rem" />
-      </span>
+      <LiveBuddy />
       <h1 className="m-0">{t('You did it!', 'Nagawa mo!')}</h1>
       <p className="m-0">{t('Your careful work paid off.', 'Nagbunga ang tiyaga mo.')}</p>
       {state.note && (

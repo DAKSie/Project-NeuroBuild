@@ -1,6 +1,6 @@
 import { createHashRouter, Navigate, type RouteObject } from 'react-router-dom';
 import { Avatar } from '../screens/Avatar';
-import { Buddy } from '../screens/Buddy';
+import { BuddyScreen } from '../screens/Buddy';
 import { FeedbackCorrect } from '../screens/FeedbackCorrect';
 import { FeedbackTryAgain } from '../screens/FeedbackTryAgain';
 import { Reading } from '../screens/Reading';
@@ -20,6 +20,10 @@ import { Layout, RequireProfile } from './Layout';
 const devRoutes: RouteObject[] = import.meta.env.DEV
   ? [
       {
+        path: '/dev/buddy',
+        lazy: async () => ({ Component: (await import('../screens/BuddyGallery')).default }),
+      },
+      {
         path: '/dev/components',
         lazy: async () => ({ Component: (await import('../screens/Gallery')).default }),
       },
@@ -38,7 +42,7 @@ export const routes: RouteObject[] = [
         element: <RequireProfile />,
         children: [
           { path: '/home', element: <Home /> },
-          { path: '/buddy', element: <Buddy /> },
+          { path: '/buddy', element: <BuddyScreen /> },
           { path: '/play/reading', element: <Reading /> },
           { path: '/play/number-line', element: <NumberLinePlay /> },
           { path: '/play/handwriting', element: <Handwriting /> },

@@ -49,6 +49,8 @@ export interface Data extends StreakState {
   bests: Record<string, number>;
   /** Words collected on the Word Wall shelf. */
   wall: string[];
+  /** Team milestones the buddy has already cheered. */
+  cheered: number;
   friends: Friend[];
   answerAttempts: Attempt[];
 }
@@ -62,6 +64,7 @@ interface Actions {
   easeActivity: (skill: Skill, activityId: string) => void;
   submitSkill: (item: SkillItem, correct: boolean, ms: number) => { xp: number; note?: Note };
   keepWord: (word: string) => void;
+  setCheered: (count: number) => void;
   addFriend: (code: string) => boolean;
   blockFriend: (id: string) => void;
   reset: () => void;
@@ -95,6 +98,7 @@ export function initialData(today = toDay(new Date())): Data {
     skillLog: [],
     bests: {},
     wall: [],
+    cheered: 1,
     friends: FRIENDS,
     answerAttempts: [],
   };
@@ -181,6 +185,7 @@ export const useStore = create<Data & Actions>()(
         const xp = get().submitAnswer({ activityId: item.id, skill: 'reading', correct });
         return { xp, note };
       },
+      setCheered: (cheered) => set({ cheered }),
       keepWord: (word) => set((s) => ({ wall: [...new Set([...s.wall, word])].slice(-30) })),
       addFriend: (code) => {
         const s = get();

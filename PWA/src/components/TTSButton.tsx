@@ -1,6 +1,6 @@
 import { AppIcon } from './AppIcon';
 import { useEffect, useState } from 'react';
-import { speak, stopSpeaking, type Lang } from '../lib/tts';
+import { simulateSpeech, speak, stopSpeaking, type Lang } from '../lib/tts';
 import { Button } from './Button';
 
 interface Props {
@@ -25,6 +25,7 @@ export function TTSButton({ text, lang, label, fallbackNote, soundOn = true }: P
   }, [word, words.length]);
 
   const play = () => {
+    if (!soundOn) simulateSpeech(text);
     if (!soundOn || !speak(text, lang, () => setWord(0))) setWord(0);
     else setWord(-1);
   };

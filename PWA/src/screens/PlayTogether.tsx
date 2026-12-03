@@ -1,3 +1,5 @@
+import { LiveBuddy } from '../components/buddy/LiveBuddy';
+import { useBuddyMood, useMoodOnOpen } from '../hooks/useBuddyMood';
 import { AppIcon } from '../components/AppIcon';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
@@ -51,7 +53,8 @@ function Game({ friend }: { friend: Friend }) {
     null,
   );
   const [panel, setPanel] = useState<'block' | 'report' | 'reported' | null>(null);
-  const hint = useHint(activity.id, misses);
+  useMoodOnOpen('idle');
+  const hint = useHint(misses ? activity.id : '', misses);
   const question = t(
     `Together: where does ${activity.target} go?`,
     `Sabay tayo: saan ang ${activity.target}?`,
@@ -73,6 +76,7 @@ function Game({ friend }: { friend: Friend }) {
     const correct = checkNumber(activity, value);
     useStore.getState().submitAnswer({ activityId: activity.id, skill: 'number', correct });
     setResult(correct ? 'done' : 'miss');
+    if (correct) useBuddyMood.getState().setMood('cheering', { holdMs: 2000 });
     if (!correct) setMisses(misses + 1);
   };
 
@@ -84,6 +88,9 @@ function Game({ friend }: { friend: Friend }) {
         <span className="bob inline-block">
           <AvatarTag avatar={friend.avatar} nickname={friend.nickname} />
         </span>
+      </div>
+      <div className="flex justify-center">
+        <LiveBuddy size="md" />
       </div>
       <h2 className="m-0">{question}</h2>
       <TTSButton

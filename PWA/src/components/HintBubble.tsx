@@ -1,4 +1,4 @@
-import { BuddyAvatar } from './BuddyAvatar';
+import { Buddy } from './buddy/Buddy';
 
 interface Props {
   text: string | null;
@@ -9,7 +9,7 @@ interface Props {
 export function HintBubble({ text, thinkingLabel }: Props) {
   return (
     <div className="rise flex items-start gap-3" role="status">
-      <BuddyAvatar mood={text ? 'happy' : 'think'} size="3.5rem" />
+      <Buddy mood={text ? 'idle' : 'thinking'} size="sm" still />
       <div className="flex-1 rounded-card rounded-tl-none border-[1.5px] border-line bg-surface p-4">
         {text ?? (
           <span className="flex items-center gap-1">

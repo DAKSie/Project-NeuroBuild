@@ -15,21 +15,63 @@ export function findVoice(voices: SpeechSynthesisVoice[], lang: Lang) {
   return matches.find((v) => v.localService) ?? matches[0];
 }
 
+type Listener = (speaking: boolean) => void;
+const listeners = new Set<Listener>();
+let speaking = false;
+let pretend: ReturnType<typeof setTimeout> | undefined;
+/** Chrome drops events of utterances that are no longer referenced. */
+let current: SpeechSynthesisUtterance | undefined;
+
+export const isSpeaking = () => speaking;
+
+/** Hear about speech starting (true) and ending (false). */
+export function onSpeaking(listener: Listener) {
+  listeners.add(listener);
+  return () => void listeners.delete(listener);
+}
+
+function announce(next: boolean) {
+  clearTimeout(pretend);
+  if (speaking === next) return;
+  speaking = next;
+  listeners.forEach((l) => l(next));
+}
+
+/** No sound: "talk" for about as long as the line would take. */
+export function simulateSpeech(text: string) {
+  announce(true);
+  clearTimeout(pretend);
+  pretend = setTimeout(() => announce(false), Math.min(8000, Math.max(1000, text.length * 60)));
+}
+
 /** Returns false when there is no suitable voice, so the caller can show a visual fallback. */
 export function speak(text: string, lang: Lang, onError?: () => void): boolean {
   const s = synth();
   const voice = s && findVoice(s.getVoices(), lang);
-  if (!s || !voice) return false;
+  if (!s || !voice) {
+    simulateSpeech(text);
+    return false;
+  }
   s.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.voice = voice;
   utterance.lang = voice.lang;
   utterance.rate = 0.85;
+  // A newer line replaces this one, so only the latest may end the talking.
+  const finish = () => current === utterance && announce(false);
+  utterance.onend = finish;
   utterance.onerror = (e) => {
+    finish();
     if (e.error !== 'canceled' && e.error !== 'interrupted') onError?.();
   };
+  current = utterance;
+  announce(true);
   s.speak(utterance);
   return true;
 }
 
-export const stopSpeaking = () => synth()?.cancel();
+export function stopSpeaking() {
+  current = undefined;
+  synth()?.cancel();
+  announce(false);
+}

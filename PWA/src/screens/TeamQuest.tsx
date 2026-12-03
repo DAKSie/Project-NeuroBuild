@@ -1,3 +1,6 @@
+import { useEffect } from 'react';
+import { LiveBuddy } from '../components/buddy/LiveBuddy';
+import { useBuddyMood, useMoodOnOpen } from '../hooks/useBuddyMood';
 import { AppIcon } from '../components/AppIcon';
 import { useT } from '../app/useT';
 import { ProgressBar } from '../components/ProgressBar';
@@ -10,12 +13,22 @@ import { questThisWeek, useStore } from '../store/useStore';
 export function TeamQuest() {
   const t = useT();
   const progress = useStore(questThisWeek);
+  useMoodOnOpen('idle');
+  useEffect(() => {
+    const { cheered, setCheered } = useStore.getState();
+    const unlocked = ACHIEVEMENTS.filter((a) => progress >= a.at).length;
+    if (unlocked > cheered) useBuddyMood.getState().setMood('cheering', { holdMs: 2000 });
+    if (unlocked !== cheered) setCheered(unlocked);
+  }, [progress]);
   const { friends, avatar, nickname } = useStore();
   const team = [{ id: 'me', avatar, nickname }, ...friends.filter((f) => !f.waiting)];
 
   return (
     <>
       <TopBar title={t('Team quest', 'Misyon ng tropa')} />
+      <div className="flex justify-center">
+        <LiveBuddy size="md" />
+      </div>
       <ProgressBar value={progress} max={QUEST_MAX} label={t('Together', 'Sama-sama')} />
       <p className="m-0 text-sm">
         <AppIcon name="refresh" size={24} decorative />{' '}

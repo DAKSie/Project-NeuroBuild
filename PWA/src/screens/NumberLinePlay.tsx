@@ -1,3 +1,5 @@
+import { HintBuddy } from '../components/buddy/LiveBuddy';
+import { useMoodOnOpen } from '../hooks/useBuddyMood';
 import { AppIcon } from '../components/AppIcon';
 import { useState } from 'react';
 import { useActivity, useFinish } from '../app/useActivity';
@@ -13,6 +15,7 @@ export function NumberLinePlay() {
   const t = useT();
   const activity = useActivity('number');
   const finish = useFinish();
+  useMoodOnOpen('idle');
   const language = useStore((s) => s.language);
   const soundOn = useStore((s) => s.comfortSettings.soundOn);
   const [value, setValue] = useState(0);
@@ -21,6 +24,7 @@ export function NumberLinePlay() {
   return (
     <>
       <TopBar title={t('Number sense', 'Mga numero')} />
+      <HintBuddy activityId={activity.id} />
       <h2 className="m-0 text-3xl">{question}</h2>
       <TTSButton
         text={question}

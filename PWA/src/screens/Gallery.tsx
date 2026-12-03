@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ActivityCard } from '../components/ActivityCard';
 import { AvatarTag } from '../components/AvatarTag';
 import { BottomNav } from '../components/BottomNav';
-import { BuddyAvatar } from '../components/BuddyAvatar';
+import { Buddy } from '../components/buddy/Buddy';
 import { ComfortSheet } from '../components/ComfortSheet';
 import { Button } from '../components/Button';
 import { HintBubble } from '../components/HintBubble';
@@ -40,7 +40,7 @@ export default function Gallery() {
         <StreakChip days={3} label="days" />
       </div>
       <ActivityCard to="." icon="reading" title="Reading" subtitle="A short story" />
-      <BuddyAvatar idle />
+      <Buddy mood="idle" />
       <NumberLine value={spot} onChange={setSpot} label="Number line" />
       <TraceCanvas guide={TRACES[0].strokes} drawn={ink} onChange={setInk} label="Trace pad" />
       <HintBubble text={null} thinkingLabel="Thinking" />

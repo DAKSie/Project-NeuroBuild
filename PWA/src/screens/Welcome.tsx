@@ -1,3 +1,5 @@
+import { LiveBuddy } from '../components/buddy/LiveBuddy';
+import { useMoodOnOpen } from '../hooks/useBuddyMood';
 import { AppIcon } from '../components/AppIcon';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -28,6 +30,7 @@ export function Welcome() {
   const t = useT();
   const ready = useStore((s) => s.consent && s.onboarded);
   const install = useInstall();
+  useMoodOnOpen('waving', 4000);
   const [sheet, setSheet] = useState<'reset' | 'tips' | null>(null);
   const hold = useRef<ReturnType<typeof setTimeout>>(undefined);
   const release = () => clearTimeout(hold.current);
@@ -53,6 +56,7 @@ export function Welcome() {
         </span>
       </button>
       <h1 className="m-0 text-4xl">GabAi</h1>
+      <LiveBuddy size="md" />
       <p className="m-0 text-xl">{t('Learn, play, grow', 'Matuto, maglaro, lumago')}</p>
       <Link to={ready ? '/home' : '/grown-up'} className={`${buttonClass()} w-full`}>
         {t("Let's start", 'Simulan na')}

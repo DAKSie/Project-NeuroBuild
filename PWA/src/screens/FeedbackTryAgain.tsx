@@ -1,9 +1,10 @@
+import { useMoodOnOpen } from '../hooks/useBuddyMood';
 import { AppIcon } from '../components/AppIcon';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import type { FeedbackState } from '../app/useActivity';
 import { useHint } from '../app/useBuddy';
 import { useT } from '../app/useT';
-import { BuddyAvatar } from '../components/BuddyAvatar';
+import { LiveBuddy } from '../components/buddy/LiveBuddy';
 import { Button } from '../components/Button';
 import { buttonClass } from '../components/buttonClass';
 import { HintBubble } from '../components/HintBubble';
@@ -12,13 +13,13 @@ export function FeedbackTryAgain() {
   const t = useT();
   const navigate = useNavigate();
   const state = useLocation().state as FeedbackState | null;
-  const hint = useHint(state?.activityId ?? '', state?.misses ?? 1);
+  // A moment of encouragement before the buddy turns to the hint.
+  useMoodOnOpen('encouraging');
+  const hint = useHint(state?.activityId ?? '', state?.misses ?? 1, 1600);
   if (!state) return <Navigate to="/home" replace />;
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-      <span className="bob">
-        <BuddyAvatar size="8rem" />
-      </span>
+      <LiveBuddy />
       <h1 className="m-0">{t('Good try!', 'Magandang subok!')}</h1>
       <p className="m-0">{t('Trying is how we grow.', 'Sa pagsubok tayo lumalago.')}</p>
       <p className="m-0 rounded-full border-2 border-retry bg-surface px-6 py-2 font-bold">

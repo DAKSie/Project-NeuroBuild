@@ -55,3 +55,10 @@
   taps with a scripted mic. The pace bar counts items done; the comparison with the child's own
   best is given in words at the end.
 - **Weekly grown-up view** is not built; the attempts it needs are logged on the device.
+- **One lively buddy per screen:** the small one beside a hint bubble is still.
+- **Try-again** shows the encouraging face for about 1.6 s, then thinks and speaks the hint.
+- **Buddy lines are read aloud** automatically (hints and suggestions) unless sound is off.
+- **Confetti** now comes from the cheering mood instead of the success screen.
+- **Rive and Lottie runtimes are precached** even while off, as the patch asks. That adds several
+  megabytes to the offline download.
+- **The buddy's button** on Home reads the suggestion aloud; on activity screens it opens a hint.

@@ -1,9 +1,10 @@
+import { useMoodOnOpen } from '../hooks/useBuddyMood';
 import { AppIcon } from '../components/AppIcon';
 import { Link } from 'react-router-dom';
-import { useSuggestion } from '../app/useBuddy';
+import { say, useSuggestion } from '../app/useBuddy';
 import { useT } from '../app/useT';
 import { ActivityCard } from '../components/ActivityCard';
-import { BuddyAvatar } from '../components/BuddyAvatar';
+import { BuddyButton } from '../components/buddy/LiveBuddy';
 import { buttonClass } from '../components/buttonClass';
 import { HintBubble } from '../components/HintBubble';
 import { ProgressBar } from '../components/ProgressBar';
@@ -18,6 +19,7 @@ export function Home() {
   const t = useT();
   const state = useStore();
   const idea = useSuggestion();
+  useMoodOnOpen('idle');
   const subtitles: Record<Skill, string> = {
     reading: t('Read a tiny story', 'Magbasa ng munting kuwento'),
     number: t('Find the number spot', 'Hanapin ang puwesto ng numero'),
@@ -26,7 +28,6 @@ export function Home() {
   return (
     <>
       <header className="flex items-center gap-3">
-        <BuddyAvatar idle />
         <h1 className="m-0">
           {t('Hi', 'Kumusta')}, {state.nickname}!{' '}
           <AppIcon name={avatarIcon(state.avatar)} size={36} decorative />
@@ -36,7 +37,14 @@ export function Home() {
         <StreakChip days={state.streak} label={t('day streak', 'araw na sunod')} />
         <XPChip xp={state.xp} />
       </div>
-      <h2 className="m-0">{t("Today's path", 'Landas ngayon')}</h2>
+      <div className="flex items-center gap-2">
+        <BuddyButton
+          size="lg"
+          label={t('Hear the buddy idea', 'Pakinggan ang ideya')}
+          onClick={() => idea && say(idea.message)}
+        />
+        <h2 className="m-0">{t("Today's path", 'Landas ngayon')}</h2>
+      </div>
       {(Object.keys(SKILLS) as Skill[]).map((skill) => (
         <ActivityCard
           key={skill}
